@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Step 3: Materialize standard W01 UTF-8 deliverables and raw/ snapshots.
+
+Zero external dependencies (Python standard library only).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def load_json(path: Path) -> Any:
+    with path.open("r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    path.write_text(text, encoding="utf-8")
+
+
+def resolve_rel(base_dir: Path, rel_path: str | None) -> Path | None:
+    if not rel_path:
+        return None
+    p = Path(rel_path)
+    return p if p.is_absolute() else (base_dir / p).resolve()
+
+
+def extract_sources(data: Any) -> list[dict[str, Any]]:
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict) and isinstance(data.get("sources"), list):
+        return data["sources"]
+    return []
+
+
+def build_summary_md(
+    cfg: dict[str, Any],
+    terms: list[dict[str, Any]],
+    pending: list[dict[str, Any]],
+    sources: list[dict[str, Any]],
+    evidence: list[dict[str, Any]],
+    changes: list[dict[str, Any]],
+    run_log: dict[str, Any],
+    extra_notes: list[str],
+) -> str:
+    unique_works = {str(s.get("work_id") or s.get("source_id")) for s in sources}
+    lines: list[str] = [
+        f"# Terminology Run Summary — {cfg.get('case_id', 'UNKNOWN')} ({cfg.get('mode', 'build')})",
+        "",
+        "## Overview",
+        f"- **Case**: {cfg.get('case_id', '')} — {cfg.get('title', '')}",
+        f"- **Mode**: `{cfg.get('mode', '')}`",
+        f"- **Domain / Subfield**: {cfg.get('domain', '')} / {cfg.get('subfield', '')}",
+        f"- **Scope**: {', '.join(cfg.get('scope', []))}",
+        f"- **Target Term Count**: {cfg.get('target_term_count', 'N/A')} (scope control, never padded)",
+        f"- **Network Policy**: `{cfg.get('network_policy', 'offline_materials_only')}` (network_used=`{run_log.get('network_used', False)}`)",
+        "",
+        "## Counts",
+        f"- Collected terms (`terms.json`): **{len(terms)}**",
+        f"- Pending terms (`pending.json`): **{len(pending)}**",
+        f"- Sources (`sources.json`): **{len(sources)}** entries (**{len(unique_works)}** unique `work_id`)",
+        f"- Evidence records (`evidence.json`): **{len(evidence)}**",
+        f"- Change records (`changes.json`): **{len(changes)}**",
+        "",
+        "## Collected Terms",
+    ]
+    if terms:
+        lines.append("| term_id | zh | en | subfield | evidence_ids |")
+        lines.append("|---|---|---|---|---|")
+        for t in terms:
+            eids = ", ".join(t.get("evidence_ids", []))
+            lines.append(
+                f"| `{t.get('term_id', '')}` | {t.get('zh', '')} | {t.get('en', '')} | {t.get('subfield', '')} | {eids} |"
+            )
+    else:
+        lines.append("- None.")
+
+    lines.extend(["", "## Pending Terms"])
+    if pending:
+        for p in pending:
+            lines.append(
+                f"- `{p.get('term_id', '')}` **{p.get('zh', '')}** / *{p.get('en', '')}*: {p.get('status_reason', '')}"
+            )
+    else:
+        lines.append("- None (`pending.json` retained as valid empty array).")
+
+    lines.extend(["", "## Key Changes & Provenance"])
+    if changes:
+        for ch in changes:
+            target = f" -> `{ch['merged_into']}`" if ch.get("merged_into") else ""
+            lines.append(
+                f"- `{ch.get('change_id', '')}` [{ch.get('action', '')}] `{ch.get('term_id', '')}`{target}: {ch.get('reason', '')}"
+            )
+    else:
+        lines.append("- None (`changes.json` retained as valid empty array).")
+
+    lines.extend(["", "## Limitations & Unfinished Items"])
+    limitations = run_log.get("limitations") or []
+    if limitations:
+        for lim in limitations:
+            lines.append(f"- {lim}")
+    else:
+        lines.append("- Offline finite excerpts only; full papers are not distributed.")
+
+    if extra_notes:
+        lines.extend(["", "## Additional Notes"])
+        for note in extra_notes:
+            lines.append(f"- {note}")
+
+    return "\n".join(lines) + "\n"
+
+
+def materialize_outputs(
+    input_path: Path, draft_path: Path, output_dir: Path | None = None
+) -> Path:
+    input_path = input_path.resolve()
+    base_dir = input_path.parent
+    cfg = load_json(input_path)
+    draft = load_json(draft_path.resolve())
+
+    if output_dir is None:
+        out_rel = cfg.get("output_directory") or f"outputs/{cfg.get('case_id', 'case')}"
+        out_dir = resolve_rel(base_dir, str(out_rel))
+        assert out_dir is not None
+    else:
+        out_dir = output_dir.resolve()
+
+    # Safety guard: never write directly into input materials directory
+    materials_dir = (base_dir / "materials").resolve()
+    if out_dir == materials_dir or materials_dir in out_dir.parents:
+        raise ValueError(f"Refusing to overwrite input materials directory: {out_dir}")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir = out_dir / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    # Resolve sources
+    if "sources" in draft and isinstance(draft["sources"], list):
+        sources = draft["sources"]
+    else:
+        src_path = resolve_rel(base_dir, cfg.get("source_index"))
+        sources = extract_sources(load_json(src_path)) if (src_path and src_path.exists()) else []
+
+    lib_version = str(draft.get("library_version") or "1.0.0")
+    terms = list(draft.get("terms") or [])
+    pending = list(draft.get("pending") or [])
+    evidence = list(draft.get("evidence") or [])
+    changes = list(draft.get("changes") or [])
+
+    terms_payload = {
+        "library_version": lib_version,
+        "case_id": cfg.get("case_id", ""),
+        "domain": cfg.get("domain", ""),
+        "subfield": cfg.get("subfield", ""),
+        "terms": terms,
+    }
+    pending_payload = {
+        "library_version": lib_version,
+        "case_id": cfg.get("case_id", ""),
+        "terms": pending,
+    }
+    sources_payload = {"sources": sources}
+    evidence_payload = {"evidence": evidence}
+    changes_payload = {"changes": changes}
+
+    # Build run-log.json
+    draft_log = draft.get("run_log") if isinstance(draft.get("run_log"), dict) else {}
+    network_policy = str(cfg.get("network_policy", "offline_materials_only"))
+    network_used = (
+        False
+        if network_policy == "offline_materials_only"
+        else bool(draft_log.get("network_used", False))
+    )
+    now_iso = utc_now_iso()
+    unique_works = {str(s.get("work_id") or s.get("source_id")) for s in sources}
+
+    run_log_payload = {
+        "case_id": cfg.get("case_id", ""),
+        "mode": cfg.get("mode", "build"),
+        "domain": cfg.get("domain", ""),
+        "subfield": cfg.get("subfield", ""),
+        "model": str(draft_log.get("model") or "recorded-at-runtime"),
+        "tools": list(
+            draft_log.get("tools")
+            or [
+                "inspect_terminology.py",
+                "build_outputs.py",
+                "verify_terminology.py",
+                "write_result.py",
+            ]
+        ),
+        "network_policy": network_policy,
+        "network_used": network_used,
+        "started_at": str(draft_log.get("started_at") or now_iso),
+        "finished_at": str(draft_log.get("finished_at") or now_iso),
+        "input_files": {
+            "input": str(input_path),
+            "source_index": cfg.get("source_index"),
+            "existing_library": cfg.get("existing_library"),
+            "evidence_file": cfg.get("evidence_file"),
+            "change_requests": cfg.get("change_requests"),
+        },
+        "output_files": [
+            "terms.json",
+            "pending.json",
+            "sources.json",
+            "evidence.json",
+            "changes.json",
+            "run-log.json",
+            "summary.md",
+        ],
+        "raw_snapshot_dir": "raw",
+        "human_revisions": list(draft_log.get("human_revisions") or []),
+        "counts": {
+            "collected_terms": len(terms),
+            "pending_terms": len(pending),
+            "source_entries": len(sources),
+            "unique_work_ids": len(unique_works),
+            "evidence_records": len(evidence),
+            "change_records": len(changes),
+        },
+        "limitations": list(
+            draft_log.get("limitations")
+            or [
+                "Offline finite excerpts only; full copyrighted papers are not distributed.",
+                "Status 'collected' reflects organizer curation, not third-party peer review.",
+            ]
+        ),
+    }
+
+    # Save automatic raw snapshots first
+    write_json(raw_dir / "draft.raw.json", draft)
+    write_json(raw_dir / "terms.raw.json", terms_payload)
+    write_json(raw_dir / "pending.raw.json", pending_payload)
+    write_json(raw_dir / "evidence.raw.json", evidence_payload)
+    write_json(raw_dir / "changes.raw.json", changes_payload)
+
+    # Write final deliverables
+    write_json(out_dir / "terms.json", terms_payload)
+    write_json(out_dir / "pending.json", pending_payload)
+    write_json(out_dir / "sources.json", sources_payload)
+    write_json(out_dir / "evidence.json", evidence_payload)
+    write_json(out_dir / "changes.json", changes_payload)
+    write_json(out_dir / "run-log.json", run_log_payload)
+
+    extra_notes = [str(n) for n in (draft.get("summary_notes") or [])]
+    summary_md = build_summary_md(
+        cfg, terms, pending, sources, evidence, changes, run_log_payload, extra_notes
+    )
+    (out_dir / "summary.md").write_text(summary_md, encoding="utf-8")
+
+    return out_dir
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Write standard W01 UTF-8 deliverable files and raw/ snapshots."
+    )
+    parser.add_argument("--input", required=True, help="Path to case input.json")
+    parser.add_argument("--draft", required=True, help="Path to candidate draft.json")
+    parser.add_argument(
+        "--output-dir",
+        default=None,
+        help="Optional output directory (defaults to input.json output_directory)",
+    )
+    args = parser.parse_args(argv)
+
+    out_dir = materialize_outputs(
+        Path(args.input),
+        Path(args.draft),
+        Path(args.output_dir) if args.output_dir else None,
+    )
+    print(f"OK: materialized 7 deliverables + raw/ snapshots into {out_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
