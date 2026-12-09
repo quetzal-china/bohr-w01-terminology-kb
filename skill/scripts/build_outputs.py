@@ -195,6 +195,7 @@ def materialize_outputs(
             draft_log.get("tools")
             or [
                 "inspect_terminology.py",
+                "precheck_candidates.py",
                 "build_outputs.py",
                 "verify_terminology.py",
                 "write_result.py",

@@ -47,6 +47,21 @@ Inspect the printed summary:
 - In `audit`/`maintain`: legacy `term_id` list, pre-detected anomalies (missing/paraphrased quotes, broken `evidence_id` links, duplicate forms, missing locators, keyword-only definitions, non-academic sources)
 - In `maintain`: enumerated `change_requests` checklist
 
+### Step 1.5: Deterministic Pre-Audit & Verbatim Candidate Extraction (`precheck_candidates.py`)
+
+Run `scripts/precheck_candidates.py` immediately after Step 1 to compress reasoning turns and eliminate quote-copying errors:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python scripts/precheck_candidates.py \
+  --input <path/to/input.json> \
+  --out-json <work_dir>/precheck.json
+```
+
+Mode-specific deterministic output in `precheck.json`:
+- **`audit`**: pinpoints every defect line-by-line (non-verbatim/paraphrased `quote`, keyword-only mislabeled as `definition` or `collected`, same-`work_id` pseudo-independent evidence, missing `usage_boundary`/`aliases`/`locator` or illegal `support_type`, suspicious concept conflation / zh-en `concept_mismatch`).
+- **`build`**: scans all `sources.json` excerpts for bilingual parenthetical pairs (`中文 (English, ABBR)`), abbreviation patterns, and colon definitions, outputting verbatim `quote` + exact `source_id`/`excerpt_id`/`locator` candidates directly.
+- **`maintain`**: combines legacy pre-audit with a `changes_skeleton` covering every `change_requests` item, pre-filling `before` and preserving all legacy `term_id`s and `merged_into` destinations.
+
 ### Step 2: Mode-Specific Deterministic + Reasoning Processing
 
 Produce a structured candidate draft JSON (`<work_dir>/draft.json`) following the draft schema in [AUDIT_AND_SCHEMA_RULES.md](references/AUDIT_AND_SCHEMA_RULES.md):

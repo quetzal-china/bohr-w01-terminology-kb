@@ -31,6 +31,7 @@ REQUIRED_FILES = (
     "GITHUB_URL.txt",
     "references/AUDIT_AND_SCHEMA_RULES.md",
     "scripts/inspect_terminology.py",
+    "scripts/precheck_candidates.py",
     "scripts/build_outputs.py",
     "scripts/verify_terminology.py",
     "scripts/write_result.py",

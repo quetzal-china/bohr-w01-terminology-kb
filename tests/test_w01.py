@@ -753,3 +753,148 @@ def test_write_result_rejects_missing_deliverable(tmp_path: Path) -> None:
     (out_dir / "summary.md").unlink()
     result_path = tmp_path / "result_miss.json"
     assert result_mod.main(["--input", str(input_path), "--output-dir", str(out_dir), "--result-path", str(result_path)]) == 1
+
+
+def test_precheck_audit_detects_all_five_defect_classes(tmp_path: Path) -> None:
+    precheck_mod = load_module("precheck_candidates")
+    input_path = setup_case_dir(tmp_path, "audit", "C01_PRE", include_legacy=True, include_cr=False)
+
+    # Enrich legacy library & evidence to cover all 5 defect classes explicitly
+    mat_dir = input_path.parent / "materials"
+    lib = json.loads((mat_dir / "existing-library.json").read_text(encoding="utf-8"))
+    ev = json.loads((mat_dir / "existing-evidence.json").read_text(encoding="utf-8"))
+
+    # Add keyword-only mislabeled as definition + same-work_id duplicate evidence + empty usage_boundary
+    lib["terms"][0]["evidence_ids"] = ["E001", "E005"]  # S01 + S02 share work_id W01
+    lib["terms"][3]["usage_boundary"] = ""
+    lib["terms"].append(
+        {
+            "term_id": "T008",
+            "zh": "回滞环",
+            "en": "hysteresis loop",
+            "subfield": "吸附表征曲线",
+            "definition": "关键词冒充定义",
+            "usage_boundary": "介孔",
+            "aliases": [],
+            "evidence_ids": ["E009"],
+            "status": "collected",
+            "status_reason": "仅见关键词却误标 collected",
+        }
+    )
+    ev["evidence"].append(
+        {
+            "evidence_id": "E009",
+            "term_id": "T008",
+            "source_id": "S04",
+            "excerpt_id": "S04-EX01",
+            "quote": "关键词：回滞环；介孔材料；脱附分支",
+            "locator": "摘要与关键词, 第1页",
+            "support_type": "definition",
+            "concept_note": "Keyword-only mislabeled as definition",
+        }
+    )
+    write_json(mat_dir / "existing-library.json", lib)
+    write_json(mat_dir / "existing-evidence.json", ev)
+
+    out_json = tmp_path / "precheck_audit.json"
+    assert precheck_mod.main(["--input", str(input_path), "--out-json", str(out_json)]) == 0
+    res = json.loads(out_json.read_text(encoding="utf-8"))
+    cats = {d["category"] for d in res["audit"]["defects"]}
+
+    assert "non_verbatim_or_paraphrase_quote" in cats
+    assert "keyword_only_mislabeled_as_definition" in cats
+    assert "same_work_id_duplicate_evidence" in cats
+    assert "missing_usage_boundary" in cats
+    assert "concept_conflation_or_mismatch" in cats
+
+
+def test_precheck_build_extracts_verbatim_candidates(tmp_path: Path) -> None:
+    precheck_mod = load_module("precheck_candidates")
+    input_path = setup_case_dir(tmp_path, "build", "C02_PRE", include_legacy=False, include_cr=False)
+
+    out_json = tmp_path / "precheck_build.json"
+    assert precheck_mod.main(["--input", str(input_path), "--out-json", str(out_json)]) == 0
+    res = json.loads(out_json.read_text(encoding="utf-8"))
+    build_res = res["build"]
+    assert build_res["candidate_count"] >= 5
+
+    # Verify every auto-extracted candidate evidence quote is strictly verbatim in sources.json
+    sources = json.loads((input_path.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
+    ex_map = {
+        (s["source_id"], ex["excerpt_id"]): precheck_mod.normalize_text(ex["quote"])
+        for s in sources
+        for ex in s["excerpts"]
+    }
+    for cev in build_res["candidate_evidence"]:
+        src_q = ex_map[(cev["source_id"], cev["excerpt_id"])]
+        assert precheck_mod.normalize_text(cev["quote"]) in src_q
+        assert cev["locator"]
+
+
+def test_precheck_maintain_builds_change_skeleton(tmp_path: Path) -> None:
+    precheck_mod = load_module("precheck_candidates")
+    input_path = setup_case_dir(tmp_path, "maintain", "C03_PRE", include_legacy=True, include_cr=True)
+
+    out_json = tmp_path / "precheck_maintain.json"
+    assert precheck_mod.main(["--input", str(input_path), "--out-json", str(out_json)]) == 0
+    res = json.loads(out_json.read_text(encoding="utf-8"))
+    maint = res["maintain"]
+    assert len(maint["legacy_term_ids"]) == 7
+    assert len(maint["changes_skeleton"]) == 6
+    merge_items = [c for c in maint["changes_skeleton"] if c["action"] == "merge"]
+    assert len(merge_items) == 1
+    assert merge_items[0]["term_id"] == "T002"
+    assert merge_items[0]["merged_into"] == "T001"
+    assert merge_items[0]["before"] is not None
+
+
+def test_baseline_vs_skill_ablation_interception(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Reproducible ablation: naive/unassisted outputs with 4 typical errors vs Skill gate."""
+    import time
+
+    monkeypatch.setitem(sys.modules, "cv2", None)
+    precheck_mod = load_module("precheck_candidates")
+    build_mod = load_module("build_outputs")
+    verify_mod = load_module("verify_terminology")
+
+    input_path = setup_case_dir(tmp_path, "audit", "C01_ABLATION", include_legacy=True, include_cr=False)
+
+    # 4 typical naive-baseline failure cases (unassisted output without precheck + verify gate)
+    naive_cases = [
+        ("paraphrased_quote", lambda d: d["evidence"][0].__setitem__("quote", "Paraphrased micropore < 2 nm")),
+        ("broken_evidence_link", lambda d: d["terms"][0]["evidence_ids"].append("E404_NONE")),
+        ("illegal_support_type", lambda d: d["evidence"][0].__setitem__("support_type", "guess")),
+        ("silently_dropped_legacy_id", lambda d: (d["pending"].clear(), d["changes"].pop())),
+    ]
+
+    t0 = time.perf_counter()
+    # 1. Precheck on legacy input
+    precheck_res = precheck_mod.run_precheck(input_path)
+    assert precheck_res["audit"]["defect_count"] >= 4
+
+    # 2. Verify Skill gate catches 4/4 naive baseline errors (100% interception)
+    intercepted = 0
+    for name, mutator in naive_cases:
+        draft = make_clean_audit_or_maintain_draft("C01_ABLATION", include_hysteresis=False)
+        mutator(draft)
+        dp = tmp_path / f"draft_{name}.json"
+        write_json(dp, draft)
+        od = tmp_path / "outputs" / name
+        assert build_mod.main(["--input", str(input_path), "--draft", str(dp), "--output-dir", str(od)]) == 0
+        passed, errs, _ = verify_mod.verify_outputs(input_path, od)
+        if not passed and errs:
+            intercepted += 1
+
+    # 3. Verify repaired Skill output passes 100%
+    clean_draft = make_clean_audit_or_maintain_draft("C01_ABLATION", include_hysteresis=False)
+    clean_dp = tmp_path / "draft_clean.json"
+    write_json(clean_dp, clean_draft)
+    clean_od = tmp_path / "outputs" / "clean"
+    assert build_mod.main(["--input", str(input_path), "--draft", str(clean_dp), "--output-dir", str(clean_od)]) == 0
+    clean_passed, clean_errs, _ = verify_mod.verify_outputs(input_path, clean_od)
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+
+    assert intercepted == len(naive_cases) == 4
+    assert clean_passed and not clean_errs
+    assert elapsed_ms < 5000.0
+
