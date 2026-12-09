@@ -22,8 +22,10 @@ Before writing any artifact or running scripts, read all available run-context f
 - **Offline honesty**: When `network_policy` is `offline_materials_only` (or `run_profile.network == false`), NEVER access the network or claim online search was performed.
 - **No padding / no fabrication**: `target_term_count` is a scope control, NOT a quota to pad. Unverified, under-evidenced, or disputed terms MUST go to `pending.json` with a concrete `status_reason`.
 - **Verbatim quotes only**: Every `evidence.json` `quote` MUST be an exact substring (whitespace-normalized) of the corresponding `sources.json` `excerpts[].quote`. NEVER put editor paraphrases into `quote`.
-- **Reading-scope honesty**: Use exact labels — `missing` (not provided), `unread` (provided but not read), `access_failed` (fetch/access failed), `concept_mismatch` (confirmed non-equivalent concepts). Do NOT double-count `source-cards/` and `sources.json` (they are reading vs. structured views of the same source).
-- **Never overwrite input materials**: Write all deliverables to an isolated output directory and preserve automatic raw snapshots under `<output_dir>/raw/`.
+- **Reading-scope honesty**: Every `sources.json` entry MUST declare its actual `read_scope` (`abstract_only`, `excerpt_only`, `full_text`, `keywords_only`, `missing`, `unread`, `access_failed`); NEVER claim full-text verification from keywords/abstracts. Use `concept_mismatch` for confirmed non-equivalent concepts. Do NOT double-count `source-cards/` and `sources.json` (they are reading vs. structured views of the same source).
+- **Substantive usage boundaries**: Every collected term's `usage_boundary` MUST state both **applicable conditions** and **distinction from neighboring confusable concepts** (e.g. micropore/mesopore/macropore thresholds, BET specific surface area vs. external surface area / total pore volume, adsorption isotherm vs. hysteresis loop) — never vague placeholders.
+- **Full change provenance**: Every `changes.json` item MUST include `change_id`, `action`, `term_id`, `before`, `after`, `reason`, `evidence_ids`, and `actor` (plus `merged_into` on `merge`).
+- **Dual-path safe delivery**: Never overwrite input `materials/`. When `--output-dir` (e.g. `/app/output`) differs from `input.json["output_directory"]` (e.g. `outputs/C01`), `build_outputs.py` automatically mirrors all 7 deliverables + `raw/` to both locations when writable.
 
 ---
 
@@ -93,7 +95,7 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/build_outputs.py \
   --output-dir <output_dir>
 ```
 
-Generates all 7 required files (`terms.json`, `pending.json`, `sources.json`, `evidence.json`, `changes.json`, `run-log.json`, `summary.md`) plus `<output_dir>/raw/` raw snapshots. Empty `pending` or `changes` are always emitted as valid empty-array JSON files.
+Generates all 7 required files (`terms.json`, `pending.json`, `sources.json`, `evidence.json`, `changes.json`, `run-log.json`, `summary.md`) plus `<output_dir>/raw/` raw snapshots, and automatically mirrors them to `input.json["output_directory"]` when it is a safe relative path distinct from `--output-dir` (gracefully skipping if read-only). Empty `pending` or `changes` are always emitted as valid empty-array JSON files.
 
 ### Step 4: Deterministic Self-Check Gate (`verify_terminology.py`)
 
@@ -107,11 +109,11 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/verify_terminology.py \
 
 The gate enforces (exit code `0` = PASS, non-zero = FAIL):
 1. All 7 required files exist, are valid UTF-8, and parse cleanly without `NaN`/`Infinity`.
-2. Every term in `terms.json` (`status="collected"`) and `pending.json` (`status="pending"`) has all 10 required fields (`term_id`, `zh`, `en`, `subfield`, `definition`, `usage_boundary`, `aliases`, `evidence_ids`, `status`, `status_reason`) and no duplicate `term_id`.
-3. **Zero-fabrication quote check**: every `evidence.json` `quote` matches a real excerpt in `sources.json` (whitespace-normalized substring of the referenced `excerpt_id`).
+2. Every term in `terms.json` (`status="collected"`) and `pending.json` (`status="pending"`) has all 10 required fields (`term_id`, `zh`, `en`, `subfield`, `definition`, `usage_boundary`, `aliases`, `evidence_ids`, `status`, `status_reason`), substantive non-placeholder `usage_boundary` on collected terms, and no duplicate `term_id`.
+3. **Zero-fabrication quote check**: every `evidence.json` `quote` matches a real excerpt in `sources.json` (whitespace-normalized substring of the referenced `excerpt_id`), and every `sources.json` entry declares its actual `read_scope`.
 4. **Referential integrity**: `evidence_ids` -> `evidence.json`, `source_id`/`excerpt_id` -> `sources.json`, `support_type` in `{term_usage, definition, bilingual_mapping}`.
-5. **Legacy provenance (`audit`/`maintain`)**: every legacy `term_id` is preserved in `terms.json`/`pending.json` or explicitly tracked in `changes.json` with `before`/`after` (and `merged_into` for merges).
-6. **Run provenance**: `raw/` snapshot directory and `run-log.json` exist and match `network_policy`.
+5. **Legacy provenance (`audit`/`maintain`)**: every legacy `term_id` is preserved in `terms.json`/`pending.json` or explicitly tracked in `changes.json` with `change_id`, `action`, `term_id`, `before`, `after`, `reason`, `evidence_ids`, `actor` (and `merged_into` for merges).
+6. **Run & summary completeness**: `raw/` snapshot directory, `run-log.json` (honoring `network_policy`), and `summary.md` (covering collected/pending counts, key revisions, and limitations/unfinished reasons) all pass.
 
 If FAIL, fix the exact violations reported by `verify_terminology.py`, re-run Steps 3–4 until PASS.
 

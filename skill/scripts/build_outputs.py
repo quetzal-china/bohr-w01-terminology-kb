@@ -121,14 +121,67 @@ def build_summary_md(
     return "\n".join(lines) + "\n"
 
 
+def _is_safe_relative_output(base_dir: Path, rel_path: str | None) -> Path | None:
+    """Resolve a safe relative output_directory inside base_dir (no '..' escape, not materials/)."""
+    if not rel_path or not isinstance(rel_path, str):
+        return None
+    p = Path(rel_path)
+    if p.is_absolute() or ".." in p.parts:
+        return None
+    resolved = (base_dir / p).resolve()
+    materials_dir = (base_dir / "materials").resolve()
+    if resolved == materials_dir or materials_dir in resolved.parents:
+        return None
+    if base_dir.resolve() not in resolved.parents and resolved != base_dir.resolve():
+        return None
+    return resolved
+
+
+def _write_deliverable_bundle(
+    target_dir: Path,
+    draft: dict[str, Any],
+    terms_payload: dict[str, Any],
+    pending_payload: dict[str, Any],
+    sources_payload: dict[str, Any],
+    evidence_payload: dict[str, Any],
+    changes_payload: dict[str, Any],
+    run_log_payload: dict[str, Any],
+    summary_md: str,
+) -> None:
+    target_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir = target_dir / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    # Save automatic raw snapshots
+    write_json(raw_dir / "draft.raw.json", draft)
+    write_json(raw_dir / "terms.raw.json", terms_payload)
+    write_json(raw_dir / "pending.raw.json", pending_payload)
+    write_json(raw_dir / "evidence.raw.json", evidence_payload)
+    write_json(raw_dir / "changes.raw.json", changes_payload)
+
+    # Write final 7 deliverables
+    write_json(target_dir / "terms.json", terms_payload)
+    write_json(target_dir / "pending.json", pending_payload)
+    write_json(target_dir / "sources.json", sources_payload)
+    write_json(target_dir / "evidence.json", evidence_payload)
+    write_json(target_dir / "changes.json", changes_payload)
+    write_json(target_dir / "run-log.json", run_log_payload)
+    (target_dir / "summary.md").write_text(summary_md, encoding="utf-8")
+
+
 def materialize_outputs(
-    input_path: Path, draft_path: Path, output_dir: Path | None = None
+    input_path: Path,
+    draft_path: Path,
+    output_dir: Path | None = None,
+    mirror_dir: Path | None = None,
+    enable_auto_mirror: bool = True,
 ) -> Path:
     input_path = input_path.resolve()
     base_dir = input_path.parent
     cfg = load_json(input_path)
     draft = load_json(draft_path.resolve())
 
+    declared_out = _is_safe_relative_output(base_dir, cfg.get("output_directory"))
     if output_dir is None:
         out_rel = cfg.get("output_directory") or f"outputs/{cfg.get('case_id', 'case')}"
         out_dir = resolve_rel(base_dir, str(out_rel))
@@ -140,10 +193,6 @@ def materialize_outputs(
     materials_dir = (base_dir / "materials").resolve()
     if out_dir == materials_dir or materials_dir in out_dir.parents:
         raise ValueError(f"Refusing to overwrite input materials directory: {out_dir}")
-
-    out_dir.mkdir(parents=True, exist_ok=True)
-    raw_dir = out_dir / "raw"
-    raw_dir.mkdir(parents=True, exist_ok=True)
 
     # Resolve sources
     if "sources" in draft and isinstance(draft["sources"], list):
@@ -173,6 +222,15 @@ def materialize_outputs(
     sources_payload = {"sources": sources}
     evidence_payload = {"evidence": evidence}
     changes_payload = {"changes": changes}
+
+    # Determine optional dual-path mirror target
+    mirror_target: Path | None = None
+    if mirror_dir is not None:
+        cand = mirror_dir.resolve()
+        if cand != out_dir and cand != materials_dir and materials_dir not in cand.parents:
+            mirror_target = cand
+    elif enable_auto_mirror and declared_out is not None and declared_out != out_dir:
+        mirror_target = declared_out
 
     # Build run-log.json
     draft_log = draft.get("run_log") if isinstance(draft.get("run_log"), dict) else {}
@@ -212,6 +270,9 @@ def materialize_outputs(
             "evidence_file": cfg.get("evidence_file"),
             "change_requests": cfg.get("change_requests"),
         },
+        "output_directory": str(out_dir),
+        "mirror_directory": str(mirror_target) if mirror_target else None,
+        "mirror_status": "pending" if mirror_target else "not_needed",
         "output_files": [
             "terms.json",
             "pending.json",
@@ -240,26 +301,40 @@ def materialize_outputs(
         ),
     }
 
-    # Save automatic raw snapshots first
-    write_json(raw_dir / "draft.raw.json", draft)
-    write_json(raw_dir / "terms.raw.json", terms_payload)
-    write_json(raw_dir / "pending.raw.json", pending_payload)
-    write_json(raw_dir / "evidence.raw.json", evidence_payload)
-    write_json(raw_dir / "changes.raw.json", changes_payload)
-
-    # Write final deliverables
-    write_json(out_dir / "terms.json", terms_payload)
-    write_json(out_dir / "pending.json", pending_payload)
-    write_json(out_dir / "sources.json", sources_payload)
-    write_json(out_dir / "evidence.json", evidence_payload)
-    write_json(out_dir / "changes.json", changes_payload)
-    write_json(out_dir / "run-log.json", run_log_payload)
-
     extra_notes = [str(n) for n in (draft.get("summary_notes") or [])]
     summary_md = build_summary_md(
         cfg, terms, pending, sources, evidence, changes, run_log_payload, extra_notes
     )
-    (out_dir / "summary.md").write_text(summary_md, encoding="utf-8")
+
+    # Attempt dual-path mirror first so run-log records exact mirror_status
+    if mirror_target is not None:
+        try:
+            run_log_payload["mirror_status"] = "synced"
+            _write_deliverable_bundle(
+                mirror_target,
+                draft,
+                terms_payload,
+                pending_payload,
+                sources_payload,
+                evidence_payload,
+                changes_payload,
+                run_log_payload,
+                summary_md,
+            )
+        except OSError:
+            run_log_payload["mirror_status"] = "skipped_readonly"
+
+    _write_deliverable_bundle(
+        out_dir,
+        draft,
+        terms_payload,
+        pending_payload,
+        sources_payload,
+        evidence_payload,
+        changes_payload,
+        run_log_payload,
+        summary_md,
+    )
 
     return out_dir
 
@@ -273,7 +348,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--output-dir",
         default=None,
-        help="Optional output directory (defaults to input.json output_directory)",
+        help="Primary output directory (defaults to input.json output_directory)",
+    )
+    parser.add_argument(
+        "--mirror-dir",
+        default=None,
+        help="Optional explicit mirror output directory for dual-path alignment",
+    )
+    parser.add_argument(
+        "--no-mirror",
+        action="store_true",
+        help="Disable automatic mirroring to input.json output_directory",
     )
     args = parser.parse_args(argv)
 
@@ -281,6 +366,8 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.input),
         Path(args.draft),
         Path(args.output_dir) if args.output_dir else None,
+        Path(args.mirror_dir) if args.mirror_dir else None,
+        enable_auto_mirror=not args.no_mirror,
     )
     print(f"OK: materialized 7 deliverables + raw/ snapshots into {out_dir}")
     return 0

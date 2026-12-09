@@ -164,13 +164,13 @@ Check every legacy entry against 7 common defects:
 
 ---
 
-## 4. Anti-Conflation Checklist (Scientific Domain Examples)
+## 4. Anti-Conflation & Substantive `usage_boundary` Checklist
 
-Never merge these distinct concepts into a single term entry:
-- **孔径 / 孔宽 (`pore width` / `pore size`)** vs **孔径分布 (`pore size distribution, PSD`)** — single geometric dimension vs. statistical distribution across widths.
-- **比表面积 (`specific surface area`)** vs **总孔容 (`total pore volume`)** — surface area per unit mass ($\mathrm{m^2/g}$) vs. pore volume per unit mass ($\mathrm{cm^3/g}$).
-- **吸附等温线 (`adsorption isotherm`)** vs **回滞环 / 滞后环 (`hysteresis loop`)** — full uptake-vs-relative-pressure curve vs. divergence between adsorption and desorption branches in mesopores.
-- **微孔 (`micropore`, width < 2 nm)** vs **介孔 (`mesopore`, 2–50 nm)** vs **大孔 (`macropore`, > 50 nm)** — distinct IUPAC pore-size classes.
+Every collected term's `usage_boundary` MUST state **applicable conditions AND explicit distinction from neighboring confusable concepts** (never vague placeholders like `"待核对"` / `"通用"` / `"N/A"`):
+- **孔径 / 孔宽 (`pore width` / `pore size`)** vs **孔径分布 (`pore size distribution, PSD`)** — single geometric dimension vs. statistical distribution of pore volume across widths.
+- **比表面积 (`specific surface area`, BET)** vs **外表面积 (`external surface area`)** vs **总孔容 (`total pore volume`)** — total surface area per unit mass ($\mathrm{m^2/g}$, caution on BET linear range for microporous materials) vs. non-micropore external surface vs. pore volume per unit mass ($\mathrm{cm^3/g}$).
+- **吸附等温线 (`adsorption isotherm`)** vs **回滞环 / 滞后环 (`hysteresis loop`)** — full equilibrium uptake-vs-relative-pressure curve vs. divergence between adsorption and desorption branches caused by capillary condensation in mesopores.
+- **微孔 (`micropore`, width < 2 nm)** vs **介孔 (`mesopore`, 2–50 nm)** vs **大孔 (`macropore`, > 50 nm)** — distinct IUPAC physisorption pore-width regimes.
 
 ---
 

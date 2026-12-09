@@ -71,6 +71,9 @@ def write_result(
         if isinstance(case_data, dict):
             case_contract = case_data.get("output_contract") or {}
 
+    mirror_dir = run_log.get("mirror_directory")
+    mirror_status = run_log.get("mirror_status", "not_needed")
+
     result_payload: dict[str, Any] = {
         "status": "completed",
         "case_id": str(cfg.get("case_id", "")),
@@ -78,6 +81,9 @@ def write_result(
         "domain": str(cfg.get("domain", "")),
         "subfield": str(cfg.get("subfield", "")),
         "output_directory": str(out_dir),
+        "declared_output_directory": cfg.get("output_directory"),
+        "mirror_directory": mirror_dir if (mirror_dir and Path(str(mirror_dir)).exists()) else None,
+        "mirror_status": mirror_status,
         "raw_snapshot_directory": str(raw_dir),
         "artifacts": artifact_paths,
         "metrics": {

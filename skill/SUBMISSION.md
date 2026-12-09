@@ -19,7 +19,7 @@
 
 本 Skill 全部采用 **Python 标准库**（零外部依赖，严禁 `cv2`），通过清晰的职责分层将推理与确定性校验解耦：
 
-1. **入口规范 `SKILL.md`**（128 行，合法 YAML frontmatter）：
+1. **入口规范 `SKILL.md`**（130 行，合法 YAML frontmatter）：
    - 强制 **Step 0** 读取 `/input/case.json`、`/input/task.md`、案例 `input.json` 与 `environment/resources.yaml`；
    - 明确离线诚实原则（`missing` / `unread` / `access_failed` / `concept_mismatch`）、不重复计数 `source-cards/` 与同论文 `work_id`、以及接入 `precheck_candidates.py`（Step 1.5）后的完整闭环调用协议。
 2. **规则与 Schema 参考 `references/AUDIT_AND_SCHEMA_RULES.md`**：
@@ -31,9 +31,9 @@
      - `audit` 模式：逐条预审旧表与旧证据，直接输出 5 类精准缺陷清单与修复建议：① 非原文转述/不存在的 `quote`（附带真实摘录对照）；② 仅出现关键词（如 `关键词：...`）却误标 `support_type=definition` 或 `status=collected`；③ 同一 `work_id` 多入口伪独立证据警告；④ 缺失 `usage_boundary`/`aliases`/`locator` 或非法 `support_type`；⑤ 可疑概念强行合并与中英错配（`concept_mismatch`）警告。
      - `build` 模式：自动扫描 `sources.json` 全部 `excerpts`，按中英文括号配对（如 `比表面积 (specific surface area, SSA)`）、英文缩写模式与冒号定义句式，直接生成带精确 `source_id`/`excerpt_id`/`verbatim quote`/`locator` 的候选术语草案，杜绝人工抄错引文或编造定位。
      - `maintain` 模式：结合旧表预审并自动解析 `change_requests`，生成带 `before`/`after` 骨架与 `merged_into` 去向的变更模板，确保旧 `term_id` 零丢失。
-   - `build_outputs.py`（Step 3）：将候选草案落盘为标准 UTF-8 的 7 个文件，并在 `<output_dir>/raw/` 自动保存原始输出快照；当 `pending` 或 `changes` 为空时仍保留合法空数组 JSON，且强制禁止覆盖输入 `materials/` 目录。
-   - `verify_terminology.py`（Step 4）：强确定性自检门控（PASS 返回 `0`，FAIL 返回 `1`），校验 7 文件完整性与严格无 `NaN` JSON、10 必需字段与合法 `status`、**原文短引文零编造校验**（NFKC + 空白规范化子串比对）、引用完整性、`support_type` 合法性、`audit`/`maintain` 旧 `term_id` 保留与 `before`/`after` 完整性、`raw/` 快照及 `run-log.json` 网络策略一致性。
-   - `write_result.py`（Step 5）：核实全部交付文件与 `raw/` 均存在且非空后，以 `allow_nan=False` 生成符合 `/input/case.json` `output_contract` 的 `/app/output/result.json`。
+   - `build_outputs.py`（Step 3）：将候选草案落盘为标准 UTF-8 的 7 个文件，并在 `<output_dir>/raw/` 自动保存原始输出快照；支持**双路径安全对齐**（当 `--output-dir` 如 `/app/output` 与 `input.json["output_directory"]` 如 `outputs/C01` 不同且目标为安全可写相对路径时，自动镜像 7 个文件与 `raw/` 至双路径，只读挂载时优雅降级记录 `skipped_readonly`）；空 `pending`/`changes` 仍保留合法空数组 JSON，严禁覆盖 `materials/`。
+   - `verify_terminology.py`（Step 4）：强确定性自检门控（PASS 返回 `0`，FAIL 返回 `1`），校验 7 文件完整性与严格无 `NaN` JSON、10 必需字段与合法 `status`、已收录条目 `usage_boundary` 实质性（拒绝空值或“待核对/通用/TBD”占位符）、**原文短引文零编造校验**（NFKC + 空白规范化子串比对）、`sources.json` 每条文献的实际阅读范围（`read_scope`/`reading_scope`）、引用完整性与 `support_type`、`audit`/`maintain` 旧 `term_id` 保留与 `changes.json` 完整 8 字段（`change_id`/`action`/`term_id`/`before`/`after`/`reason`/`evidence_ids`/`actor` 及 `merged_into`）、`raw/` 快照、`run-log.json` 网络策略及 `summary.md` 关键段落完整性。
+   - `write_result.py`（Step 5）：核实全部交付文件与 `raw/` 均存在且非空后，以 `allow_nan=False` 生成符合 `/input/case.json` `output_contract` 的 `/app/output/result.json`，并准确记录 `output_directory`、`declared_output_directory`、`mirror_directory` 与 `mirror_status`。
 4. **复用到新案例**：只需提供符合 `writing25-input@1.0` 的新领域 `input.json` 与 `sources.json`（及可选旧表/变更请求），按 `SKILL.md` Step 0 → Step 5 执行即可，无需修改任何脚本代码。
 
 ---
@@ -42,7 +42,7 @@
 
 我们在本地 Python 3.13 虚拟环境（`PYTHONDONTWRITEBYTECODE=1`）下对本 Skill 完成了端到端测试、Step 1.5 专项测试、可复现的基线 vs Skill 消融对照验证以及打包合规检查（以下全部为本次真实运行数据，不编造任何未执行的基准分）：
 
-1. **三模式端到端闭环验证（`tests/test_w01.py`，`pytest -v` 13/13 全部通过，总耗时 1.08s）**：
+1. **三模式端到端闭环验证（`tests/test_w01.py`，`pytest -v` 15/15 全部通过，总耗时 1.81s）**：
    - **C01（`audit`）**：构建含 7 条旧表条目（单复数重复 `micropore`/`micropores`、`总孔容` 错配 `specific surface area`、编者转述冒充原文、缺失 `locator` 与无文献来源旧笔记）的离线情景；全链路 `inspect` → `build_outputs` → `verify_terminology`（PASS）→ `write_result` 耗时 0.10s。
    - **C02（`build`）**：从离线文献摘录建表，5 条证据充分术语收录进 `terms.json`，1 条仅见关键词/全文受限术语路由进 `pending.json`（不凑数），`changes.json` 保留合法空数组，全链路耗时 0.08s。
    - **C03（`maintain`）**：沿用旧表并加载 6 项变更请求（含同论文多入口 `work_id=W01` 识别、重复词形合并记录 `merged_into`、中英错配修复、全文 `access_failed` 诚实转入待补证），旧 `term_id` 零丢失，全链路耗时 0.11s。
@@ -53,9 +53,11 @@
 3. **可复现消融对照实验（`test_baseline_vs_skill_ablation_interception`，耗时 0.20s，`sys.modules["cv2"] = None`）**：
    - **无脚本直出基线对照**：在同输入 `C01_ABLATION` 上构造 4 类无脚本直出常见错误（① 编者转述冒充原文 `quote`；② 断链 `evidence_id`；③ 非法 `support_type`；④ `audit` 静默删除旧 `term_id`），无门控基线均会静默漏出（0/4 拦截）；
    - **启用本 Skill（`precheck_candidates.py` + `verify_terminology.py`）**：预审阶段直接检出 ≥4 项旧表缺陷，门控阶段对 4 类注入错误实现 **4/4（100%）精准拦截**，修复后合规草案 **1/1（100%）通过校验**，全组 5 次构建+核验总耗时仅 **0.20s**。
-4. **稳定性回归与打包合规检查（`tools/pack_check.py`）**：
+4. **双路径落盘、精细门控与打包合规检查（`tools/pack_check.py`）**：
+   - `test_dual_path_output_sync`：验证主目录与 `input.json["output_directory"]` 双路径同步落盘 7 文件与 `raw/`，双目录均通过 `verify_terminology.py`，`result.json` 准确记录 `mirror_status="synced"`；
+   - `test_rejects_placeholder_usage_boundary_and_missing_read_scope`：验证 `verify_terminology.py` 准确拦截占位符 `usage_boundary`（如 `"待核对"`）、缺失 `read_scope` 的文献条目及缺失 `actor` 的变更记录；
    - 全部 5 个脚本在 `sys.modules["cv2"] = None` 下零报错通过；缺失交付文件时 `write_result.py` 准确返回退出码 1；
-   - `pack_check.py` 通过：`PACK_CHECK PASS: 9 text files in skill/, SKILL.md=128 lines, stdlib-only, 0 issues.`（确认 `skill/` 内零 `__pycache__`/`.pyc`/二进制文件、无密钥泄露）。
+   - `pack_check.py` 通过：`PACK_CHECK PASS: 9 text files in skill/, SKILL.md=130 lines, stdlib-only, 0 issues.`（确认 `skill/` 内零 `__pycache__`/`.pyc`/二进制文件、无密钥泄露）。
 5. **已知限制**：
    - 上述消融实验为针对常见 4 类结构/溯源缺陷的脚本级可控对照，尚未提交真实 LLM 在同等预算下的外部对比跑分，因此不声称超出本测试范围的端到端大模型增益分值；
    - `precheck_candidates.py` 的正则抽取覆盖中英括号配对、英文缩写与冒号定义句式，遇到非标准句式或跨句隐式定义时仍需结合 Agent 在 Step 2 的语义推理补充；

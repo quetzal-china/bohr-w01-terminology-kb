@@ -66,6 +66,19 @@ VALID_CHANGE_ACTIONS = {
     "annotate_source",
     "deprecate",
 }
+PLACEHOLDER_BOUNDARIES = {
+    "tbd",
+    "n/a",
+    "none",
+    "unknown",
+    "general",
+    "待定",
+    "待核对",
+    "待补证",
+    "通用",
+    "无",
+    "暂缺",
+}
 
 
 def normalize_quote(text: str) -> str:
@@ -159,7 +172,7 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
     if not isinstance(parsed["changes.json"].get("changes"), list):
         errors.append("changes.json must contain a 'changes' array")
 
-    # 2. Index sources and excerpts
+    # 2. Index sources and excerpts (also verify reading scope field)
     source_ids: set[str] = set()
     excerpt_map: dict[tuple[str, str], dict[str, Any]] = {}
     for idx, src in enumerate(sources_list):
@@ -168,6 +181,11 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
             errors.append(f"sources.json[{idx}] missing non-empty source_id")
             continue
         source_ids.add(sid)
+        read_scope = str(src.get("read_scope") or src.get("reading_scope") or "").strip()
+        if not read_scope:
+            errors.append(
+                f"sources.json[{sid}] missing actual reading scope ('read_scope' or 'reading_scope')"
+            )
         excerpts = src.get("excerpts")
         if not isinstance(excerpts, list):
             errors.append(f"sources.json[{sid}] 'excerpts' must be a list")
@@ -220,6 +238,12 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
                 for req_str in ("zh", "en", "subfield", "definition", "usage_boundary", "status_reason"):
                     if not str(item.get(req_str, "")).strip():
                         errors.append(f"{filename}[{tid}] collected term has empty {req_str!r}")
+                ub_norm = normalize_quote(str(item.get("usage_boundary", ""))).lower()
+                if ub_norm in PLACEHOLDER_BOUNDARIES or len(ub_norm) < 6:
+                    errors.append(
+                        f"{filename}[{tid}] usage_boundary is a placeholder or too vague ({ub_norm!r}); "
+                        f"must state applicable conditions and distinction from confusable concepts"
+                    )
             else:
                 if not str(item.get("status_reason", "")).strip():
                     errors.append(f"{filename}[{tid}] pending term must explain status_reason")
@@ -292,8 +316,13 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
         ctid = str(ch.get("term_id", "")).strip()
         action = str(ch.get("action", "")).strip()
         reason = str(ch.get("reason", "")).strip()
+        actor = str(ch.get("actor", "")).strip()
         if not cid or not ctid or not reason:
             errors.append(f"changes.json[{idx}] missing change_id, term_id, or reason")
+        if not actor:
+            errors.append(f"changes.json[{cid or idx}] missing non-empty 'actor' (e.g. 'agent' or 'human')")
+        if not isinstance(ch.get("evidence_ids"), list):
+            errors.append(f"changes.json[{cid or idx}] must include 'evidence_ids' as a list")
         if action not in VALID_CHANGE_ACTIONS:
             errors.append(
                 f"changes.json[{cid or idx}] invalid action={action!r}; allowed={sorted(VALID_CHANGE_ACTIONS)}"
@@ -355,6 +384,18 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
                 errors.append(f"run-log.json missing required field: {req_k}")
         if network_policy == "offline_materials_only" and run_log.get("network_used") is not False:
             errors.append("run-log.json must record network_used=false under offline_materials_only")
+
+    # 7. summary.md substantive completeness check
+    summary_text = (out_dir / "summary.md").read_text(encoding="utf-8")
+    summary_lower = summary_text.lower()
+    if not any(k in summary_lower for k in ("collected", "收录")):
+        errors.append("summary.md must report collected term count/status")
+    if not any(k in summary_lower for k in ("pending", "待补证")):
+        errors.append("summary.md must report pending term count/status")
+    if not any(k in summary_lower for k in ("change", "revision", "修订", "变更")):
+        errors.append("summary.md must summarize key revisions/changes")
+    if not any(k in summary_lower for k in ("limitation", "unfinished", "未完成", "限制", "不足")):
+        errors.append("summary.md must state limitations or unfinished/shortfall reasons")
 
     summary = {
         "passed": len(errors) == 0,

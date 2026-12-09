@@ -898,3 +898,60 @@ def test_baseline_vs_skill_ablation_interception(tmp_path: Path, monkeypatch: py
     assert clean_passed and not clean_errs
     assert elapsed_ms < 5000.0
 
+
+def test_dual_path_output_sync(tmp_path: Path) -> None:
+    """Verify dual-path syncing to primary --output-dir (e.g. /app/output) and declared output_directory."""
+    build_mod = load_module("build_outputs")
+    verify_mod = load_module("verify_terminology")
+    result_mod = load_module("write_result")
+
+    input_path = setup_case_dir(tmp_path, "build", "C02_DUAL", include_legacy=False, include_cr=False)
+    draft = make_clean_audit_or_maintain_draft("C02_DUAL", include_hysteresis=False)
+    draft["changes"] = []
+    draft_path = tmp_path / "draft_dual.json"
+    write_json(draft_path, draft)
+
+    primary_dir = tmp_path / "app_output"
+    declared_mirror = input_path.parent / "outputs" / "C02_DUAL"
+    assert build_mod.main(["--input", str(input_path), "--draft", str(draft_path), "--output-dir", str(primary_dir)]) == 0
+
+    # Both primary and mirrored output directories must exist and pass verification
+    assert verify_mod.main(["--input", str(input_path), "--output-dir", str(primary_dir)]) == 0
+    assert verify_mod.main(["--input", str(input_path), "--output-dir", str(declared_mirror)]) == 0
+    assert (declared_mirror / "raw" / "terms.raw.json").is_file()
+
+    result_path = primary_dir / "result.json"
+    assert result_mod.main(["--input", str(input_path), "--output-dir", str(primary_dir), "--result-path", str(result_path)]) == 0
+    res = json.loads(result_path.read_text(encoding="utf-8"))
+    assert res["mirror_status"] == "synced"
+    assert Path(res["mirror_directory"]).resolve() == declared_mirror.resolve()
+
+
+def test_rejects_placeholder_usage_boundary_and_missing_read_scope(tmp_path: Path) -> None:
+    """Verify v3 gate rejects placeholder usage_boundary, missing read_scope, and incomplete changes."""
+    build_mod = load_module("build_outputs")
+    verify_mod = load_module("verify_terminology")
+
+    input_path = setup_case_dir(tmp_path, "audit", "C01_V3GATE", include_legacy=True, include_cr=False)
+    draft = make_clean_audit_or_maintain_draft("C01_V3GATE", include_hysteresis=False)
+    # 1. Placeholder usage_boundary on collected term
+    draft["terms"][0]["usage_boundary"] = "待核对"
+    # 2. Missing read_scope on a source entry
+    sources = json.loads((input_path.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
+    sources[0]["read_scope"] = ""
+    draft["sources"] = sources
+    # 3. Missing actor on a change record
+    draft["changes"][0]["actor"] = ""
+
+    draft_path = tmp_path / "draft_v3_bad.json"
+    write_json(draft_path, draft)
+    out_dir = tmp_path / "outputs" / "C01_V3GATE"
+    assert build_mod.main(["--input", str(input_path), "--draft", str(draft_path), "--output-dir", str(out_dir), "--no-mirror"]) == 0
+
+    passed, errors, _ = verify_mod.verify_outputs(input_path, out_dir)
+    assert not passed
+    assert any("usage_boundary is a placeholder or too vague" in e for e in errors)
+    assert any("missing actual reading scope" in e for e in errors)
+    assert any("missing non-empty 'actor'" in e for e in errors)
+
+
