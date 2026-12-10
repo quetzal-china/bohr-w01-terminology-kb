@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="500" viewBox="0 0 1200 500">
+  <title>W01 architecture · Bilingual scientific terminology KB</title>
+  <desc>The documented sequence inspects inputs, prechecks sources, drafts by mode, materializes outputs, verifies evidence and contract requirements, and writes the result. A blocking failure returns to the draft for correction. Missing read_scope emits a non-blocking warning.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5 0 7Z" fill="#566C88"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="498" rx="16" fill="#FAFBFC" stroke="#E2E8F0"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="40" y="52" fill="#48627C" font-size="13" font-weight="700" letter-spacing="1.45">W01 / WORKFLOW</text>
+    <text x="38" y="94" fill="#142235" font-size="37" font-weight="700" letter-spacing="-.8">From source excerpts to a governed terminology KB</text>
+    <text x="40" y="122" fill="#4C5E73" font-size="16">Build, audit or maintain canonical entries with verbatim evidence and traceable revisions.</text>
+    <g fill="none" stroke="#566C88" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M213 231h13"/><path d="M403 231h13"/><path d="M593 231h13"/><path d="M783 231h13"/><path d="M973 231h13"/>
+      <path d="M885 300v32q0 12-12 12H517q-12 0-12-12v-27"/>
+    </g>
+    <g transform="translate(40 159)">
+      <rect width="170" height="145" rx="12" fill="#E9F5FE" stroke="#B7D8EF"/>
+      <text x="17" y="25" fill="#21557D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">01</text>
+      <text x="17" y="53" fill="#152437" font-size="19" font-weight="700">Inspect inputs</text>
+      <text x="17" y="76" fill="#21557D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="600">inspect_terminology.py</text>
+      <path d="M17 89H153" stroke="#B7D8EF"/>
+      <text x="17" y="112" fill="#35475C" font-size="12">Case scope + sources</text>
+      <text x="17" y="130" fill="#35475C" font-size="12">Deduplicate work_id</text>
+    </g>
+    <g transform="translate(230 159)">
+      <rect width="170" height="145" rx="12" fill="#E9F5FE" stroke="#B7D8EF"/>
+      <text x="17" y="25" fill="#21557D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">1.5</text>
+      <text x="17" y="53" fill="#152437" font-size="19" font-weight="700">Precheck</text>
+      <text x="17" y="76" fill="#21557D" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="600">precheck_candidates.py</text>
+      <path d="M17 89H153" stroke="#B7D8EF"/>
+      <text x="17" y="112" fill="#35475C" font-size="12">Verbatim candidates</text>
+      <text x="17" y="130" fill="#35475C" font-size="12">Legacy defects</text>
+    </g>
+    <g transform="translate(420 159)">
+      <rect width="170" height="145" rx="12" fill="#FFF5E7" stroke="#E9CFA3"/>
+      <text x="17" y="25" fill="#795419" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">02</text>
+      <text x="17" y="53" fill="#152437" font-size="19" font-weight="700">Draft terms</text>
+      <text x="17" y="76" fill="#795419" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="600">Mode-specific reasoning</text>
+      <path d="M17 89H153" stroke="#E9CFA3"/>
+      <text x="17" y="112" fill="#35475C" font-size="12">Build / audit / maintain</text>
+      <text x="17" y="130" fill="#35475C" font-size="12">Track legacy IDs</text>
+    </g>
+    <g transform="translate(610 159)">
+      <rect width="170" height="145" rx="12" fill="#F1ECFB" stroke="#D8CAEF"/>
+      <text x="17" y="25" fill="#5C4484" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">03</text>
+      <text x="17" y="53" fill="#152437" font-size="19" font-weight="700">Build files</text>
+      <text x="17" y="76" fill="#5C4484" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="600">build_outputs.py</text>
+      <path d="M17 89H153" stroke="#D8CAEF"/>
+      <text x="17" y="112" fill="#35475C" font-size="12">Draft to UTF-8 outputs</text>
+      <text x="17" y="130" fill="#35475C" font-size="12">Preserve raw snapshots</text>
+    </g>
+    <g transform="translate(800 159)">
+      <rect width="170" height="145" rx="12" fill="#E7F7F1" stroke="#AFDCCE"/>
+      <text x="17" y="25" fill="#175C4E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">04</text>
+      <text x="17" y="53" fill="#152437" font-size="19" font-weight="700">Verify</text>
+      <text x="17" y="76" fill="#175C4E" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="600">verify_terminology.py</text>
+      <path d="M17 89H153" stroke="#AFDCCE"/>
+      <text x="17" y="112" fill="#35475C" font-size="12">Quote + link integrity</text>
+      <text x="17" y="130" fill="#35475C" font-size="12">Schema + provenance</text>
+    </g>
+    <g transform="translate(990 159)">
+      <rect width="170" height="145" rx="12" fill="#F1ECFB" stroke="#D8CAEF"/>
+      <text x="17" y="25" fill="#5C4484" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700">05</text>
+      <text x="17" y="53" fill="#152437" font-size="19" font-weight="700">Write result</text>
+      <text x="17" y="76" fill="#5C4484" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.2" font-weight="600">write_result.py</text>
+      <path d="M17 89H153" stroke="#D8CAEF"/>
+      <text x="17" y="112" fill="#35475C" font-size="12">Check required paths</text>
+      <text x="17" y="130" fill="#35475C" font-size="12">Emit strict JSON</text>
+    </g>
+    <text x="695" y="371" fill="#555168" font-size="13" font-weight="600" text-anchor="middle">Blocking failures return to the draft for correction</text>
+    <text x="1142" y="348" fill="#675140" font-size="12" font-weight="600" text-anchor="end">Missing read_scope</text>
+    <text x="1142" y="368" fill="#675140" font-size="12" text-anchor="end">Non-blocking warning</text>
+    <rect x="40" y="400" width="1120" height="66" rx="10" fill="#EDF2F8" stroke="#D7E1EC"/>
+    <text x="58" y="426" fill="#20364E" font-size="14" font-weight="700">Output contract</text>
+    <text x="58" y="450" fill="#354D66" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5">terms.json · pending.json · sources.json · evidence.json · changes.json · run-log.json · summary.md · raw/ · result.json</text>
+    <text x="1140" y="441" fill="#485B71" font-size="13" text-anchor="end">9 UTF-8 skill files</text>
+  </g>
+</svg>

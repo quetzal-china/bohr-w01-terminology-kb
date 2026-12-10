@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="480" viewBox="0 0 1200 480">
+  <title>W01 before and after · Bilingual terminology governance</title>
+  <desc>The manuscript fragments illustrate documented defect classes: singular and plural duplicates and the incorrect mapping of total pore volume to specific surface area. The canonical micropore example shows a pore width below two nanometers, a traceable evidence record, merge history and a non-blocking read_scope warning. The challenge brief reports 82.00 points for third place and 83.00 for first.</desc>
+  <rect x="1" y="1" width="1198" height="478" rx="16" fill="#FAFBFC" stroke="#E2E8F0"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="40" y="49" fill="#48627C" font-size="13" font-weight="700" letter-spacing="1.45">W01 / BEFORE &amp; AFTER</text>
+    <text x="38" y="86" fill="#142235" font-size="36" font-weight="700" letter-spacing="-.8">From manuscript variants to traceable terms</text>
+    <text x="40" y="113" fill="#4C5E73" font-size="15">Illustrative terminology records based on the documented audit cases</text>
+    <rect x="40" y="138" width="548" height="307" rx="13" fill="#FBF3F0" stroke="#EBD7D1"/>
+    <rect x="612" y="138" width="548" height="307" rx="13" fill="#F5F1FC" stroke="#DED2EF"/>
+    <text x="58" y="165" fill="#8A4D47" font-size="11" font-weight="700" letter-spacing="1.4">BEFORE</text>
+    <text x="630" y="165" fill="#624784" font-size="11" font-weight="700" letter-spacing="1.4">AFTER</text>
+    <text x="58" y="191" fill="#222C3B" font-size="20" font-weight="700">Fragmented raw manuscripts</text>
+    <text x="630" y="191" fill="#222C3B" font-size="20" font-weight="700">Governed bilingual terminology KB</text>
+    <g>
+      <path d="M58 208H538l20 20v32H58Z" fill="#FFFFFF" stroke="#E8D3CC"/>
+      <path d="M538 208v20h20" fill="#F7E9E3" stroke="#E8D3CC"/>
+      <path d="M74 220h12m-12 5h17m-17 5h10" stroke="#B88C83"/>
+      <text x="103" y="226" fill="#81534D" font-size="10" font-weight="700" letter-spacing="1">MANUSCRIPT A</text>
+      <text x="103" y="247" fill="#2C3543" font-size="16" font-weight="600">微孔 / micropores</text>
+      <text x="526" y="246" fill="#81534D" font-size="12" text-anchor="end">Plural form</text>
+      <path d="M69 269H544l20 20v32H69Z" fill="#FFFFFF" stroke="#E8D3CC"/>
+      <path d="M544 269v20h20" fill="#F7E9E3" stroke="#E8D3CC"/>
+      <path d="M85 281h12m-12 5h17m-17 5h10" stroke="#B88C83"/>
+      <text x="114" y="287" fill="#81534D" font-size="10" font-weight="700" letter-spacing="1">MANUSCRIPT B</text>
+      <text x="114" y="308" fill="#2C3543" font-size="16" font-weight="600">微孔 / micropore</text>
+      <text x="532" y="307" fill="#81534D" font-size="12" text-anchor="end">Singular form</text>
+      <path d="M80 330H550l20 20v33H80Z" fill="#FFF9F7" stroke="#DDB8AE"/>
+      <path d="M550 330v20h20" fill="#F4DDD5" stroke="#DDB8AE"/>
+      <path d="M96 342h12m-12 5h17m-17 5h10" stroke="#AD6B60"/>
+      <text x="125" y="348" fill="#81534D" font-size="10" font-weight="700" letter-spacing="1">LEGACY GLOSSARY</text>
+      <text x="125" y="370" fill="#763E39" font-size="16" font-weight="600">总孔容 / specific surface area</text>
+      <text x="538" y="369" fill="#81534D" font-size="12" text-anchor="end">Concept mismatch</text>
+    </g>
+    <text x="58" y="416" fill="#754F4B" font-size="13">Duplicate entries and a silent bilingual alias conflict</text>
+    <rect x="630" y="208" width="512" height="69" rx="8" fill="#FFFFFF" stroke="#DCCFEB"/>
+    <text x="648" y="229" fill="#654789" font-size="10" font-weight="700" letter-spacing="1.15">CANONICAL CN/EN PAIR</text>
+    <text x="648" y="257" fill="#261D38" font-size="23" font-weight="700">微孔 / micropore</text>
+    <path d="M894 223v38" stroke="#E1D8EE"/>
+    <text x="912" y="235" fill="#544764" font-size="12">Pore width &lt;2 nm</text>
+    <text x="912" y="255" fill="#544764" font-size="12">Excludes mesopores</text>
+    <rect x="630" y="286" width="246" height="61" rx="8" fill="#FFFFFF" stroke="#DCCFEB"/>
+    <rect x="886" y="286" width="256" height="61" rx="8" fill="#FFFFFF" stroke="#DCCFEB"/>
+    <text x="648" y="309" fill="#624784" font-size="12" font-weight="700">Traceable source</text>
+    <text x="648" y="330" fill="#544764" font-size="12">Verbatim quote · source ID · locator</text>
+    <text x="904" y="309" fill="#624784" font-size="12" font-weight="700">Version changelog</text>
+    <text x="904" y="330" fill="#544764" font-size="12">Example merge · T002 → T001</text>
+    <text x="630" y="370" fill="#695135" font-size="12">Review advisory · missing read_scope is non-blocking</text>
+    <rect x="630" y="382" width="512" height="46" rx="8" fill="#EAE0F8" stroke="#D5C4EC"/>
+    <text x="648" y="412" fill="#553679" font-size="21" font-weight="700">82.00 pts · #3 / 15</text>
+    <text x="1124" y="411" fill="#634382" font-size="13" font-weight="700" text-anchor="end">CHALLENGE RESULT · LEADER 83.00 PTS</text>
+  </g>
+</svg>

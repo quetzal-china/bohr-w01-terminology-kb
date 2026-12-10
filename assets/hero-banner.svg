@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="340" viewBox="0 0 1200 340">
+  <title>W01 · Bilingual Scientific Terminology KB Construction</title>
+  <desc>Bohrium AI Product Challenge, December 2026. W01 earned 82.00 points, placing third of fifteen at the same score as second place, and used four of five submissions, as reported in the brief. The submission documents sixteen passing tests and a Python standard-library implementation. The schematic illustrates a canonical Chinese–English term linked to evidence and change history.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#132038"/>
+    </linearGradient>
+    <linearGradient id="accent">
+      <stop offset="0" stop-color="#BBA3FF" stop-opacity="0"/><stop offset=".42" stop-color="#BBA3FF"/><stop offset=".76" stop-color="#7EDAF2"/><stop offset="1" stop-color="#7EDAF2" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#9F9BCB" opacity=".22"/>
+    </pattern>
+    <clipPath id="round"><rect x="1" y="1" width="1198" height="338" rx="16"/></clipPath>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0L6 3 0 6Z" fill="#9AABCD"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="338" rx="16" fill="url(#ground)" stroke="#33425A"/>
+  <g clip-path="url(#round)">
+    <path d="M744 0H1200V340H681Z" fill="url(#dots)"/>
+    <rect x="32" y="10" width="1136" height="10" rx="5" fill="url(#accent)" opacity=".13"/>
+    <rect x="32" y="14" width="1136" height="2" rx="1" fill="url(#accent)"/>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="46" y="68" fill="#C9B5FF" font-size="13" font-weight="700" letter-spacing="1.45">W01 · BOHRIUM AI PRODUCT CHALLENGE</text>
+    <g fill="#F8FAFC" font-size="48" font-weight="700" letter-spacing="-1.5">
+      <text x="44" y="133">Bilingual Scientific</text>
+      <text x="44" y="184">Terminology KB Construction</text>
+    </g>
+    <text x="46" y="220" fill="#94A3B8" font-size="19">Canonical CN/EN terms with verifiable quotes and change history.</text>
+    <text x="46" y="306" fill="#94A3B8" font-size="13">Dec 2026 · #3 / 15, tied on points with #2 · 4/5 submission quota used</text>
+  </g>
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace">
+    <rect x="46" y="247" width="144" height="34" rx="17" fill="#292243" stroke="#5A497D"/>
+    <rect x="202" y="247" width="150" height="34" rx="17" fill="#17273D" stroke="#334964"/>
+    <rect x="364" y="247" width="166" height="34" rx="17" fill="#17273D" stroke="#334964"/>
+    <g font-size="14" font-weight="700" text-anchor="middle">
+      <text x="118" y="269" fill="#E4D7FF">82.00 pts</text>
+      <text x="277" y="269" fill="#E0EBFA">16/16 pytest</text>
+      <text x="447" y="269" fill="#E0EBFA">0 external deps</text>
+    </g>
+    <rect x="770" y="49" width="382" height="242" rx="14" fill="#101C30" stroke="#465578"/>
+    <text x="789" y="75" fill="#B5C1DA" font-size="11" letter-spacing="1.5">TERM RECORD / EVIDENCE GRAPH</text>
+    <path d="M789 87H1133M789 250H1133" stroke="#3B4A69"/>
+    <rect x="788" y="96" width="345" height="146" fill="url(#dots)"/>
+    <g fill="none" stroke="#9AABCD" marker-end="url(#arrow)">
+      <path d="M966 166h13q10 0 10-10v-23q0-10 10-10h17"/>
+      <path d="M966 166h50"/>
+      <path d="M966 166h13q10 0 10 10v23q0 10 10 10h17"/>
+    </g>
+    <rect x="790" y="106" width="177" height="121" rx="8" fill="#201F3A" stroke="#7A66AC"/>
+    <text x="806" y="128" fill="#C9B5FF" font-size="10" letter-spacing="1">CANONICAL CN/EN</text>
+    <path d="M806 138H951M806 179H951" stroke="#504369"/>
+    <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+      <text x="806" y="165" fill="#F8FAFC" font-size="18" font-weight="700">微孔 / micropore</text>
+    </g>
+    <text x="806" y="203" fill="#DAD0F5" font-size="12">Pore width &lt;2 nm</text>
+    <g fill="#172842" stroke="#4C6589">
+      <rect x="1020" y="108" width="112" height="30" rx="6"/>
+      <rect x="1020" y="151" width="112" height="30" rx="6"/>
+      <rect x="1020" y="194" width="112" height="30" rx="6"/>
+    </g>
+    <g fill="#DBE7FA" font-size="11">
+      <text x="1033" y="127">Source ID</text>
+      <text x="1033" y="170">Excerpt ID</text>
+      <text x="1033" y="213">Locator</text>
+    </g>
+    <text x="790" y="273" fill="#C9B5FF" font-size="11" font-weight="700">VERBATIM EVIDENCE</text>
+    <path d="M937 269h53" stroke="#647699" stroke-dasharray="2 4"/>
+    <text x="1013" y="273" fill="#BCD2EE" font-size="11" font-weight="700">CHANGE HISTORY</text>
+  </g>
+</svg>
