@@ -196,7 +196,7 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
                 continue
             excerpt_map[(sid, ex_id)] = ex
 
-    # 2b. Load original input source_index (when available) for advisory quotation cross-check
+    # Compare retained input excerpt IDs against the frozen material as well.
     orig_excerpt_map: dict[tuple[str, str], str] = {}
     orig_src_path = resolve_rel(base_dir, cfg.get("source_index"))
     if orig_src_path and orig_src_path.is_file():
@@ -210,8 +210,8 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
                     oex_id = str(oex.get("excerpt_id", "")).strip()
                     if oex_id:
                         orig_excerpt_map[(osid, oex_id)] = normalize_quote(str(oex.get("quote", "")))
-        except Exception:
-            orig_excerpt_map = {}
+        except (OSError, ValueError, AttributeError, TypeError) as exc:
+            warnings.append(f"Could not cross-check original input source_index: {exc}")
 
     # 3. Validate terms.json and pending.json (10 required fields + status + unique IDs)
     seen_term_ids: set[str] = set()
@@ -317,27 +317,17 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
                 f"quote {ev_quote_norm!r} not found verbatim in {sid}/{ex_id}"
             )
         elif orig_excerpt_map:
-            # Advisory cross-check against original input source_index (non-blocking WARN)
             orig_quote_norm = orig_excerpt_map.get((sid, ex_id))
             if orig_quote_norm is None:
                 warnings.append(
                     f"evidence.json[{eid}] original-source cross-check: ({sid!r}, {ex_id!r}) not found in original input source_index"
                 )
-            elif ev_quote_norm not in orig_quote_norm and src_quote_norm not in orig_quote_norm:
-                warnings.append(
-                    f"evidence.json[{eid}] original-source quote discrepancy: "
-                    f"neither quote nor output excerpt matches original input {sid}/{ex_id}"
-                )
-            elif ev_quote_norm not in orig_quote_norm:
-                warnings.append(
+            elif orig_quote_norm and ev_quote_norm not in orig_quote_norm:
+                messages = errors if network_policy == "offline_materials_only" else warnings
+                messages.append(
                     f"evidence.json[{eid}] original-source quote discrepancy: "
                     f"quote does not match original input {sid}/{ex_id}"
                 )
-
-    # Check term -> evidence links
-    for tid, eid in term_ev_refs:
-        if eid not in ev_by_id:
-            errors.append(f"Broken evidence_id link: term {tid} references missing {eid!r}")
 
     # 5. Validate changes.json and legacy term_id preservation in audit/maintain modes
     merged_or_retired_ids: dict[str, dict[str, Any]] = {}
@@ -374,6 +364,15 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
             merged_or_retired_ids[ctid] = ch
         elif action == "deprecate":
             merged_or_retired_ids[ctid] = ch
+
+    for tid, eid in term_ev_refs:
+        if eid not in ev_by_id:
+            errors.append(f"Broken evidence_id link: term {tid} references missing {eid!r}")
+            continue
+        evidence_term = str(ev_by_id[eid]["term_id"]).strip()
+        change = merged_or_retired_ids.get(evidence_term, {})
+        if evidence_term != tid and change.get("merged_into") != tid:
+            errors.append(f"Evidence ownership mismatch: term {tid} references {eid!r} for {evidence_term!r}")
 
     # Verify every evidence.term_id points to an active or tracked merged term_id
     for eid, ev in ev_by_id.items():

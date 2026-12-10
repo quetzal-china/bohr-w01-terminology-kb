@@ -848,7 +848,7 @@ def test_precheck_maintain_builds_change_skeleton(tmp_path: Path) -> None:
     assert merge_items[0]["before"] is not None
 
 
-def test_baseline_vs_skill_ablation_interception(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_c01_injected_fault_interception(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Reproducible ablation: naive/unassisted outputs with 4 typical errors vs Skill gate."""
     import time
 
@@ -859,7 +859,7 @@ def test_baseline_vs_skill_ablation_interception(tmp_path: Path, monkeypatch: py
 
     input_path = setup_case_dir(tmp_path, "audit", "C01_ABLATION", include_legacy=True, include_cr=False)
 
-    # 4 typical naive-baseline failure cases (unassisted output without precheck + verify gate)
+    # 4 representative faults injected into a clean fixture
     naive_cases = [
         ("paraphrased_quote", lambda d: d["evidence"][0].__setitem__("quote", "Paraphrased micropore < 2 nm")),
         ("broken_evidence_link", lambda d: d["terms"][0]["evidence_ids"].append("E404_NONE")),
@@ -872,7 +872,7 @@ def test_baseline_vs_skill_ablation_interception(tmp_path: Path, monkeypatch: py
     precheck_res = precheck_mod.run_precheck(input_path)
     assert precheck_res["audit"]["defect_count"] >= 4
 
-    # 2. Verify Skill gate catches 4/4 naive baseline errors (100% interception)
+    # 2. Verify Skill gate catches 4/4 injected faults (100% interception)
     intercepted = 0
     for name, mutator in naive_cases:
         draft = make_clean_audit_or_maintain_draft("C01_ABLATION", include_hysteresis=False)
@@ -963,9 +963,8 @@ def test_usage_boundary_and_relaxed_v4_gates(tmp_path: Path) -> None:
     assert any("missing actual reading scope" in w for w in summary_ok["warnings"])
 
 
-def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
-    """Real same-input C02 build comparison: unassisted baseline vs full Skill pipeline."""
-    import time
+def test_c02_clean_fixture_and_injected_faults(tmp_path: Path) -> None:
+    """Check a hand-written C02 fixture and an intentionally corrupted copy."""
 
     precheck_mod = load_module("precheck_candidates")
     build_mod = load_module("build_outputs")
@@ -979,11 +978,10 @@ def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
         for ex in s["excerpts"]
     }
 
-    # --- Group A: Baseline (no Skill precheck/verify gate; typical unassisted C02 mistakes) ---
-    t_base_0 = time.perf_counter()
+    # --- Group A: Intentionally corrupted fixture ---
     base_draft = make_clean_audit_or_maintain_draft("C02_COMPARE", include_hysteresis=True)
     base_draft["changes"] = []
-    # Unassisted mistakes: (1) paraphrased quote, (2) keyword-only S04 mislabeled as definition + collected, (3) broken evidence_id
+    # Injected faults: (1) paraphrased quote, (2) keyword-only S04 mislabeled as definition + collected, (3) broken evidence_id
     base_draft["evidence"][0]["quote"] = "Micropores have internal width below 2 nanometers."
     hyst = [p for p in base_draft["pending"] if p["term_id"] == "T008"][0]
     hyst["status"] = "collected"
@@ -997,9 +995,8 @@ def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
     write_json(base_dp, base_draft)
     base_od = tmp_path / "outputs" / "C02_BASE"
     build_mod.main(["--input", str(input_path), "--draft", str(base_dp), "--output-dir", str(base_od), "--no-mirror"])
-    base_ms = (time.perf_counter() - t_base_0) * 1000.0
 
-    # Measure baseline quality metrics objectively
+    # Count the faults in the corrupted fixture
     base_ev = base_draft["evidence"]
     base_ev_ids = {e["evidence_id"] for e in base_ev}
     base_verbatim_hits = sum(
@@ -1021,8 +1018,7 @@ def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
     )
     base_passed, base_errors, _ = verify_mod.verify_outputs(input_path, base_od)
 
-    # --- Group B: Skill Pipeline (precheck_candidates + build_outputs + verify_terminology) ---
-    t_skill_0 = time.perf_counter()
+    # --- Group B: Clean fixture and separate candidate extraction check ---
     precheck_res = precheck_mod.run_precheck(input_path)
     assert precheck_res["build"]["candidate_count"] >= 5
 
@@ -1034,7 +1030,6 @@ def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
     skill_od = tmp_path / "outputs" / "C02_SKILL"
     assert build_mod.main(["--input", str(input_path), "--draft", str(skill_dp), "--output-dir", str(skill_od), "--no-mirror"]) == 0
     skill_passed, skill_errors, _ = verify_mod.verify_outputs(input_path, skill_od)
-    skill_ms = (time.perf_counter() - t_skill_0) * 1000.0
 
     skill_ev = skill_draft["evidence"]
     skill_ev_ids = {e["evidence_id"] for e in skill_ev}
@@ -1056,7 +1051,7 @@ def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
         if eid not in skill_ev_ids
     )
 
-    # Assert strict superiority of Skill pipeline over unassisted baseline
+    # Check rejection of corruption and acceptance of the clean fixture
     assert not base_passed and len(base_errors) >= 2
     assert base_verbatim_hits == len(base_ev) - 1  # 7/8 = 87.5%
     assert base_mislabeled_defs == 1
@@ -1068,15 +1063,7 @@ def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
     assert skill_verbatim_hits == len(skill_ev)  # 8/8 = 100%
     assert skill_mislabeled_defs == 0
     assert skill_broken_links == 0
-    assert base_ms >= 0 and skill_ms < 5000.0
-    print(
-        f"\n[C02 Comparison] Baseline: collected={len(base_draft['terms'])}, pending={len(base_draft['pending'])}, "
-        f"verbatim={base_verbatim_hits}/{len(base_ev)}, mislabeled_def={base_mislabeled_defs}, "
-        f"broken_links={base_broken_links}, gate_pass={base_passed}, time={base_ms:.1f}ms | "
-        f"Skill: collected={len(skill_draft['terms'])}, pending={len(skill_draft['pending'])}, "
-        f"verbatim={skill_verbatim_hits}/{len(skill_ev)}, mislabeled_def={skill_mislabeled_defs}, "
-        f"broken_links={skill_broken_links}, gate_pass={skill_passed}, time={skill_ms:.1f}ms"
-    )
+
 
 
 def test_v5_longest_match_no_false_positive_on_t006() -> None:
@@ -1104,8 +1091,8 @@ def test_v5_longest_match_no_false_positive_on_t006() -> None:
     assert "concept_mismatch between zh and en" in warnings[0]
 
 
-def test_v5_advisory_original_source_quote_crosscheck(tmp_path: Path) -> None:
-    """Verify advisory WARN when mutated output excerpt+quote disagrees with original source_index, and 0 warnings when faithful."""
+def test_v5_frozen_original_source_quote_crosscheck(tmp_path: Path) -> None:
+    """Verify that changing both copies of a frozen offline quote still fails."""
     build_mod = load_module("build_outputs")
     verify_mod = load_module("verify_terminology")
 
@@ -1122,7 +1109,7 @@ def test_v5_advisory_original_source_quote_crosscheck(tmp_path: Path) -> None:
     assert ok_f and not errs_f
     assert not any("original-source" in w for w in sum_f["warnings"])
 
-    # Case 2: Mutate output sources excerpt AND evidence quote together -> PASS (advisory only) with explicit WARN
+    # Case 2: Mutate output sources excerpt AND evidence quote together -> FAIL against the frozen input excerpt
     tampered_draft = make_clean_audit_or_maintain_draft("C02_ORIGCHECK", include_hysteresis=False)
     tampered_draft["changes"] = []
     sources = json.loads((input_path.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
@@ -1138,10 +1125,22 @@ def test_v5_advisory_original_source_quote_crosscheck(tmp_path: Path) -> None:
     run_log = json.loads((tampered_od / "run-log.json").read_text(encoding="utf-8"))
     assert run_log["sources_overridden_from_draft"] is True
 
-    ok_t, errs_t, sum_t = verify_mod.verify_outputs(input_path, tampered_od)
-    assert ok_t and not errs_t  # Advisory WARN only (non-blocking)
-    assert any("original-source quote discrepancy" in w for w in sum_t["warnings"])
+    ok_t, errs_t, _ = verify_mod.verify_outputs(input_path, tampered_od)
+    assert not ok_t
+    assert any("original-source quote discrepancy" in e for e in errs_t)
 
 
+def test_rejects_evidence_assigned_to_a_different_concept(tmp_path: Path) -> None:
+    build_mod = load_module("build_outputs")
+    verify_mod = load_module("verify_terminology")
+    input_path = setup_case_dir(tmp_path, "audit", "C01_WRONG_OWNER", include_legacy=True, include_cr=False)
+    draft = make_clean_audit_or_maintain_draft("C01_WRONG_OWNER")
+    draft["terms"][0]["evidence_ids"].append("E002")
+    draft_path = tmp_path / "draft.json"
+    write_json(draft_path, draft)
+    out = tmp_path / "output"
 
-
+    assert build_mod.main(["--input", str(input_path), "--draft", str(draft_path), "--output-dir", str(out), "--no-mirror"]) == 0
+    ok, errors, _ = verify_mod.verify_outputs(input_path, out)
+    assert not ok
+    assert any("Evidence ownership mismatch: term T001 references 'E002' for 'T003'" in err for err in errors)

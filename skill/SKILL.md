@@ -61,7 +61,7 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/precheck_candidates.py \
 
 Mode-specific deterministic output in `precheck.json`:
 - **`audit`**: pinpoints every defect line-by-line (non-verbatim/paraphrased `quote`, keyword-only mislabeled as `definition` or `collected`, same-`work_id` pseudo-independent evidence, missing `usage_boundary`/`aliases`/`locator` or illegal `support_type`, suspicious concept conflation / zh-en `concept_mismatch`).
-- **`build`**: scans all `sources.json` excerpts for bilingual parenthetical pairs (`中文 (English, ABBR)`), abbreviation patterns, and colon definitions, outputting verbatim `quote` + exact `source_id`/`excerpt_id`/`locator` candidates directly.
+- **`build`**: scans `sources.json` for bilingual pairs, abbreviations and definition patterns, with verbatim quotes and locators. Treat these matches as leads and check all requested concepts against the supplied excerpts.
 - **`maintain`**: combines legacy pre-audit with a `changes_skeleton` covering every `change_requests` item, pre-filling `before` and preserving all legacy `term_id`s and `merged_into` destinations.
 
 ### Step 2: Mode-Specific Deterministic + Reasoning Processing
@@ -80,7 +80,7 @@ Produce a structured candidate draft JSON (`<work_dir>/draft.json`) following th
   3. Preserve legacy `term_id` wherever possible. Record every revision, demotion to `pending`, or merge in `changes` with full `before`, `after`, `action`, `reason`, and `evidence_ids`.
 
 - **Mode `maintain` (Execute Change Requests)**:
-  1. Start from `existing_library` and `existing_evidence`; process every item in `change_requests` (add, revise, merge, verify boundary, demote to `pending`, deduplicate same-paper `work_id`, document inaccessible full-text impact).
+  1. Start from `existing_library` and `existing_evidence`. For each request, record its ID, outcome and evidence or access limitation in `changes.json` or `summary.md`. Include no-change decisions, such as an already-correct boundary or a repeated entry point for the same `work_id`.
   2. Preserve legacy `term_id`. For merges, record the retired ID's fate (`merged_into`) in `changes`; NEVER silently delete any legacy `term_id`.
   3. If full text is unavailable, document `access_failed` / `unread` / `missing` honestly and route unverified additions to `pending`.
 
@@ -110,8 +110,8 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/verify_terminology.py \
 The gate enforces (exit code `0` = PASS, non-zero = FAIL):
 1. All 7 required files exist, are valid UTF-8, and parse cleanly without `NaN`/`Infinity`.
 2. Every term in `terms.json` (`status="collected"`) and `pending.json` (`status="pending"`) has all 10 required fields (`term_id`, `zh`, `en`, `subfield`, `definition`, `usage_boundary`, `aliases`, `evidence_ids`, `status`, `status_reason`), non-placeholder `usage_boundary` on collected terms (concise scientific boundaries like `<2 nm` are allowed), and no duplicate `term_id`.
-3. **Zero-fabrication quote check**: every `evidence.json` `quote` matches a real excerpt in `sources.json` (whitespace-normalized substring of the referenced `excerpt_id`); missing `read_scope` emits a non-blocking `WARN`.
-4. **Referential integrity**: `evidence_ids` -> `evidence.json`, `source_id`/`excerpt_id` -> `sources.json`, `support_type` in `{term_usage, definition, bilingual_mapping}`.
+3. **Verbatim quote check**: every evidence quote matches its referenced output excerpt. For a known excerpt supplied in the offline input, the quote must also match that original. Missing reading scope or an excerpt ID absent from the original index emits a warning.
+4. **Referential integrity**: each evidence ID belongs to the citing term or a documented merge into it. Use a separate evidence row to support a different term with the same excerpt.
 5. **Legacy provenance (`audit`/`maintain`)**: every legacy `term_id` is preserved in `terms.json`/`pending.json` or explicitly tracked in `changes.json` with `before`/`after` (and `merged_into` for merges; `actor` is optional for automated edits and `actor="human"` for manual edits).
 6. **Run provenance**: `raw/` snapshot directory and `run-log.json` (honoring `network_policy`) exist and pass.
 

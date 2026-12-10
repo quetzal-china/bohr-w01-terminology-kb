@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Bohrium%20W01-82.00%20(%233%2F15%2C%201pt%20off%20%231)-10B981?style=for-the-badge" alt="Bohrium W01 Live Score 82.00 (#3/15)" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Dependencies-Pure%20Stdlib%20Only-0EA5E9?style=for-the-badge" alt="Pure Python Stdlib Only" />
-  <img src="https://img.shields.io/badge/Pytest-16%2F16%20Passed-22C55E?style=for-the-badge" alt="Pytest 16/16 Passed" />
+  <img src="https://img.shields.io/badge/Pytest-19%2F19%20Passed-22C55E?style=for-the-badge" alt="Pytest 19/19 Passed" />
   <img src="https://img.shields.io/badge/Harbor%20Pack-UTF--8%20Verified-6366F1?style=for-the-badge" alt="Harbor Pack Checked" />
 </p>
 
@@ -140,19 +140,19 @@ PYTHONDONTWRITEBYTECODE=1 python tools/pack_check.py
 
 ## Verified Results
 
-All metrics below are directly measured from live Bohrium leaderboard runs and local automated verification (no fabricated benchmarks):
+The leaderboard result is historical. The local tests exercise the current candidate.
 
 | Verification Dimension | Verified Result | Details |
 |---|---|---|
 | **Bohrium AI Product Challenge (W01)** | **`82.00`** | Live **`#3 / 15`** (tied `#2` at `82.00`, `1.00 pt` off `#1 = 83.00`, `4/5` quota used, `challenge-4ca18f1d`) |
-| **Automated Test Suite (`pytest -v`)** | **`16 / 16 PASSED`** | Covers `C01 audit` / `C02 build` / `C03 maintain`, Step 1.5 across all 3 modes, same-input baseline vs. Skill comparison, 4/4 ablation interception, dual-path sync, `<2 nm` & v4 gate, `cv2=None`, and negative gates |
+| **Automated Test Suite (`pytest -v`)** | **`19 / 19 PASSED`** | Covers `C01 audit` / `C02 build` / `C03 maintain`, Step 1.5 across all 3 modes, C01 and C02 fault injection, frozen source quotes, evidence ownership, dual-path sync, `<2 nm` & v4 gate, `cv2=None`, and negative gates |
 | **Harbor Pack Preflight (`pack_check.py`)** | **`PASS (0 issues)`** | `9` pure UTF-8 text files in `skill/`, `SKILL.md` = `130` lines, AST-verified `stdlib-only`, zero `__pycache__`/`.pyc`/binaries/secrets |
-| **C02 Same-Input Baseline vs. Skill** | **`100%` Verbatim** | Verbatim quotes `8/8 (100%)` vs. `7/8 (87.5%)`; mislabeled definitions `0` vs. `1`; broken links `0` vs. `1`; gate `PASS` vs. `FAIL` (`87.3 ms`) |
+| **C02 Fault Injection** | **Clean fixture passes** | The hand-written fixture has eight verbatim quotes. A copy with an injected paraphrase and broken link fails verification. |
 | **C01 Defect Interception Ablation** | **`4 / 4 (100%)`** | Intercepted 100% of injected paraphrased quote, broken link, illegal `support_type`, and dropped legacy `term_id` errors (`cv2=None`) |
 
 ### Honest Limitations
 
-- **Controlled Script-Level Ablations**: Local ablation tests measure deterministic defect interception on controlled inputs and do not claim unmeasured external LLM leaderboard gains beyond our live Bohrium `82.00` score.
+- **Evidence scope**. Python fixture tests measure script behavior. Quality and efficiency gains would require independent Agent runs under matched conditions.
 - **Non-Standard Implicit Definitions**: `precheck_candidates.py` regex extractors cover bilingual parenthetical pairs, English abbreviations, and colon definitions; implicit cross-sentence definitions still rely on Step 2 semantic reasoning by the agent.
 - **Offline Paywall Honesty**: Under `offline_materials_only`, terms backed solely by `access_failed` or keyword-only abstracts remain honestly queued in `pending.json` until full-text excerpts are supplied.
 
@@ -183,7 +183,7 @@ bohr-w01-terminology-kb/
 │   ├── before-after.svg                    # Before/After terminology governance comparison diagram
 │   └── architecture.svg                    # 5-step pure-stdlib governance architecture diagram
 ├── tests/
-│   └── test_w01.py                         # 16-test end-to-end, ablation & negative-gate regression suite
+│   └── test_w01.py                         # 19-test end-to-end, ablation & negative-gate regression suite
 └── tools/
     └── pack_check.py                       # Harbor UTF-8 / AST stdlib-only / secret-scan preflight checker
 ```
