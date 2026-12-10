@@ -146,13 +146,15 @@ The leaderboard result is historical. The local tests exercise the current candi
 |---|---|---|
 | **Bohrium AI Product Challenge (W01)** | **`82.00`** | Live **`#3 / 15`** (tied `#2` at `82.00`, `1.00 pt` off `#1 = 83.00`, `4/5` quota used, `challenge-4ca18f1d`) |
 | **Automated Test Suite (`pytest -v`)** | **`19 / 19 PASSED`** | Covers `C01 audit` / `C02 build` / `C03 maintain`, Step 1.5 across all 3 modes, C01 and C02 fault injection, frozen source quotes, evidence ownership, dual-path sync, `<2 nm` & v4 gate, `cv2=None`, and negative gates |
-| **Harbor Pack Preflight (`pack_check.py`)** | **`PASS (0 issues)`** | `46` UTF-8 text files including the supplemental study, `SKILL.md` = `130` lines, stdlib-only |
+| **Harbor Pack Preflight (`pack_check.py`)** | **`PASS (0 issues)`** | `50` UTF-8 text files including the supplemental study and reviewed library, `SKILL.md` = `130` lines, stdlib-only |
 | **C02 Fault Injection** | **Clean fixture passes** | The hand-written fixture has eight verbatim quotes. A copy with an injected paraphrase and broken link fails verification. |
 | **C01 Defect Interception Ablation** | **`4 / 4 (100%)`** | Intercepted 100% of injected paraphrased quote, broken link, illegal `support_type`, and dropped legacy `term_id` errors (`cv2=None`) |
 
 ### Honest Limitations
 
 - **Matched Agent study**. Two independent Codex sessions completed a self-prepared offline build case using the same input, model, tools and budget. Both collected six terms, left one pending and matched 17 of 17 quotations. The Skill arm took 118.577 s and seven tool calls, while the base arm took 107.134 s and five calls. This pair showed no net quality or efficiency gain. The bundle includes the frozen inputs, raw outputs, sanitized traces and scoring script. [Supplemental study](skill/examples/c02-open-study/README.md)
+- **Supplemental contract check**. A separate archival check with the Skill verifier passed the Skill arm with no warnings. The base arm's run log lacked the verifier's required `network_policy` field. The frozen comparison rubric reports both arms independently of this check.
+- **Reviewed terminology library**. A separate post-run review retained four terms and routed three to pending. Each edit records the original field values, revised values and supporting evidence. [Reviewed library](skill/examples/c02-open-study/curated/README.md)
 - **Non-Standard Implicit Definitions**: `precheck_candidates.py` regex extractors cover bilingual parenthetical pairs, English abbreviations, and colon definitions; implicit cross-sentence definitions still rely on Step 2 semantic reasoning by the agent.
 - **Offline Paywall Honesty**: Under `offline_materials_only`, terms backed solely by `access_failed` or keyword-only abstracts remain honestly queued in `pending.json` until full-text excerpts are supplied.
 

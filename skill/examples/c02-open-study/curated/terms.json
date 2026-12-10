@@ -1,0 +1,78 @@
+{
+  "library_version": "1.0.1",
+  "case_id": "C02-SUPPLEMENT-A",
+  "domain": "材料科学",
+  "subfield": "多孔材料气体吸附与孔结构表征",
+  "terms": [
+    {
+      "term_id": "T001",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔分类与孔径分布",
+      "definition": "在气体物理吸附孔宽分类中，孔宽约不超过 2.0 nm 的孔。",
+      "usage_boundary": "按孔宽对多孔固体分类时，中文摘录以 <2 nm 为微孔，2–50 nm 为介孔，>50 nm 为大孔。Gold Book 的约 2.0 nm 为近似界限，遇到临界值应注明采用的分类约定。微孔指孔本身，微孔容指充满这类孔所对应的吸附质体积。",
+      "aliases": [
+        "micropores"
+      ],
+      "evidence_ids": [
+        "EV001",
+        "EV002"
+      ],
+      "status": "collected",
+      "status_reason": "Gold Book 的英文定义与中文孔宽分类指向同一孔级，两处对 2 nm 界值的表述分别保留。"
+    },
+    {
+      "term_id": "T002",
+      "zh": "介孔",
+      "en": "mesopore",
+      "subfield": "孔分类与孔径分布",
+      "definition": "在气体物理吸附孔宽分类中，孔宽按所引中文分类为 2–50 nm 的中等尺寸孔。",
+      "usage_boundary": "在按孔宽分级时，介孔介于微孔和大孔之间。按所引中文分类，微孔宽度 <2 nm，大孔宽度 >50 nm。采用其他界值表述时应注明分类约定。介孔指这一尺寸范围内的孔，介孔尺寸分布描述该范围内不同尺寸孔的分布。",
+      "aliases": [
+        "mesopores"
+      ],
+      "evidence_ids": [
+        "EV003",
+        "EV004",
+        "EV005"
+      ],
+      "status": "collected",
+      "status_reason": "Gold Book 给出英文定性定义，中文摘录提供可核对的孔宽范围。"
+    },
+    {
+      "term_id": "T004",
+      "zh": "BET 比表面积",
+      "en": "Brunauer–Emmett–Teller surface area",
+      "subfield": "孔容与比表面积",
+      "definition": "由气体吸附等温线经 Brunauer–Emmett–Teller（BET）模型求得的表面积。",
+      "usage_boundary": "适用于用 BET 模型处理气体吸附等温线的表面积测定。所引中文例子采用氮气吸附–脱附等温线；孔容描述体积，与此处的面积不同。",
+      "aliases": [
+        "BET surface area"
+      ],
+      "evidence_ids": [
+        "EV007",
+        "EV008"
+      ],
+      "status": "collected",
+      "status_reason": "EV007 载明英文术语的测定模型；EV008 给出用 BET 方程计算比表面积的中文语境。冻结摘录未载明拟合窗口、质量基准或微孔填充影响。"
+    },
+    {
+      "term_id": "T005",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线及回滞",
+      "definition": "在气体吸附表征中，以吸附质相对压力为自变量，记录固体表面气体吸附量的曲线。",
+      "usage_boundary": "用于所引气体吸附表征语境。可按需要说明所用吸附或脱附分支；单点吸附量不足以描述整条压力关系曲线。",
+      "aliases": [
+        "adsorption isotherms"
+      ],
+      "evidence_ids": [
+        "EV009",
+        "EV010",
+        "EV011"
+      ],
+      "status": "collected",
+      "status_reason": "EV009 说明相对压力与吸附量的坐标关系，EV010、EV011 提供所引分支及中文等温线语境。平衡判定、温度控制和相对压力定义未从本组摘录核实。"
+    }
+  ]
+}
