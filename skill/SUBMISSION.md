@@ -19,30 +19,16 @@
 
 本 Skill 全部采用 **Python 标准库**（零外部依赖，严禁 `cv2`），通过清晰的职责分层将推理与确定性校验解耦：
 
-1. **入口规范 `SKILL.md`**（含 YAML frontmatter）：
-   - 强制 **Step 0** 读取 `/input/case.json`、`/input/task.md`、案例 `input.json` 与 `environment/resources.yaml`；
-   - 明确离线诚实原则（`missing` / `unread` / `access_failed` / `concept_mismatch`）、不重复计数 `source-cards/` 与同论文 `work_id`、以及接入 `precheck_candidates.py`（Step 1.5）后的完整闭环调用协议。
-2. **规则与 Schema 参考 `references/AUDIT_AND_SCHEMA_RULES.md`**：
-   - 提供 7 类交付文件与中间草案 `draft.json` 的标准 JSON 结构；
-   - 给出 `build`/`audit`/`maintain` 三模式判定准则、科学概念防误并清单（孔宽 vs 孔径分布、比表面积 vs 总孔容、吸附等温线 vs 回滞环、微孔/介孔/大孔边界）及原文短引文 vs 编者转述正反示例。
-3. **5 个纯标准库确定性脚本（`scripts/`）**：
-   - `inspect_terminology.py`（Step 1）：解析 `input.json` 及关联材料，统计 `source_id` 与去重 `work_id`（自动识别同论文多入口）、扫描旧表基础异常并枚举 `change_requests`。
-   - `precheck_candidates.py`（Step 1.5，v2 新增核心提效与纠错引擎）：
-     - `audit` 模式：逐条预审旧表与旧证据，直接输出 5 类精准缺陷清单与修复建议：① 非原文转述/不存在的 `quote`（附带真实摘录对照）；② 仅出现关键词（如 `关键词：...`）却误标 `support_type=definition` 或 `status=collected`；③ 同一 `work_id` 多入口伪独立证据警告；④ 缺失 `usage_boundary`/`aliases`/`locator` 或非法 `support_type`；⑤ 可疑概念强行合并与中英错配（`concept_mismatch`）警告。
-     - `build` 模式：自动扫描 `sources.json` 全部 `excerpts`，按中英文括号配对（如 `比表面积 (specific surface area, SSA)`）、英文缩写模式与冒号定义句式，直接生成带精确 `source_id`/`excerpt_id`/`verbatim quote`/`locator` 的候选术语草案，杜绝人工抄错引文或编造定位。
-     - `maintain` 模式：结合旧表预审并自动解析 `change_requests`，生成带 `before`/`after` 骨架与 `merged_into` 去向的变更模板，确保旧 `term_id` 零丢失。
-   - `build_outputs.py`（Step 3）：将候选草案落盘为标准 UTF-8 的 7 个文件，并在 `<output_dir>/raw/` 自动保存原始输出快照；支持**双路径安全对齐**（当 `--output-dir` 如 `/app/output` 与 `input.json["output_directory"]` 如 `outputs/C01` 不同且目标为安全可写相对路径时，自动镜像 7 个文件与 `raw/` 至双路径，只读挂载时优雅降级记录 `skipped_readonly`）；空 `pending`/`changes` 仍保留合法空数组 JSON，严禁覆盖 `materials/`。
-   - `verify_terminology.py`（Step 4）：强确定性自检门控（PASS 返回 `0`，FAIL 返回 `1`），精准区分**阻断型错误（FAIL）**与**提示型建议（WARN）**：
-     - 阻断型校验：7 文件完整性与严格无 `NaN` JSON、10 必需字段与合法 `status`、拦截已收录条目为空或明确占位符（如 `TBD`/`TODO`/`待定`/`待核对`）的 `usage_boundary`（放行 `<2 nm` 等简短精确学术边界）、**原文短引文零编造校验**（NFKC + 空白规范化子串比对）、引用完整性与 `support_type`、`audit`/`maintain` 旧 `term_id` 保留与 `before`/`after`（及合并 `merged_into`）、`raw/` 快照及 `run-log.json` 网络策略一致性；
-     - 非阻断型提示（`WARN`，不阻断 `result.json` 产出）：`sources.json` 缺失 `read_scope`、原始索引中未提供对应摘录 ID，或 `summary.md` 缺少建议段落。
-   - `write_result.py`（Step 5）：核实全部交付文件与 `raw/` 均存在且非空后，以 `allow_nan=False` 生成符合 `/input/case.json` `output_contract` 的 `/app/output/result.json`，并准确记录 `output_directory`、`declared_output_directory`、`mirror_directory` 与 `mirror_status`。
-4. **复用到新案例**：只需提供符合 `writing25-input@1.0` 的新领域 `input.json` 与 `sources.json`（及可选旧表/变更请求），按 `SKILL.md` Step 0 → Step 5 执行即可，无需修改任何脚本代码。
+1. `SKILL.md` 先让 Agent 阅读当前案例，再按 `build`、`audit` 或 `maintain` 整理证据。中英文可由不同来源提供，但必须能核对原文词形和概念对应。缺少一方原文的工作译名入待补证。定义、别名和使用边界只写材料可支持的内容。
+2. `references/AUDIT_AND_SCHEMA_RULES.md` 说明草稿、证据、待补证和变更记录的 JSON 结构。`inspect_terminology.py` 和 `precheck_candidates.py` 可选，用于检查材料、提供候选或审计线索。
+3. 正常入口为 `python scripts/build_outputs.py --input INPUT --draft DRAFT --output-dir OUTPUT --result-path RESULT`。命令验证后才发布七项产物、原始快照及结果 JSON，失败草稿不会改写原有有效交付。单独的打包、验核和结果导出命令仍可独立调用。默认网络与输出契约从当前案例读取。
+4. `examples/c02-open-study/` 是旧版本的原始对照归档和复核词库。新任务只使用该任务提供的来源。
 
 ---
 
 ## 好效果
 
-本地 Python 3.13 测试使用代码中可复现的离线夹具和人工编写的草稿，`pytest -v` 共通过 19 项。
+本地 Python 3.13 测试使用代码中可复现的离线夹具和人工编写的草稿，`pytest -v` 共通过 20 项。
 
 - 审计（C01）覆盖重复词形、孔容中英错配、转述冒充引文、定位缺失与无文献依据的旧笔记。故障注入测试逐个验证四种硬错误会被拦截，包括非原文引文、断链、非法证据类型与旧 ID 静默删除。
 - 建表（C02）检查原文候选、定位字段与七项交付。手写干净夹具含 5 个收录项、1 个待补证项与 8 条可核对引文。人为加入转述和断链的复制版被校验器拒绝。另一测试确认改写输出摘录和引文两份文本仍会因不符冻结原文而失败。
@@ -52,7 +38,7 @@
 
 ### 自备公开补充建表任务
 
-[实验说明、冻结输入和原始运行记录](examples/c02-open-study/README.md)随包提供。本例使用自备来源卡，官方 C02 公开下载包中缺少其输入引用的文献材料。两组以独立 Codex CLI 会话使用同一模型、输入、工具和预算，Skill 组另获得 `e3a6c07` 的 Skill。归档保留实际术语表、待补证表、逐条引文、运行记录和双组评分方法。
+[实验说明、冻结输入和原始运行记录](examples/c02-open-study/README.md)随包提供。本例使用自备来源卡，官方 C02 公开下载包中缺少其输入引用的文献材料。两组以独立 Codex CLI 会话使用同一模型、输入、工具和预算，Skill 组另获得当时的 `e3a6c07` 版本。归档保留实际术语表、待补证表、逐条引文、运行记录和双组评分方法。
 
 两组均收录 6 条、待补证 1 条，均有 17/17 条引文匹配冻结索引，均无断链。基础组耗时 107.134 秒、调用工具 5 次，Skill 组耗时 118.577 秒、调用工具 7 次。本对样本未观测到质量或效率净增益，尚无官方模型与固定材料的同条件复跑结果。
 

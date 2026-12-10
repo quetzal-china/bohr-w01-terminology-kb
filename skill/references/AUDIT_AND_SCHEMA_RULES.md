@@ -142,8 +142,8 @@ Human-readable Markdown summary covering: task scope & mode, collected vs. pendi
 
 ### 3.1 `build` Mode
 1. **Scope fidelity**: Only collect terms inside `domain` / `subfield` / `scope`.
-2. **Definition bar**: Do NOT promote a term to `collected` solely because a keyword appeared in a title or keyword list (`term_usage` alone is insufficient for a verified definition unless clearly bounded or accompanied by a `definition` excerpt; if definition is missing, route to `pending` with `status_reason` stating `missing` definition evidence).
-3. **Bilingual alignment**: Confirm Chinese and English terms refer to the same concept; if only one language is attested in the provided excerpts and the counterpart is uncertain, route to `pending`.
+2. **Definition bar**. Require an original excerpt supporting the definition or operational meaning. Keyword-only evidence supports term usage. Keep only the conditions and neighboring distinctions supported by the material.
+3. **Bilingual alignment**. Require original uses of both forms in the same sense. Separate Chinese and English sources suffice when their contexts establish the same concept. A working translation without an attested use goes to `pending` with the missing language or evidence specified.
 4. **No quantity padding**: If only 5 of 6 target topics have sufficient evidence, collect 5 and put the 6th in `pending.json` with a clear reason.
 
 ### 3.2 `audit` Mode
@@ -157,7 +157,7 @@ Check every legacy entry against 7 common defects:
 7. **Forced concept merge**: Distinct concepts lumped into one row -> split into distinct entries (keeping legacy `term_id` for the primary concept and assigning a new ID for the split concept) and log in `changes.json`.
 
 ### 3.3 `maintain` Mode
-- Execute every request in `change_requests` explicitly and map each request ID into `changes.json` (`request_id` field recommended).
+- Record every request by ID in `changes.json` or, for no-change decisions, in the summary. Give the outcome and evidence or access limitation.
 - Preserve all legacy `term_id`s (either active in `terms.json`/`pending.json` or explicitly retired via `action: "merge"` / `"deprecate"` in `changes.json`).
 - Handle same-paper duplicate `source_id`s by normalizing via `work_id` and noting it in `changes.json` / `summary.md` (do not count as two independent papers).
 - When full text cannot be accessed offline, record `access_failed` / `unread` / `missing` honestly; never fabricate quotes to satisfy an addition request.

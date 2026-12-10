@@ -11,6 +11,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any
 
 
@@ -362,16 +363,39 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Disable automatic mirroring to input.json output_directory",
     )
+    parser.add_argument(
+        "--result-path",
+        type=Path,
+        help="If supplied, verify outputs and emit result.json at this path",
+    )
+    parser.add_argument("--case-json", type=Path, default=Path("/input/case.json"))
     args = parser.parse_args(argv)
 
+    input_path = Path(args.input)
+    draft_path = Path(args.draft)
+    if args.result_path is not None:
+        from verify_terminology import main as verify
+        from write_result import main as write_result
+
+        # A rejected draft must leave previously verified outputs and mirrors intact.
+        with TemporaryDirectory(prefix="w01-verify-") as staging:
+            staged = materialize_outputs(input_path, draft_path, Path(staging), enable_auto_mirror=False)
+            if verify(["--input", args.input, "--output-dir", str(staged)]) != 0:
+                return 1
+
     out_dir = materialize_outputs(
-        Path(args.input),
-        Path(args.draft),
+        input_path,
+        draft_path,
         Path(args.output_dir) if args.output_dir else None,
         Path(args.mirror_dir) if args.mirror_dir else None,
         enable_auto_mirror=not args.no_mirror,
     )
     print(f"OK: materialized 7 deliverables + raw/ snapshots into {out_dir}")
+    if args.result_path is not None:
+        common_args = ["--input", args.input, "--output-dir", str(out_dir)]
+        return write_result(
+            [*common_args, "--case-json", str(args.case_json), "--result-path", str(args.result_path)]
+        )
     return 0
 
 

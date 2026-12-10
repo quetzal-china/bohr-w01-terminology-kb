@@ -70,15 +70,17 @@ def check_python_stdlib_only(py_path: Path) -> list[str]:
     errs: list[str] = []
     tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
     stdlib_names = set(sys.stdlib_module_names)
+    local_names = {p.stem for p in py_path.parent.glob("*.py")}
+    allowed_names = stdlib_names | local_names
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
                 top = alias.name.split(".")[0]
-                if top == "cv2" or top not in stdlib_names:
+                if top == "cv2" or top not in allowed_names:
                     errs.append(f"{py_path.name}: disallowed non-stdlib import {alias.name!r}")
         elif isinstance(node, ast.ImportFrom) and node.module:
             top = node.module.split(".")[0]
-            if top == "cv2" or top not in stdlib_names:
+            if top == "cv2" or top not in allowed_names:
                 errs.append(f"{py_path.name}: disallowed non-stdlib import from {node.module!r}")
     return errs
 

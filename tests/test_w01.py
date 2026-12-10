@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -1144,3 +1145,39 @@ def test_rejects_evidence_assigned_to_a_different_concept(tmp_path: Path) -> Non
     ok, errors, _ = verify_mod.verify_outputs(input_path, out)
     assert not ok
     assert any("Evidence ownership mismatch: term T001 references 'E002' for 'T003'" in err for err in errors)
+
+
+def test_combined_cli_preserves_completed_bundle_on_invalid_retry(tmp_path: Path) -> None:
+    input_path = setup_case_dir(tmp_path, "build", "C02_FINALIZE", include_legacy=False, include_cr=False)
+    draft = make_clean_audit_or_maintain_draft("C02_FINALIZE", include_hysteresis=True)
+    draft["changes"] = []
+    draft_path = tmp_path / "draft.json"
+    sources = json.loads((input_path.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
+    for field in ("read_scope", "reading_scope"):
+        sources[0].pop(field, None)
+    draft["sources"] = sources
+    write_json(draft_path, draft)
+
+    case_path = tmp_path / "case.json"
+    write_json(case_path, {"output_contract": {"schema_version": "test-contract"}})
+    output = tmp_path / "primary"
+    mirror = tmp_path / "mirror"
+    result = tmp_path / "result.json"
+    command = [
+        sys.executable, str(SCRIPTS_DIR / "build_outputs.py"),
+        "--input", str(input_path), "--draft", str(draft_path), "--output-dir", str(output),
+        "--mirror-dir", str(mirror), "--case-json", str(case_path), "--result-path", str(result),
+    ]
+    first = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    assert first.returncode == 0, first.stderr
+    assert "WARN:" in first.stdout
+    assert json.loads(result.read_bytes())["schema_version"] == "test-contract"
+    archived = {p: p.read_bytes() for p in [*output.rglob("*.json"), *mirror.rglob("*.json"), result]}
+    assert output / "evidence.json" in archived and mirror / "evidence.json" in archived
+
+    draft["evidence"][0]["quote"] = "This quote is fabricated."
+    write_json(draft_path, draft)
+    retry = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    assert retry.returncode == 1
+    assert "quote fabrication/paraphrase" in retry.stderr
+    assert {p: p.read_bytes() for p in archived} == archived
