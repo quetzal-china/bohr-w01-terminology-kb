@@ -196,6 +196,23 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
                 continue
             excerpt_map[(sid, ex_id)] = ex
 
+    # 2b. Load original input source_index (when available) for advisory quotation cross-check
+    orig_excerpt_map: dict[tuple[str, str], str] = {}
+    orig_src_path = resolve_rel(base_dir, cfg.get("source_index"))
+    if orig_src_path and orig_src_path.is_file():
+        try:
+            orig_sources = extract_list(load_strict_json(orig_src_path), "sources")
+            for osrc in orig_sources:
+                osid = str(osrc.get("source_id", "")).strip()
+                if not osid:
+                    continue
+                for oex in osrc.get("excerpts") or []:
+                    oex_id = str(oex.get("excerpt_id", "")).strip()
+                    if oex_id:
+                        orig_excerpt_map[(osid, oex_id)] = normalize_quote(str(oex.get("quote", "")))
+        except Exception:
+            orig_excerpt_map = {}
+
     # 3. Validate terms.json and pending.json (10 required fields + status + unique IDs)
     seen_term_ids: set[str] = set()
     active_term_ids: set[str] = set()
@@ -299,6 +316,23 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
                 f"evidence.json[{eid}] quote fabrication/paraphrase detected: "
                 f"quote {ev_quote_norm!r} not found verbatim in {sid}/{ex_id}"
             )
+        elif orig_excerpt_map:
+            # Advisory cross-check against original input source_index (non-blocking WARN)
+            orig_quote_norm = orig_excerpt_map.get((sid, ex_id))
+            if orig_quote_norm is None:
+                warnings.append(
+                    f"evidence.json[{eid}] original-source cross-check: ({sid!r}, {ex_id!r}) not found in original input source_index"
+                )
+            elif ev_quote_norm not in orig_quote_norm and src_quote_norm not in orig_quote_norm:
+                warnings.append(
+                    f"evidence.json[{eid}] original-source quote discrepancy: "
+                    f"neither quote nor output excerpt matches original input {sid}/{ex_id}"
+                )
+            elif ev_quote_norm not in orig_quote_norm:
+                warnings.append(
+                    f"evidence.json[{eid}] original-source quote discrepancy: "
+                    f"quote does not match original input {sid}/{ex_id}"
+                )
 
     # Check term -> evidence links
     for tid, eid in term_ev_refs:

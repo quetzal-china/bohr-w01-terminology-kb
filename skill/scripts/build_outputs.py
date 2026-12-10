@@ -194,8 +194,9 @@ def materialize_outputs(
     if out_dir == materials_dir or materials_dir in out_dir.parents:
         raise ValueError(f"Refusing to overwrite input materials directory: {out_dir}")
 
-    # Resolve sources
-    if "sources" in draft and isinstance(draft["sources"], list):
+    # Resolve sources (record provenance if draft overrides input source_index)
+    sources_overridden = "sources" in draft and isinstance(draft["sources"], list)
+    if sources_overridden:
         sources = draft["sources"]
     else:
         src_path = resolve_rel(base_dir, cfg.get("source_index"))
@@ -283,6 +284,7 @@ def materialize_outputs(
             "summary.md",
         ],
         "raw_snapshot_dir": "raw",
+        "sources_overridden_from_draft": sources_overridden,
         "human_revisions": list(draft_log.get("human_revisions") or []),
         "counts": {
             "collected_terms": len(terms),

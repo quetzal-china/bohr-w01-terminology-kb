@@ -125,22 +125,54 @@ def has_definition_cue(quote: str) -> bool:
     return any(cue in lower for cue in DEFINITION_CUES)
 
 
+def _match_concept_sides(
+    text: str, group_a: tuple[str, ...], group_b: tuple[str, ...]
+) -> tuple[bool, bool]:
+    """Match concept tokens with longest-match span precedence within a single field."""
+    if not text:
+        return False, False
+    candidates: list[tuple[int, int, str]] = []
+    for side, group in (("a", group_a), ("b", group_b)):
+        for tok in group:
+            if tok.isascii():
+                pattern = re.compile(rf"(?<![a-z0-9]){re.escape(tok)}(?![a-z0-9])")
+                for m in pattern.finditer(text):
+                    candidates.append((m.start(), m.end(), side))
+            else:
+                start = 0
+                while True:
+                    idx = text.find(tok, start)
+                    if idx == -1:
+                        break
+                    candidates.append((idx, idx + len(tok), side))
+                    start = idx + 1
+
+    # Longest span wins; ignore any shorter token overlapping an already-accepted span
+    candidates.sort(key=lambda item: (-(item[1] - item[0]), item[0]))
+    accepted: list[tuple[int, int, str]] = []
+    for s, e, side in candidates:
+        if any(not (e <= as_ or s >= ae) for as_, ae, _ in accepted):
+            continue
+        accepted.append((s, e, side))
+
+    has_a = any(side == "a" for _, _, side in accepted)
+    has_b = any(side == "b" for _, _, side in accepted)
+    return has_a, has_b
+
+
 def detect_conflation_or_mismatch(term: dict[str, Any]) -> list[str]:
     warnings: list[str] = []
     zh = str(term.get("zh", "")).lower()
     en = str(term.get("en", "")).lower()
-    aliases_str = " ".join(str(a).lower() for a in (term.get("aliases") or []))
-    combined = f"{zh} | {en} | {aliases_str}"
+    aliases = [str(a).lower() for a in (term.get("aliases") or [])]
 
     for group_a, group_b, label in ANTI_CONFLATION_PAIRS:
-        hit_a = any(tok in combined for tok in group_a)
-        hit_b = any(tok in combined for tok in group_b)
+        zh_a, zh_b = _match_concept_sides(zh, group_a, group_b)
+        en_a, en_b = _match_concept_sides(en, group_a, group_b)
+        alias_hits = [_match_concept_sides(a, group_a, group_b) for a in aliases]
+        hit_a = zh_a or en_a or any(a for a, _ in alias_hits)
+        hit_b = zh_b or en_b or any(b for _, b in alias_hits)
         if hit_a and hit_b:
-            # Distinguish exact zh-en cross-mismatch vs general conflation
-            zh_a = any(tok in zh for tok in group_a)
-            zh_b = any(tok in zh for tok in group_b)
-            en_a = any(tok in en for tok in group_a)
-            en_b = any(tok in en for tok in group_b)
             if (zh_a and en_b) or (zh_b and en_a):
                 warnings.append(f"concept_mismatch between zh and en: {label}")
             else:

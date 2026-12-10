@@ -1079,4 +1079,69 @@ def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
     )
 
 
+def test_v5_longest_match_no_false_positive_on_t006() -> None:
+    """Verify longest-match precedence: T006 (孔径分布/pore size distribution) has 0 warnings while 孔径分布/pore width still flags."""
+    precheck_mod = load_module("precheck_candidates")
+
+    # (a) Clean T006 row from fixture must NOT trigger a false bilingual mismatch
+    clean_t006 = {
+        "term_id": "T006",
+        "zh": "孔径分布",
+        "en": "pore size distribution",
+        "aliases": ["PSD"],
+    }
+    assert precheck_mod.detect_conflation_or_mismatch(clean_t006) == []
+
+    # (b) True bilingual mismatch '孔径分布 / pore width' MUST still be flagged
+    mismatched_term = {
+        "term_id": "T006_BAD",
+        "zh": "孔径分布",
+        "en": "pore width",
+        "aliases": [],
+    }
+    warnings = precheck_mod.detect_conflation_or_mismatch(mismatched_term)
+    assert len(warnings) == 1
+    assert "concept_mismatch between zh and en" in warnings[0]
+
+
+def test_v5_advisory_original_source_quote_crosscheck(tmp_path: Path) -> None:
+    """Verify advisory WARN when mutated output excerpt+quote disagrees with original source_index, and 0 warnings when faithful."""
+    build_mod = load_module("build_outputs")
+    verify_mod = load_module("verify_terminology")
+
+    input_path = setup_case_dir(tmp_path, "build", "C02_ORIGCHECK", include_legacy=False, include_cr=False)
+
+    # Case 1: Faithful quote -> PASS with 0 original-source warnings
+    faithful_draft = make_clean_audit_or_maintain_draft("C02_ORIGCHECK", include_hysteresis=False)
+    faithful_draft["changes"] = []
+    faithful_dp = tmp_path / "draft_faithful.json"
+    write_json(faithful_dp, faithful_draft)
+    faithful_od = tmp_path / "outputs" / "C02_FAITHFUL"
+    assert build_mod.main(["--input", str(input_path), "--draft", str(faithful_dp), "--output-dir", str(faithful_od), "--no-mirror"]) == 0
+    ok_f, errs_f, sum_f = verify_mod.verify_outputs(input_path, faithful_od)
+    assert ok_f and not errs_f
+    assert not any("original-source" in w for w in sum_f["warnings"])
+
+    # Case 2: Mutate output sources excerpt AND evidence quote together -> PASS (advisory only) with explicit WARN
+    tampered_draft = make_clean_audit_or_maintain_draft("C02_ORIGCHECK", include_hysteresis=False)
+    tampered_draft["changes"] = []
+    sources = json.loads((input_path.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
+    fake_text = "Fabricated excerpt text not present in the original paper."
+    sources[0]["excerpts"][0]["quote"] = fake_text
+    tampered_draft["sources"] = sources
+    tampered_draft["evidence"][0]["quote"] = fake_text
+
+    tampered_dp = tmp_path / "draft_tampered.json"
+    write_json(tampered_dp, tampered_draft)
+    tampered_od = tmp_path / "outputs" / "C02_TAMPERED"
+    assert build_mod.main(["--input", str(input_path), "--draft", str(tampered_dp), "--output-dir", str(tampered_od), "--no-mirror"]) == 0
+    run_log = json.loads((tampered_od / "run-log.json").read_text(encoding="utf-8"))
+    assert run_log["sources_overridden_from_draft"] is True
+
+    ok_t, errs_t, sum_t = verify_mod.verify_outputs(input_path, tampered_od)
+    assert ok_t and not errs_t  # Advisory WARN only (non-blocking)
+    assert any("original-source quote discrepancy" in w for w in sum_t["warnings"])
+
+
+
 
