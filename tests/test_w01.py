@@ -1188,6 +1188,7 @@ def test_combined_cli_preserves_completed_bundle_on_invalid_retry(tmp_path: Path
     assert run_log["tools"] == ["build_outputs.py", "verify_terminology.py"]
     assert run_log["draft_tools_reported"] is True
     assert run_log["network_used"] is False
+    assert json.loads(result.read_bytes())["metrics"]["network_used"] is False
     archived = {p: p.read_bytes() for p in [*output.rglob("*.json"), *mirror.rglob("*.json"), result]}
     assert output / "evidence.json" in archived and mirror / "evidence.json" in archived
 
@@ -1199,9 +1200,20 @@ def test_combined_cli_preserves_completed_bundle_on_invalid_retry(tmp_path: Path
     assert {p: p.read_bytes() for p in archived} == archived
 
     draft["run_log"]["network_used"] = False
+    original_quote = draft["evidence"][0]["quote"]
     draft["evidence"][0]["quote"] = "This quote is fabricated."
     write_json(draft_path, draft)
     retry = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
     assert retry.returncode == 1
     assert "quote fabrication/paraphrase" in retry.stderr
     assert {p: p.read_bytes() for p in archived} == archived
+
+    permitted = json.loads(input_path.read_bytes())
+    permitted["network_policy"] = "network_allowed"
+    write_json(input_path, permitted)
+    draft["evidence"][0]["quote"] = original_quote
+    draft["run_log"]["network_used"] = True
+    write_json(draft_path, draft)
+    online = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    assert online.returncode == 0, online.stderr
+    assert json.loads(result.read_bytes())["metrics"]["network_used"] is True
