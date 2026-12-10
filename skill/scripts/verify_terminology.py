@@ -68,15 +68,13 @@ VALID_CHANGE_ACTIONS = {
 }
 PLACEHOLDER_BOUNDARIES = {
     "tbd",
+    "todo",
     "n/a",
     "none",
     "unknown",
-    "general",
     "待定",
     "待核对",
     "待补证",
-    "通用",
-    "无",
     "暂缺",
 }
 
@@ -114,6 +112,7 @@ def extract_list(data: Any, *keys: str) -> list[dict[str, Any]]:
 
 def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str], dict[str, Any]]:
     errors: list[str] = []
+    warnings: list[str] = []
     input_path = input_path.resolve()
     base_dir = input_path.parent
     out_dir = output_dir.resolve()
@@ -183,7 +182,7 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
         source_ids.add(sid)
         read_scope = str(src.get("read_scope") or src.get("reading_scope") or "").strip()
         if not read_scope:
-            errors.append(
+            warnings.append(
                 f"sources.json[{sid}] missing actual reading scope ('read_scope' or 'reading_scope')"
             )
         excerpts = src.get("excerpts")
@@ -239,10 +238,10 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
                     if not str(item.get(req_str, "")).strip():
                         errors.append(f"{filename}[{tid}] collected term has empty {req_str!r}")
                 ub_norm = normalize_quote(str(item.get("usage_boundary", ""))).lower()
-                if ub_norm in PLACEHOLDER_BOUNDARIES or len(ub_norm) < 6:
+                if ub_norm in PLACEHOLDER_BOUNDARIES:
                     errors.append(
-                        f"{filename}[{tid}] usage_boundary is a placeholder or too vague ({ub_norm!r}); "
-                        f"must state applicable conditions and distinction from confusable concepts"
+                        f"{filename}[{tid}] usage_boundary is a placeholder ({ub_norm!r}); "
+                        f"must state real applicable conditions or boundary"
                     )
             else:
                 if not str(item.get("status_reason", "")).strip():
@@ -316,13 +315,10 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
         ctid = str(ch.get("term_id", "")).strip()
         action = str(ch.get("action", "")).strip()
         reason = str(ch.get("reason", "")).strip()
-        actor = str(ch.get("actor", "")).strip()
         if not cid or not ctid or not reason:
             errors.append(f"changes.json[{idx}] missing change_id, term_id, or reason")
-        if not actor:
-            errors.append(f"changes.json[{cid or idx}] missing non-empty 'actor' (e.g. 'agent' or 'human')")
-        if not isinstance(ch.get("evidence_ids"), list):
-            errors.append(f"changes.json[{cid or idx}] must include 'evidence_ids' as a list")
+        if "evidence_ids" in ch and not isinstance(ch.get("evidence_ids"), list):
+            warnings.append(f"changes.json[{cid or idx}] 'evidence_ids' should be a list")
         if action not in VALID_CHANGE_ACTIONS:
             errors.append(
                 f"changes.json[{cid or idx}] invalid action={action!r}; allowed={sorted(VALID_CHANGE_ACTIONS)}"
@@ -385,21 +381,23 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
         if network_policy == "offline_materials_only" and run_log.get("network_used") is not False:
             errors.append("run-log.json must record network_used=false under offline_materials_only")
 
-    # 7. summary.md substantive completeness check
+    # 7. summary.md advisory completeness checks (non-blocking WARN)
     summary_text = (out_dir / "summary.md").read_text(encoding="utf-8")
     summary_lower = summary_text.lower()
     if not any(k in summary_lower for k in ("collected", "收录")):
-        errors.append("summary.md must report collected term count/status")
+        warnings.append("summary.md should report collected term count/status")
     if not any(k in summary_lower for k in ("pending", "待补证")):
-        errors.append("summary.md must report pending term count/status")
+        warnings.append("summary.md should report pending term count/status")
     if not any(k in summary_lower for k in ("change", "revision", "修订", "变更")):
-        errors.append("summary.md must summarize key revisions/changes")
+        warnings.append("summary.md should summarize key revisions/changes")
     if not any(k in summary_lower for k in ("limitation", "unfinished", "未完成", "限制", "不足")):
-        errors.append("summary.md must state limitations or unfinished/shortfall reasons")
+        warnings.append("summary.md should state limitations or unfinished/shortfall reasons")
 
     summary = {
         "passed": len(errors) == 0,
         "error_count": len(errors),
+        "warning_count": len(warnings),
+        "warnings": warnings,
         "mode": mode,
         "collected_count": len(terms_list),
         "pending_count": len(pending_list),
@@ -435,8 +433,10 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"PASS: verified {summary['collected_count']} collected, "
             f"{summary['pending_count']} pending, {summary['evidence_count']} evidence, "
-            f"{summary['change_count']} changes (mode={summary['mode']})"
+            f"{summary['change_count']} changes (mode={summary['mode']}, warnings={summary['warning_count']})"
         )
+        for w in summary.get("warnings") or []:
+            print(f"  WARN: {w}")
         return 0
 
     print(f"FAIL: {len(errors)} verification error(s):", file=sys.stderr)

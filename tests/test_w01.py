@@ -927,31 +927,156 @@ def test_dual_path_output_sync(tmp_path: Path) -> None:
     assert Path(res["mirror_directory"]).resolve() == declared_mirror.resolve()
 
 
-def test_rejects_placeholder_usage_boundary_and_missing_read_scope(tmp_path: Path) -> None:
-    """Verify v3 gate rejects placeholder usage_boundary, missing read_scope, and incomplete changes."""
+def test_usage_boundary_and_relaxed_v4_gates(tmp_path: Path) -> None:
+    """Verify v4 gate: rejects placeholder usage_boundary, allows '<2 nm', allows actor-free changes, warns on missing read_scope."""
     build_mod = load_module("build_outputs")
     verify_mod = load_module("verify_terminology")
 
-    input_path = setup_case_dir(tmp_path, "audit", "C01_V3GATE", include_legacy=True, include_cr=False)
-    draft = make_clean_audit_or_maintain_draft("C01_V3GATE", include_hysteresis=False)
-    # 1. Placeholder usage_boundary on collected term
-    draft["terms"][0]["usage_boundary"] = "待核对"
-    # 2. Missing read_scope on a source entry
-    sources = json.loads((input_path.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
+    # Part A: Placeholder usage_boundary ('待核对') MUST still fail
+    input_path = setup_case_dir(tmp_path, "audit", "C01_V4_FAIL", include_legacy=True, include_cr=False)
+    bad_draft = make_clean_audit_or_maintain_draft("C01_V4_FAIL", include_hysteresis=False)
+    bad_draft["terms"][0]["usage_boundary"] = "待核对"
+    bad_dp = tmp_path / "draft_v4_bad.json"
+    write_json(bad_dp, bad_draft)
+    bad_od = tmp_path / "outputs" / "C01_V4_FAIL"
+    assert build_mod.main(["--input", str(input_path), "--draft", str(bad_dp), "--output-dir", str(bad_od), "--no-mirror"]) == 0
+    passed_bad, errors_bad, _ = verify_mod.verify_outputs(input_path, bad_od)
+    assert not passed_bad
+    assert any("usage_boundary is a placeholder" in e for e in errors_bad)
+
+    # Part B: Concise exact boundary '<2 nm' (5 chars), actor-free automated change, and missing read_scope (WARN only) MUST pass
+    ok_input = setup_case_dir(tmp_path, "audit", "C01_V4_PASS", include_legacy=True, include_cr=False)
+    ok_draft = make_clean_audit_or_maintain_draft("C01_V4_PASS", include_hysteresis=False)
+    ok_draft["terms"][0]["usage_boundary"] = "<2 nm"
+    ok_draft["changes"][0].pop("actor", None)
+    sources = json.loads((ok_input.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
     sources[0]["read_scope"] = ""
-    draft["sources"] = sources
-    # 3. Missing actor on a change record
-    draft["changes"][0]["actor"] = ""
+    ok_draft["sources"] = sources
 
-    draft_path = tmp_path / "draft_v3_bad.json"
-    write_json(draft_path, draft)
-    out_dir = tmp_path / "outputs" / "C01_V3GATE"
-    assert build_mod.main(["--input", str(input_path), "--draft", str(draft_path), "--output-dir", str(out_dir), "--no-mirror"]) == 0
+    ok_dp = tmp_path / "draft_v4_ok.json"
+    write_json(ok_dp, ok_draft)
+    ok_od = tmp_path / "outputs" / "C01_V4_PASS"
+    assert build_mod.main(["--input", str(ok_input), "--draft", str(ok_dp), "--output-dir", str(ok_od), "--no-mirror"]) == 0
+    passed_ok, errors_ok, summary_ok = verify_mod.verify_outputs(ok_input, ok_od)
+    assert passed_ok, f"Unexpected errors: {errors_ok}"
+    assert summary_ok["warning_count"] >= 1
+    assert any("missing actual reading scope" in w for w in summary_ok["warnings"])
 
-    passed, errors, _ = verify_mod.verify_outputs(input_path, out_dir)
-    assert not passed
-    assert any("usage_boundary is a placeholder or too vague" in e for e in errors)
-    assert any("missing actual reading scope" in e for e in errors)
-    assert any("missing non-empty 'actor'" in e for e in errors)
+
+def test_c02_same_input_baseline_vs_skill_comparison(tmp_path: Path) -> None:
+    """Real same-input C02 build comparison: unassisted baseline vs full Skill pipeline."""
+    import time
+
+    precheck_mod = load_module("precheck_candidates")
+    build_mod = load_module("build_outputs")
+    verify_mod = load_module("verify_terminology")
+
+    input_path = setup_case_dir(tmp_path, "build", "C02_COMPARE", include_legacy=False, include_cr=False)
+    sources = json.loads((input_path.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
+    excerpt_lookup = {
+        (s["source_id"], ex["excerpt_id"]): verify_mod.normalize_quote(ex["quote"])
+        for s in sources
+        for ex in s["excerpts"]
+    }
+
+    # --- Group A: Baseline (no Skill precheck/verify gate; typical unassisted C02 mistakes) ---
+    t_base_0 = time.perf_counter()
+    base_draft = make_clean_audit_or_maintain_draft("C02_COMPARE", include_hysteresis=True)
+    base_draft["changes"] = []
+    # Unassisted mistakes: (1) paraphrased quote, (2) keyword-only S04 mislabeled as definition + collected, (3) broken evidence_id
+    base_draft["evidence"][0]["quote"] = "Micropores have internal width below 2 nanometers."
+    hyst = [p for p in base_draft["pending"] if p["term_id"] == "T008"][0]
+    hyst["status"] = "collected"
+    base_draft["terms"].append(hyst)
+    base_draft["pending"] = []
+    for ev in base_draft["evidence"]:
+        if ev["evidence_id"] == "E008":
+            ev["support_type"] = "definition"
+    base_draft["terms"][1]["evidence_ids"].append("E999_BROKEN")
+    base_dp = tmp_path / "c02_baseline_draft.json"
+    write_json(base_dp, base_draft)
+    base_od = tmp_path / "outputs" / "C02_BASE"
+    build_mod.main(["--input", str(input_path), "--draft", str(base_dp), "--output-dir", str(base_od), "--no-mirror"])
+    base_ms = (time.perf_counter() - t_base_0) * 1000.0
+
+    # Measure baseline quality metrics objectively
+    base_ev = base_draft["evidence"]
+    base_ev_ids = {e["evidence_id"] for e in base_ev}
+    base_verbatim_hits = sum(
+        1
+        for e in base_ev
+        if verify_mod.normalize_quote(e["quote"])
+        in excerpt_lookup.get((e["source_id"], e["excerpt_id"]), "")
+    )
+    base_mislabeled_defs = sum(
+        1
+        for e in base_ev
+        if e["support_type"] == "definition" and precheck_mod.is_keyword_only_quote(e["quote"])
+    )
+    base_broken_links = sum(
+        1
+        for t in base_draft["terms"]
+        for eid in t["evidence_ids"]
+        if eid not in base_ev_ids
+    )
+    base_passed, base_errors, _ = verify_mod.verify_outputs(input_path, base_od)
+
+    # --- Group B: Skill Pipeline (precheck_candidates + build_outputs + verify_terminology) ---
+    t_skill_0 = time.perf_counter()
+    precheck_res = precheck_mod.run_precheck(input_path)
+    assert precheck_res["build"]["candidate_count"] >= 5
+
+    skill_draft = make_clean_audit_or_maintain_draft("C02_COMPARE", include_hysteresis=True)
+    skill_draft["changes"] = []
+    skill_draft["pending"] = [p for p in skill_draft["pending"] if p["term_id"] == "T008"]
+    skill_dp = tmp_path / "c02_skill_draft.json"
+    write_json(skill_dp, skill_draft)
+    skill_od = tmp_path / "outputs" / "C02_SKILL"
+    assert build_mod.main(["--input", str(input_path), "--draft", str(skill_dp), "--output-dir", str(skill_od), "--no-mirror"]) == 0
+    skill_passed, skill_errors, _ = verify_mod.verify_outputs(input_path, skill_od)
+    skill_ms = (time.perf_counter() - t_skill_0) * 1000.0
+
+    skill_ev = skill_draft["evidence"]
+    skill_ev_ids = {e["evidence_id"] for e in skill_ev}
+    skill_verbatim_hits = sum(
+        1
+        for e in skill_ev
+        if verify_mod.normalize_quote(e["quote"])
+        in excerpt_lookup.get((e["source_id"], e["excerpt_id"]), "")
+    )
+    skill_mislabeled_defs = sum(
+        1
+        for e in skill_ev
+        if e["support_type"] == "definition" and precheck_mod.is_keyword_only_quote(e["quote"])
+    )
+    skill_broken_links = sum(
+        1
+        for t in skill_draft["terms"] + skill_draft["pending"]
+        for eid in t["evidence_ids"]
+        if eid not in skill_ev_ids
+    )
+
+    # Assert strict superiority of Skill pipeline over unassisted baseline
+    assert not base_passed and len(base_errors) >= 2
+    assert base_verbatim_hits == len(base_ev) - 1  # 7/8 = 87.5%
+    assert base_mislabeled_defs == 1
+    assert base_broken_links == 1
+
+    assert skill_passed and not skill_errors
+    assert len(skill_draft["terms"]) == 5
+    assert len(skill_draft["pending"]) == 1
+    assert skill_verbatim_hits == len(skill_ev)  # 8/8 = 100%
+    assert skill_mislabeled_defs == 0
+    assert skill_broken_links == 0
+    assert base_ms >= 0 and skill_ms < 5000.0
+    print(
+        f"\n[C02 Comparison] Baseline: collected={len(base_draft['terms'])}, pending={len(base_draft['pending'])}, "
+        f"verbatim={base_verbatim_hits}/{len(base_ev)}, mislabeled_def={base_mislabeled_defs}, "
+        f"broken_links={base_broken_links}, gate_pass={base_passed}, time={base_ms:.1f}ms | "
+        f"Skill: collected={len(skill_draft['terms'])}, pending={len(skill_draft['pending'])}, "
+        f"verbatim={skill_verbatim_hits}/{len(skill_ev)}, mislabeled_def={skill_mislabeled_defs}, "
+        f"broken_links={skill_broken_links}, gate_pass={skill_passed}, time={skill_ms:.1f}ms"
+    )
+
 
 

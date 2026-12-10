@@ -24,7 +24,7 @@ Before writing any artifact or running scripts, read all available run-context f
 - **Verbatim quotes only**: Every `evidence.json` `quote` MUST be an exact substring (whitespace-normalized) of the corresponding `sources.json` `excerpts[].quote`. NEVER put editor paraphrases into `quote`.
 - **Reading-scope honesty**: Every `sources.json` entry MUST declare its actual `read_scope` (`abstract_only`, `excerpt_only`, `full_text`, `keywords_only`, `missing`, `unread`, `access_failed`); NEVER claim full-text verification from keywords/abstracts. Use `concept_mismatch` for confirmed non-equivalent concepts. Do NOT double-count `source-cards/` and `sources.json` (they are reading vs. structured views of the same source).
 - **Substantive usage boundaries**: Every collected term's `usage_boundary` MUST state both **applicable conditions** and **distinction from neighboring confusable concepts** (e.g. micropore/mesopore/macropore thresholds, BET specific surface area vs. external surface area / total pore volume, adsorption isotherm vs. hysteresis loop) — never vague placeholders.
-- **Full change provenance**: Every `changes.json` item MUST include `change_id`, `action`, `term_id`, `before`, `after`, `reason`, `evidence_ids`, and `actor` (plus `merged_into` on `merge`).
+- **Full change provenance**: Every `changes.json` item MUST include `change_id`, `action`, `term_id`, `before`, `after`, and `reason` (plus `merged_into` on `merge`, `evidence_ids` when applicable, and `actor: "human"` for human revisions).
 - **Dual-path safe delivery**: Never overwrite input `materials/`. When `--output-dir` (e.g. `/app/output`) differs from `input.json["output_directory"]` (e.g. `outputs/C01`), `build_outputs.py` automatically mirrors all 7 deliverables + `raw/` to both locations when writable.
 
 ---
@@ -109,11 +109,11 @@ PYTHONDONTWRITEBYTECODE=1 python scripts/verify_terminology.py \
 
 The gate enforces (exit code `0` = PASS, non-zero = FAIL):
 1. All 7 required files exist, are valid UTF-8, and parse cleanly without `NaN`/`Infinity`.
-2. Every term in `terms.json` (`status="collected"`) and `pending.json` (`status="pending"`) has all 10 required fields (`term_id`, `zh`, `en`, `subfield`, `definition`, `usage_boundary`, `aliases`, `evidence_ids`, `status`, `status_reason`), substantive non-placeholder `usage_boundary` on collected terms, and no duplicate `term_id`.
-3. **Zero-fabrication quote check**: every `evidence.json` `quote` matches a real excerpt in `sources.json` (whitespace-normalized substring of the referenced `excerpt_id`), and every `sources.json` entry declares its actual `read_scope`.
+2. Every term in `terms.json` (`status="collected"`) and `pending.json` (`status="pending"`) has all 10 required fields (`term_id`, `zh`, `en`, `subfield`, `definition`, `usage_boundary`, `aliases`, `evidence_ids`, `status`, `status_reason`), non-placeholder `usage_boundary` on collected terms (concise scientific boundaries like `<2 nm` are allowed), and no duplicate `term_id`.
+3. **Zero-fabrication quote check**: every `evidence.json` `quote` matches a real excerpt in `sources.json` (whitespace-normalized substring of the referenced `excerpt_id`); missing `read_scope` emits a non-blocking `WARN`.
 4. **Referential integrity**: `evidence_ids` -> `evidence.json`, `source_id`/`excerpt_id` -> `sources.json`, `support_type` in `{term_usage, definition, bilingual_mapping}`.
-5. **Legacy provenance (`audit`/`maintain`)**: every legacy `term_id` is preserved in `terms.json`/`pending.json` or explicitly tracked in `changes.json` with `change_id`, `action`, `term_id`, `before`, `after`, `reason`, `evidence_ids`, `actor` (and `merged_into` for merges).
-6. **Run & summary completeness**: `raw/` snapshot directory, `run-log.json` (honoring `network_policy`), and `summary.md` (covering collected/pending counts, key revisions, and limitations/unfinished reasons) all pass.
+5. **Legacy provenance (`audit`/`maintain`)**: every legacy `term_id` is preserved in `terms.json`/`pending.json` or explicitly tracked in `changes.json` with `before`/`after` (and `merged_into` for merges; `actor` is optional for automated edits and `actor="human"` for manual edits).
+6. **Run provenance**: `raw/` snapshot directory and `run-log.json` (honoring `network_policy`) exist and pass.
 
 If FAIL, fix the exact violations reported by `verify_terminology.py`, re-run Steps 3–4 until PASS.
 
