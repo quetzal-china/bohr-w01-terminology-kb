@@ -1,0 +1,37 @@
+{
+  "frozen": {
+    "historic": {
+      "commit": "faa7029123b51573aee01356caf4e78fcfe96767",
+      "archive_sha256": "989de682cf6a77ee8999cfeaa52088b7991f75c75869e0e82bd3ea67f46ff8dd",
+      "ls_tree_sha256": "cccf54ebcb63053174beaa5cf3e0f6173f84281b43e9bc44f5fcc6e0d0119784"
+    },
+    "candidate": {
+      "commit": "a3741b29c0f9a28b6d2e39343e736c7d8948a0b2",
+      "archive_sha256": "8bd8932746acb0bc5da3a7a3622963b90446ccbf4cc593d1e27681b1e1c463f3",
+      "ls_tree_sha256": "83f654832bc64d073e3636f312caecb9d6e56c9fe2b922b6f3eb2a50ce391d78"
+    }
+  },
+  "dsh_used": false,
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "runner": "Codex CLI",
+  "version": "codex-cli 0.174.0",
+  "boundary": "workspace-write / elevated; only per-slot files via instructions; no search or external Agent",
+  "wall_seconds": 1200,
+  "tool_calls": 40,
+  "schedule_seed": 20261210,
+  "schedule": [
+    {
+      "run-1-a": "baseline",
+      "run-1-b": "historic",
+      "run-1-c": "candidate"
+    },
+    {
+      "run-2-a": "baseline",
+      "run-2-b": "candidate",
+      "run-2-c": "historic"
+    }
+  ],
+  "froze_utc": "2026-12-10T08:46:44.724827+00:00",
+  "notes": "The initial 6 attempts failed before local command startup due to the Windows sandbox. They were retained privately and excluded across all conditions. Evidence and metrics in this directory are the two rerun blocks."
+}

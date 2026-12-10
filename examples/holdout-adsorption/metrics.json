@@ -1,0 +1,412 @@
+{
+  "run-1-a": {
+    "slot": "run-1-a",
+    "arm": "baseline",
+    "start_utc": "2026-12-10T08:46:45.102261+00:00",
+    "end_utc": "2026-12-10T08:50:50.655666+00:00",
+    "elapsed_seconds": 245.553,
+    "exit_code": 0,
+    "stop_reason": "complete",
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 314735,
+      "cached_input_tokens": 280192,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4783,
+      "reasoning_output_tokens": 134
+    },
+    "human_edits": 0,
+    "checks": {
+      "evaluated": true,
+      "missing_files": [],
+      "collected": 4,
+      "pending": 2,
+      "quote_matches": 10,
+      "evidence_count": 10,
+      "duplicate_term_ids": [],
+      "duplicate_evidence_ids": [],
+      "duplicate_source_ids": [],
+      "changes_count": 0,
+      "raw_exists": true,
+      "issues": []
+    },
+    "case_specific_provenance": [],
+    "failed_shell_commands": 1,
+    "inputs": {
+      "fixture\\input.json": "b90fcab6ddfcf654f0b757c18920c429bfaf7cc88f660237b19713977da73c05",
+      "fixture\\common\\output-requirements.md": "1221b142a91061610f169bcc055036ad4659afc41c4ada23643b3c3b9e69d23b",
+      "fixture\\common\\task-instruction.txt": "cb8bfba97f10aff026aa3da483793f9a596c296082706950027e6df3490c862f",
+      "fixture\\materials\\sources.json": "0a4c9242f6d5748763da43f9530847dc36aa960e6bdefe1714fc248f3e3724bc"
+    },
+    "reported_tools": [
+      {
+        "calls": 7,
+        "name": "exec_command (PowerShell)",
+        "actions": [
+          "读取输入并检查技能入口和 AGENTS.md",
+          "读取说明和来源索引",
+          "检查模板和交付目录并记录时间",
+          "生成初稿",
+          "首轮校验发现证据为空",
+          "检查文件和条数",
+          "修复证据字段索引、复核并保存原始交付"
+        ]
+      },
+      {
+        "calls": 3,
+        "name": "write_stdin",
+        "actions": [
+          "获取首轮校验命令结果"
+        ]
+      }
+    ],
+    "observed_direct_invocation_hints": [],
+    "raw_archive_available_privately": true,
+    "source_trace_sha256": "b493ceb26e16347f47dd1b5a33d68b7fb41b8e44ab3774d44fac9dabf6cc5859",
+    "original_output_sha256": {
+      "terms.json": "387e77b132b611a5ac662110a0211289d4ac49979da1b3ac47b92e8e44e4eeb5",
+      "pending.json": "1d9a85a5a63a4ef22d92d2c79f85fa13cbb840b34a9f1141db4bd1dc14d66ad8",
+      "sources.json": "44f21243cdeadbb58ec5c45ca650461c048ed480007b44307ca9e85ebebf29b5",
+      "evidence.json": "ebad5ca8db4e8282aa68089a2e63bd40f2b0506e475e1124a44d100dad5fa4db",
+      "changes.json": "d3d0afc58022115529acb4d2a136856ef41690f6507eec31022420f35fe52847",
+      "run-log.json": "027d322451b3d56ff625bf23cc5a6ac8b2c546ba9935bc3b5b2e944295b29dee",
+      "summary.md": "13ea80f710b5d071221a074a80f4e0f6090f3d1c6309c999fd68f8b04d6b35ae"
+    }
+  },
+  "run-1-b": {
+    "slot": "run-1-b",
+    "arm": "historic",
+    "start_utc": "2026-12-10T08:46:45.836663+00:00",
+    "end_utc": "2026-12-10T08:50:14.712771+00:00",
+    "elapsed_seconds": 208.876,
+    "exit_code": 0,
+    "stop_reason": "complete",
+    "tool_calls": 6,
+    "usage": {
+      "input_tokens": 265535,
+      "cached_input_tokens": 226432,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3467,
+      "reasoning_output_tokens": 52
+    },
+    "human_edits": 0,
+    "checks": {
+      "evaluated": true,
+      "missing_files": [],
+      "collected": 5,
+      "pending": 1,
+      "quote_matches": 10,
+      "evidence_count": 10,
+      "duplicate_term_ids": [],
+      "duplicate_evidence_ids": [],
+      "duplicate_source_ids": [],
+      "changes_count": 0,
+      "raw_exists": true,
+      "issues": []
+    },
+    "case_specific_provenance": [],
+    "failed_shell_commands": 1,
+    "inputs": {
+      "fixture\\input.json": "b90fcab6ddfcf654f0b757c18920c429bfaf7cc88f660237b19713977da73c05",
+      "fixture\\common\\output-requirements.md": "1221b142a91061610f169bcc055036ad4659afc41c4ada23643b3c3b9e69d23b",
+      "fixture\\common\\task-instruction.txt": "cb8bfba97f10aff026aa3da483793f9a596c296082706950027e6df3490c862f",
+      "fixture\\materials\\sources.json": "0a4c9242f6d5748763da43f9530847dc36aa960e6bdefe1714fc248f3e3724bc"
+    },
+    "reported_tools": [
+      "functions.exec / exec_command (PowerShell)",
+      "Python 标准库",
+      "inspect_terminology.py",
+      "precheck_candidates.py",
+      "build_outputs.py",
+      "verify_terminology.py",
+      "write_result.py"
+    ],
+    "observed_direct_invocation_hints": [
+      "build_outputs.py",
+      "inspect_terminology.py",
+      "precheck_candidates.py",
+      "verify_terminology.py",
+      "write_result.py"
+    ],
+    "raw_archive_available_privately": true,
+    "source_trace_sha256": "fb93563d0f21b9d87b99640b50fd4d1e1000643f77b88f7c991abdfc9949c382",
+    "original_output_sha256": {
+      "terms.json": "fe70b682e89e80f6761a43fb788c6381ffd46e328c6c0d21cce926ec074222d8",
+      "pending.json": "2e943fd41c659e026e8e8ce784b1ba8432d46dd317f29f499e1875b6467fd487",
+      "sources.json": "78a262c2191e4b5c8267160cd247eeb60fb92deda05609e56fc043ee0d7a0ac6",
+      "evidence.json": "96900c6e775e3fe58ef401a37b8b4438dbb864b678c7cba803e5b50855cb79b4",
+      "changes.json": "d3d0afc58022115529acb4d2a136856ef41690f6507eec31022420f35fe52847",
+      "run-log.json": "50d4ca64574e250c2c0a8d6bb92156a26b34463fca7091c23202e4c383a3dee2",
+      "summary.md": "417cfb4a66ff9579fbfded78ecd9307f2e88678e1a7f77365c7a5a3d465ae5b6",
+      "result.json": "25b6ec071a64362112cb22485c47eb3127308feb6e3f80405165fc10274553cc"
+    }
+  },
+  "run-1-c": {
+    "slot": "run-1-c",
+    "arm": "candidate",
+    "start_utc": "2026-12-10T08:46:46.663498+00:00",
+    "end_utc": "2026-12-10T08:49:28.803874+00:00",
+    "elapsed_seconds": 162.14,
+    "exit_code": 0,
+    "stop_reason": "complete",
+    "tool_calls": 4,
+    "usage": {
+      "input_tokens": 171486,
+      "cached_input_tokens": 138624,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2644,
+      "reasoning_output_tokens": 75
+    },
+    "human_edits": 0,
+    "checks": {
+      "evaluated": true,
+      "missing_files": [],
+      "collected": 4,
+      "pending": 2,
+      "quote_matches": 12,
+      "evidence_count": 12,
+      "duplicate_term_ids": [],
+      "duplicate_evidence_ids": [],
+      "duplicate_source_ids": [],
+      "changes_count": 0,
+      "raw_exists": true,
+      "issues": []
+    },
+    "case_specific_provenance": [],
+    "failed_shell_commands": 0,
+    "inputs": {
+      "fixture\\input.json": "b90fcab6ddfcf654f0b757c18920c429bfaf7cc88f660237b19713977da73c05",
+      "fixture\\common\\output-requirements.md": "1221b142a91061610f169bcc055036ad4659afc41c4ada23643b3c3b9e69d23b",
+      "fixture\\common\\task-instruction.txt": "cb8bfba97f10aff026aa3da483793f9a596c296082706950027e6df3490c862f",
+      "fixture\\materials\\sources.json": "0a4c9242f6d5748763da43f9530847dc36aa960e6bdefe1714fc248f3e3724bc"
+    },
+    "reported_tools": [
+      "functions.exec",
+      "exec_command",
+      "write_stdin",
+      "PowerShell 本地读取与核验",
+      "Python 3.12.12",
+      "build_outputs.py",
+      "verify_terminology.py",
+      "write_result.py"
+    ],
+    "observed_direct_invocation_hints": [
+      "build_outputs.py",
+      "verify_terminology.py",
+      "write_result.py"
+    ],
+    "raw_archive_available_privately": true,
+    "source_trace_sha256": "769663e26b4544a436e03b81278e0acc428a963727bceddb04e7504a65592e61",
+    "original_output_sha256": {
+      "terms.json": "a484b08eb11a904b84f40ba9aaa48a55407cde881d90cb16cdf906838ea0e247",
+      "pending.json": "1b9db4e699550083cb9b9a70d6d1809e01f20c3851e4a91c4e4ebdcf85289370",
+      "sources.json": "78a262c2191e4b5c8267160cd247eeb60fb92deda05609e56fc043ee0d7a0ac6",
+      "evidence.json": "c9e0b90da03073564380e91ddb9762bb0d4762411640c179b5a925970254e11d",
+      "changes.json": "d3d0afc58022115529acb4d2a136856ef41690f6507eec31022420f35fe52847",
+      "run-log.json": "4a351cd2a4ae5902e21cd15338416ab40e7ce21c8bd8cefb6ec365214e0b4d07",
+      "summary.md": "27f3f50b86d0196a43336a090fcb4853973f60434628f166d56b5b80b586ec47",
+      "result.json": "6457695b12f2495cd1d828127c947fb45a425c75afdf09550bebda0f01c45baf"
+    }
+  },
+  "run-2-a": {
+    "slot": "run-2-a",
+    "arm": "baseline",
+    "start_utc": "2026-12-10T08:51:08.228943+00:00",
+    "end_utc": "2026-12-10T08:52:55.537966+00:00",
+    "elapsed_seconds": 107.309,
+    "exit_code": 0,
+    "stop_reason": "complete",
+    "tool_calls": 6,
+    "usage": {
+      "input_tokens": 94722,
+      "cached_input_tokens": 74496,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3138,
+      "reasoning_output_tokens": 66
+    },
+    "human_edits": 0,
+    "checks": {
+      "evaluated": true,
+      "missing_files": [],
+      "collected": 5,
+      "pending": 1,
+      "quote_matches": 11,
+      "evidence_count": 11,
+      "duplicate_term_ids": [],
+      "duplicate_evidence_ids": [],
+      "duplicate_source_ids": [],
+      "changes_count": 0,
+      "raw_exists": true,
+      "issues": []
+    },
+    "case_specific_provenance": [],
+    "failed_shell_commands": 0,
+    "inputs": {
+      "fixture\\input.json": "b90fcab6ddfcf654f0b757c18920c429bfaf7cc88f660237b19713977da73c05",
+      "fixture\\common\\output-requirements.md": "1221b142a91061610f169bcc055036ad4659afc41c4ada23643b3c3b9e69d23b",
+      "fixture\\common\\task-instruction.txt": "cb8bfba97f10aff026aa3da483793f9a596c296082706950027e6df3490c862f",
+      "fixture\\materials\\sources.json": "0a4c9242f6d5748763da43f9530847dc36aa960e6bdefe1714fc248f3e3724bc"
+    },
+    "reported_tools": [
+      {
+        "tool": "PowerShell exec_command",
+        "activity": "查看工作目录根条目、读取 input.json 并检查本地技能入口。"
+      },
+      {
+        "tool": "PowerShell exec_command",
+        "activity": "并行读取任务说明、交付要求与来源索引。",
+        "calls": 3
+      },
+      {
+        "tool": "PowerShell exec_command",
+        "activity": "读取时间，检查 common 目录文件、技能入口、模板目录与 Python 命令。"
+      },
+      {
+        "tool": "PowerShell exec_command / Python",
+        "activity": "读取 input.json 与来源索引，生成 UTF-8 产物，保存原始副本并验证。"
+      }
+    ],
+    "observed_direct_invocation_hints": [],
+    "raw_archive_available_privately": true,
+    "source_trace_sha256": "34097f6e8b889d92e77012d164aaddb8495e87d29bc64444841b901940286113",
+    "original_output_sha256": {
+      "terms.json": "9121886cd3910d45726ba7828229c74268658823480fbab53371944ae871b4cf",
+      "pending.json": "5abd79def6f0f00cb8ffab72cdc8cf609be230333640e1b3fbd2217f13e41ecf",
+      "sources.json": "44f21243cdeadbb58ec5c45ca650461c048ed480007b44307ca9e85ebebf29b5",
+      "evidence.json": "0e099c3a00ba3537fdda94fbfeb1bbe244ade476dda4aed3bd8e1fad6c8045c0",
+      "changes.json": "d3d0afc58022115529acb4d2a136856ef41690f6507eec31022420f35fe52847",
+      "run-log.json": "932d51d1f41e283f79e0f1e60b9cb919661f52a6a1d5a27a8de7ab898a38d08b",
+      "summary.md": "c9f182e5effc13f6d4860fa6298c4f615f4b9fc4a738a9b8434409bf410a6fdd"
+    }
+  },
+  "run-2-b": {
+    "slot": "run-2-b",
+    "arm": "candidate",
+    "start_utc": "2026-12-10T08:51:08.628531+00:00",
+    "end_utc": "2026-12-10T08:53:12.371528+00:00",
+    "elapsed_seconds": 123.743,
+    "exit_code": 0,
+    "stop_reason": "complete",
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 232199,
+      "cached_input_tokens": 198784,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3327,
+      "reasoning_output_tokens": 190
+    },
+    "human_edits": 0,
+    "checks": {
+      "evaluated": true,
+      "missing_files": [],
+      "collected": 4,
+      "pending": 2,
+      "quote_matches": 12,
+      "evidence_count": 12,
+      "duplicate_term_ids": [],
+      "duplicate_evidence_ids": [],
+      "duplicate_source_ids": [],
+      "changes_count": 0,
+      "raw_exists": true,
+      "issues": []
+    },
+    "case_specific_provenance": [],
+    "failed_shell_commands": 0,
+    "inputs": {
+      "fixture\\input.json": "b90fcab6ddfcf654f0b757c18920c429bfaf7cc88f660237b19713977da73c05",
+      "fixture\\common\\output-requirements.md": "1221b142a91061610f169bcc055036ad4659afc41c4ada23643b3c3b9e69d23b",
+      "fixture\\common\\task-instruction.txt": "cb8bfba97f10aff026aa3da483793f9a596c296082706950027e6df3490c862f",
+      "fixture\\materials\\sources.json": "0a4c9242f6d5748763da43f9530847dc36aa960e6bdefe1714fc248f3e3724bc"
+    },
+    "reported_tools": [
+      "functions.exec / exec_command（本地 PowerShell，使用 rg 检查脚本）",
+      "Python 本地脚本 build_outputs.py（调用 verify_terminology.py 和 write_result.py）"
+    ],
+    "observed_direct_invocation_hints": [
+      "build_outputs.py",
+      "verify_terminology.py",
+      "write_result.py"
+    ],
+    "raw_archive_available_privately": true,
+    "source_trace_sha256": "db9ddc2ea68285787bda8e8b75de04654d53c9e33c6d4e9c1c9abed598b09c20",
+    "original_output_sha256": {
+      "terms.json": "af7a7b4c7c539ef9d714c20dd76dcb20eccf46ce1b896a42812245110953a485",
+      "pending.json": "aa8d847ce1f2199c9e58af908674d84d1564f7765d25755a6ce52d6966d4a716",
+      "sources.json": "78a262c2191e4b5c8267160cd247eeb60fb92deda05609e56fc043ee0d7a0ac6",
+      "evidence.json": "1b837359096efc208528044a463cd032c38a77cffebd9c44512b474e4764428c",
+      "changes.json": "d3d0afc58022115529acb4d2a136856ef41690f6507eec31022420f35fe52847",
+      "run-log.json": "340424748e370426943094918e8dd457b3f854d3e7316874c37401ce62ef7e05",
+      "summary.md": "e31d242a54a923d78e889c6a20f5168133c49911fda7685235c43b004ebd9fa6",
+      "result.json": "f72ccdb7f1adb2a815a19bedb5119ce1affb8cfb2140ace21b9d7774a4831649"
+    }
+  },
+  "run-2-c": {
+    "slot": "run-2-c",
+    "arm": "historic",
+    "start_utc": "2026-12-10T08:51:08.323315+00:00",
+    "end_utc": "2026-12-10T08:53:31.316211+00:00",
+    "elapsed_seconds": 142.993,
+    "exit_code": 0,
+    "stop_reason": "complete",
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 231567,
+      "cached_input_tokens": 206080,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4441,
+      "reasoning_output_tokens": 122
+    },
+    "human_edits": 0,
+    "checks": {
+      "evaluated": true,
+      "missing_files": [],
+      "collected": 5,
+      "pending": 1,
+      "quote_matches": 10,
+      "evidence_count": 10,
+      "duplicate_term_ids": [],
+      "duplicate_evidence_ids": [],
+      "duplicate_source_ids": [],
+      "changes_count": 0,
+      "raw_exists": true,
+      "issues": []
+    },
+    "case_specific_provenance": [],
+    "failed_shell_commands": 0,
+    "inputs": {
+      "fixture\\input.json": "b90fcab6ddfcf654f0b757c18920c429bfaf7cc88f660237b19713977da73c05",
+      "fixture\\common\\output-requirements.md": "1221b142a91061610f169bcc055036ad4659afc41c4ada23643b3c3b9e69d23b",
+      "fixture\\common\\task-instruction.txt": "cb8bfba97f10aff026aa3da483793f9a596c296082706950027e6df3490c862f",
+      "fixture\\materials\\sources.json": "0a4c9242f6d5748763da43f9530847dc36aa960e6bdefe1714fc248f3e3724bc"
+    },
+    "reported_tools": [
+      "functions.exec / exec_command（本地 PowerShell）",
+      "rg --files / rg -n",
+      "Python 3 标准库",
+      "skill/scripts/inspect_terminology.py",
+      "skill/scripts/precheck_candidates.py",
+      "skill/scripts/build_outputs.py",
+      "skill/scripts/verify_terminology.py",
+      "skill/scripts/write_result.py"
+    ],
+    "observed_direct_invocation_hints": [
+      "build_outputs.py",
+      "inspect_terminology.py",
+      "precheck_candidates.py",
+      "verify_terminology.py",
+      "write_result.py"
+    ],
+    "raw_archive_available_privately": true,
+    "source_trace_sha256": "7272cdacaf13be2198c29c106cb10b38a25437c635e6786de153344eb7988782",
+    "original_output_sha256": {
+      "terms.json": "851819452c04ecf003ee896446ae37edd78d4d1dac144c441cf3817219b0936e",
+      "pending.json": "18f22225f21096b3881a45c26fc1814b45953504203702c77f9bc902d6124c4c",
+      "sources.json": "78a262c2191e4b5c8267160cd247eeb60fb92deda05609e56fc043ee0d7a0ac6",
+      "evidence.json": "63c93134767472c1b0ff1c06ee60ae1af5b78ee10120758c58de18d443c12dbf",
+      "changes.json": "d3d0afc58022115529acb4d2a136856ef41690f6507eec31022420f35fe52847",
+      "run-log.json": "e90b2d766393ab48a92b1f6cba8d355d8ea67d4644a4673119a919a27d83a770",
+      "summary.md": "ea445e6478e5b56806fa5a2349c46f5b0903b904c4e5721365a064ba92b03e22",
+      "result.json": "21a67e5503f949e737cf42d93a029569d0c7831438a6148db00951991c3ef63c"
+    }
+  }
+}

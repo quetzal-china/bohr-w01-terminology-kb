@@ -142,7 +142,7 @@ Human-readable Markdown summary covering: task scope & mode, collected vs. pendi
 
 ### 3.1 `build` Mode
 1. **Scope fidelity**: Only collect terms inside `domain` / `subfield` / `scope`.
-2. **Definition bar**. Require an original excerpt supporting the definition or operational meaning. Keyword-only evidence supports term usage. Keep only the conditions and neighboring distinctions supported by the material.
+2. **Definition bar**. Require an original excerpt supporting the definition or operational meaning. Keyword-only evidence supports term usage. Keep only supported boundaries. Attach each definition row to the term it defines, and cite a neighbor's separate definition in its note or boundary if needed.
 3. **Bilingual alignment**. Require original uses of both forms in the same sense. Separate Chinese and English sources suffice when their contexts establish the same concept. A working translation without an attested use goes to `pending` with the missing language or evidence specified.
 4. **No quantity padding**: If only 5 of 6 target topics have sufficient evidence, collect 5 and put the 6th in `pending.json` with a clear reason.
 

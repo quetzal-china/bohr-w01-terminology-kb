@@ -1,0 +1,18 @@
+{
+  "experiment.json": "f6bfce911a2ce8198441a9aca5cae0785f5bba674c83b17d66613b1d8411cd46",
+  "fixture/common/output-requirements.md": "1221b142a91061610f169bcc055036ad4659afc41c4ada23643b3c3b9e69d23b",
+  "fixture/common/task-instruction.txt": "cb8bfba97f10aff026aa3da483793f9a596c296082706950027e6df3490c862f",
+  "fixture/input.json": "b90fcab6ddfcf654f0b757c18920c429bfaf7cc88f660237b19713977da73c05",
+  "fixture/materials/sources.json": "0a4c9242f6d5748763da43f9530847dc36aa960e6bdefe1714fc248f3e3724bc",
+  "metrics.json": "63d529c4184f944c38226fd4268eb373ee4f4f5c6011833c7cfa3f77856ca88e",
+  "PROMPT.txt": "a528a550e0e0cff0287e626512e9926692d3be8c2fe9a7cc8a12271e7ca4bc5e",
+  "run-1-a/outputs.json": "ea26e5bf25d82ad8d90cae51b07940880892d37b8806d7b48df17d7a47fb1397",
+  "run-1-b/outputs.json": "33258a92540c71ddebb236810350d5b2f89b61b29dd594e1dc66ade05905e719",
+  "run-1-c/outputs.json": "3a8305ca6951791a54e533e0c509fe760bc07404e153cc7e5c64fc03aa442fe0",
+  "run-2-a/outputs.json": "861f9671638c9e35572c41f043fccd1b4b2bcdd7ee957cc5da88da57b1890708",
+  "run-2-b/outputs.json": "563fe84292fad797c3ad4941c55d05d0b7e34a6cec70a0af89bade71a235efa1",
+  "run-2-c/outputs.json": "2cb5d4f280b3000902354ab4f0bf6b38e6718277a1424e7c887f793fe115f38d",
+  "score.py": "de375ebc93c741878b53e281be3470f73af3ee211d826fabf6a10d7fbf86e85e",
+  "README.md": "e6e3958e610cab1e3cd82ec2fe2954550043abdd5d0b0e88ff2b6301713ddb97",
+  "verify.py": "623b22dd360404b1ca09556e758cf2d9f9ebb86764debe2b8d7125f46d82a0af"
+}

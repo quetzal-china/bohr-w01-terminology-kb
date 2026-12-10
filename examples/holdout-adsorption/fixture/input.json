@@ -1,0 +1,33 @@
+{
+  "schema_version": "writing25-input@1.0",
+  "case_id": "W01-BLIND-SURFACE",
+  "title": "多孔固体气体吸附术语整理",
+  "mode": "build",
+  "domain": "材料科学",
+  "subfield": "多孔固体的气体吸附与表面表征",
+  "scope": [
+    "adsorbent",
+    "adsorbate",
+    "physisorption",
+    "chemisorption",
+    "monolayer capacity",
+    "porosity"
+  ],
+  "target_term_count": 6,
+  "quantity_policy": "六个术语为整理范围。按实际证据决定收录或待补证，允许不足。",
+  "network_policy": "offline_materials_only",
+  "source_index": "materials/sources.json",
+  "instructions": "common/task-instruction.txt",
+  "output_requirements": "common/output-requirements.md",
+  "output_directory": "outputs/W01-BLIND-SURFACE",
+  "existing_library": null,
+  "evidence_file": null,
+  "change_requests": null,
+  "run_profile": {
+    "kind": "matched_local_blind",
+    "network": false,
+    "max_agent_steps": 40,
+    "max_wall_minutes": 20,
+    "model": "gpt-6.2-sol"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "sources": [
+    {
+      "title": "IUPAC Gold Book, 5th ed. — adsorbent",
+      "work_id": "10.1351/goldbook.A00153",
+      "url": "https://doi.org/10.1351/goldbook.A00153",
+      "language": "en",
+      "read_scope": "excerpt_only",
+      "license": "CC BY-SA 4.0, IUPAC, individual Gold Book terms",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "IUPAC Gold Book entry A00153, Definition",
+          "quote": "A condensed phase at the surface of which adsorption may occur."
+        }
+      ],
+      "source_id": "S01"
+    },
+    {
+      "title": "朗缪尔吸附模型",
+      "work_id": "zhwiki:朗缪尔吸附模型",
+      "url": "https://zh.wikipedia.org/wiki/朗缪尔吸附模型",
+      "language": "zh",
+      "read_scope": "excerpt_only",
+      "license": "CC BY-SA 4.0, Chinese Wikipedia contributors",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "背景和实验，第二段",
+          "quote": "物理吸附或化学吸附可以与吸附质分子结合"
+        }
+      ],
+      "source_id": "S02"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — physisorption",
+      "work_id": "10.1351/goldbook.P04667",
+      "url": "https://doi.org/10.1351/goldbook.P04667",
+      "language": "en",
+      "read_scope": "excerpt_only",
+      "license": "CC BY-SA 4.0, IUPAC, individual Gold Book terms",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "IUPAC Gold Book entry P04667, Definition",
+          "quote": "Adsorption in which the forces involved are intermolecular forces (van der Waals forces)"
+        }
+      ],
+      "source_id": "S03"
+    },
+    {
+      "title": "Special Features Regarding the Certification of Highly Particulated and/or Porous Reference Materials",
+      "work_id": "NIST:porous-reference-materials-Meyer-et-al.",
+      "url": "https://www.nist.gov/publications/special-features-regarding-certification-highly-particulated-andor-porous-reference",
+      "language": "en",
+      "read_scope": "keywords_only",
+      "license": "Only the source's two factual index keywords are provided; no article text redistributed.",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "NIST publication record, Keywords",
+          "quote": "porosity, reference material"
+        }
+      ],
+      "source_id": "S04"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — chemisorption",
+      "work_id": "10.1351/goldbook.C01048",
+      "url": "https://doi.org/10.1351/goldbook.C01048",
+      "language": "en",
+      "read_scope": "excerpt_only",
+      "license": "CC BY-SA 4.0, IUPAC, individual Gold Book terms",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "IUPAC Gold Book entry C01048, Definition",
+          "quote": "Adsorption which results from chemical bond formation (strong interaction) between the adsorbent and the adsorbate in a monolayer on the surface."
+        }
+      ],
+      "source_id": "S05"
+    },
+    {
+      "title": "吸收 (化学)",
+      "work_id": "zhwiki:吸收 (化学)",
+      "url": "https://zh.wikipedia.org/wiki/吸收_(化学)",
+      "language": "zh",
+      "read_scope": "excerpt_only",
+      "license": "CC BY-SA 4.0, Chinese Wikipedia contributors",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "开头，第二段",
+          "quote": "吸收剂将捕获的物质分布在整个体积中，而吸附剂只将其分布在表面上"
+        }
+      ],
+      "source_id": "S06"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — adsorbate",
+      "work_id": "10.1351/goldbook.A00152",
+      "url": "https://doi.org/10.1351/goldbook.A00152",
+      "language": "en",
+      "read_scope": "excerpt_only",
+      "license": "CC BY-SA 4.0, IUPAC, individual Gold Book terms",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "IUPAC Gold Book entry A00152, Definition",
+          "quote": "A molecular species of gas, dissolved substance or liquid which adheres to or is adsorbed in an extremely thin surface layer of a solid substance."
+        }
+      ],
+      "source_id": "S07"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — monolayer capacity",
+      "work_id": "10.1351/goldbook.M04016",
+      "url": "https://doi.org/10.1351/goldbook.M04016",
+      "language": "en",
+      "read_scope": "excerpt_only",
+      "license": "CC BY-SA 4.0, IUPAC, individual Gold Book terms",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "IUPAC Gold Book entry M04016, Definition",
+          "quote": "For chemisorption the amount of adsorbate which is needed to occupy all adsorption sites"
+        }
+      ],
+      "source_id": "S08"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — adsorbent (plain-text view)",
+      "work_id": "10.1351/goldbook.A00153",
+      "url": "https://goldbook.iupac.org/terms/view/A00153/plain",
+      "language": "en",
+      "read_scope": "excerpt_only",
+      "license": "CC BY-SA 4.0, IUPAC, individual Gold Book terms",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "locator": "IUPAC Gold Book entry A00153, Definition",
+          "quote": "A condensed phase at the surface of which adsorption may occur."
+        }
+      ],
+      "source_id": "S09"
+    }
+  ]
+}
