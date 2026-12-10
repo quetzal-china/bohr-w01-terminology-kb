@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Bohrium%20W01-82.00%20(%233%2F15%2C%201pt%20off%20%231)-10B981?style=for-the-badge" alt="Bohrium W01 Live Score 82.00 (#3/15)" />
+  <img src="https://img.shields.io/badge/Bohrium%20W01-Latest%2075.00%20%7C%20Best%2082.00-10B981?style=for-the-badge" alt="Bohrium W01 latest score 75.00, historical best 82.00" />
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/Dependencies-Pure%20Stdlib%20Only-0EA5E9?style=for-the-badge" alt="Pure Python Stdlib Only" />
   <img src="https://img.shields.io/badge/Pytest-20%2F20%20Passed-22C55E?style=for-the-badge" alt="Pytest 20/20 Passed" />
@@ -141,11 +141,12 @@ PYTHONDONTWRITEBYTECODE=1 python tools/pack_check.py
 
 ## Verified Results
 
-The leaderboard result is historical. The local tests exercise the current candidate.
+The leaderboard snapshot was checked on 2026-12-10 at 17:08:29 UTC+8.
 
 | Verification Dimension | Verified Result | Details |
 |---|---|---|
-| **Bohrium AI Product Challenge (W01)** | **`82.00`** | Live **`#3 / 15`** (tied `#2` at `82.00`, `1.00 pt` off `#1 = 83.00`, `4/5` quota used, `challenge-4ca18f1d`) |
+| **W01 latest attempt** | **`75.00`** | Submission `153801` finished 7.00 points below the best score. [Official attempt](https://play.bohrium.com/api/attempts/153801) |
+| **W01 historical best and rank** | **`82.00`, `#4 / 16`** | Best score from submission `153017`. All `5/5` submissions used. [Best attempt](https://play.bohrium.com/api/attempts/153017), [official leaderboard](https://play.bohrium.com/api/leaderboard?challenge_id=challenge-4ca18f1d) |
 | **Automated Test Suite (`pytest -v`)** | **`20 / 20 PASSED`** | Covers `C01 audit` / `C02 build` / `C03 maintain`, Step 1.5 across all 3 modes, C01 and C02 fault injection, frozen source quotes, evidence ownership, dual-path sync, `<2 nm` & v4 gate, `cv2=None`, and negative gates |
 | **Harbor Pack Preflight (`pack_check.py`)** | **`PASS (0 issues)`** | `50` UTF-8 text files including the supplemental study and reviewed library, `SKILL.md` = `37` lines, stdlib-only |
 | **C02 Fault Injection** | **Clean fixture passes** | The hand-written fixture has eight verbatim quotes. A copy with an injected paraphrase and broken link fails verification. |

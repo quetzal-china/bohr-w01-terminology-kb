@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="340" viewBox="0 0 1200 340">
   <title>W01 · Bilingual Scientific Terminology KB Construction</title>
-  <desc>Bohrium AI Product Challenge, December 2026. W01 earned 82.00 points, placing third of fifteen at the same score as second place, and used four of five submissions, as reported in the brief. The submission documents sixteen passing tests and a Python standard-library implementation. The schematic illustrates a canonical Chinese–English term linked to evidence and change history.</desc>
+  <desc>W01's latest attempt scored 75.00 and its historical best is 82.00. The leaderboard showed rank 4 of 16 on 2026-12-10 at 17:08:29 UTC+8. All five submissions were used, and 20 local tests passed. The schematic links a canonical Chinese–English term to evidence and change history.</desc>
   <defs>
     <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
       <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#132038"/>
@@ -29,15 +29,15 @@
       <text x="44" y="184">Terminology KB Construction</text>
     </g>
     <text x="46" y="220" fill="#94A3B8" font-size="19">Canonical CN/EN terms with verifiable quotes and change history.</text>
-    <text x="46" y="306" fill="#94A3B8" font-size="13">Dec 2026 · #3 / 15, tied on points with #2 · 4/5 submission quota used</text>
+    <text x="46" y="306" fill="#94A3B8" font-size="13">Best 82.00 · #4 / 16 · 2026-12-10 17:08:29 UTC+8 · 5/5 submissions used</text>
   </g>
   <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace">
     <rect x="46" y="247" width="144" height="34" rx="17" fill="#292243" stroke="#5A497D"/>
     <rect x="202" y="247" width="150" height="34" rx="17" fill="#17273D" stroke="#334964"/>
     <rect x="364" y="247" width="166" height="34" rx="17" fill="#17273D" stroke="#334964"/>
     <g font-size="14" font-weight="700" text-anchor="middle">
-      <text x="118" y="269" fill="#E4D7FF">82.00 pts</text>
-      <text x="277" y="269" fill="#E0EBFA">16/16 pytest</text>
+      <text x="118" y="269" fill="#E4D7FF">Latest 75.00</text>
+      <text x="277" y="269" fill="#E0EBFA">20/20 pytest</text>
       <text x="447" y="269" fill="#E0EBFA">0 external deps</text>
     </g>
     <rect x="770" y="49" width="382" height="242" rx="14" fill="#101C30" stroke="#465578"/>
