@@ -93,7 +93,7 @@ def write_result(
             "unique_work_ids": len(unique_works),
             "evidence_records": len(evidence_data.get("evidence", [])),
             "change_records": len(changes_data.get("changes", [])),
-            "network_used": bool(run_log.get("network_used", False)),
+            "network_used": run_log.get("network_used"),
         },
         "verification": {
             "all_deliverables_present": True,

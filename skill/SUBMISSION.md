@@ -21,7 +21,7 @@
 
 1. `SKILL.md` 先让 Agent 阅读当前案例，再按 `build`、`audit` 或 `maintain` 整理证据。中英文可由不同来源提供，但必须能核对原文词形和概念对应。缺少一方原文的工作译名入待补证。定义、别名和使用边界只写材料可支持的内容。
 2. `references/AUDIT_AND_SCHEMA_RULES.md` 说明草稿、证据、待补证和变更记录的 JSON 结构。`inspect_terminology.py` 和 `precheck_candidates.py` 可选，用于检查材料、提供候选或审计线索。
-3. 正常入口为 `python scripts/build_outputs.py --input INPUT --draft DRAFT --output-dir OUTPUT --result-path RESULT`。命令验证后才发布七项产物、原始快照及结果 JSON，失败草稿不会改写原有有效交付。单独的打包、验核和结果导出命令仍可独立调用。默认网络与输出契约从当前案例读取。
+3. 正常入口为 `python scripts/build_outputs.py --input INPUT --draft DRAFT --output-dir OUTPUT --result-path RESULT`。命令验证后才发布七项产物、原始快照及结果 JSON，失败草稿不会改写原有有效交付。单独的打包、验核和结果导出命令仍可独立调用。输出契约和网络策略从当前案例读取。运行记录只追加实际执行的打包和验证，外部工具或联网情况未报告时保留未知；离线案例显式报告联网会被验核拦截。
 4. `examples/c02-open-study/` 是旧版本的原始对照归档和复核词库。新任务只使用该任务提供的来源。
 
 ---
@@ -36,7 +36,7 @@
 - 脚本通过双路径落盘、简短有效科学边界、缺文件等回归测试。含补充对照和复核词库的 `skill/` 共 50 个 UTF-8 文本文件，脚本仅依赖标准库。
 - 正则候选可能遗漏跨句和非标准用法。离线材料缺少足够证据时，仍需结合实际语境判定并记录待补证原因。
 
-### 自备公开补充建表任务
+### 早期版本的公开补充建表实验
 
 [实验说明、冻结输入和原始运行记录](examples/c02-open-study/README.md)随包提供。本例使用自备来源卡，官方 C02 公开下载包中缺少其输入引用的文献材料。两组以独立 Codex CLI 会话使用同一模型、输入、工具和预算，Skill 组另获得当时的 `e3a6c07` 版本。归档保留实际术语表、待补证表、逐条引文、运行记录和双组评分方法。
 

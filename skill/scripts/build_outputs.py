@@ -176,6 +176,7 @@ def materialize_outputs(
     output_dir: Path | None = None,
     mirror_dir: Path | None = None,
     enable_auto_mirror: bool = True,
+    verification_passed: bool = False,
 ) -> Path:
     input_path = input_path.resolve()
     base_dir = input_path.parent
@@ -237,11 +238,13 @@ def materialize_outputs(
     # Build run-log.json
     draft_log = draft.get("run_log") if isinstance(draft.get("run_log"), dict) else {}
     network_policy = str(cfg.get("network_policy", "offline_materials_only"))
-    network_used = (
-        False
-        if network_policy == "offline_materials_only"
-        else bool(draft_log.get("network_used", False))
-    )
+    network_used = draft_log.get("network_used")
+    reported_tools = draft_log.get("tools")
+    actual_tools = list(reported_tools) if isinstance(reported_tools, list) else []
+    if "build_outputs.py" not in actual_tools:
+        actual_tools.append("build_outputs.py")
+    if verification_passed and "verify_terminology.py" not in actual_tools:
+        actual_tools.append("verify_terminology.py")
     now_iso = utc_now_iso()
     unique_works = {str(s.get("work_id") or s.get("source_id")) for s in sources}
 
@@ -251,16 +254,8 @@ def materialize_outputs(
         "domain": cfg.get("domain", ""),
         "subfield": cfg.get("subfield", ""),
         "model": str(draft_log.get("model") or "recorded-at-runtime"),
-        "tools": list(
-            draft_log.get("tools")
-            or [
-                "inspect_terminology.py",
-                "precheck_candidates.py",
-                "build_outputs.py",
-                "verify_terminology.py",
-                "write_result.py",
-            ]
-        ),
+        "tools": actual_tools,
+        "draft_tools_reported": isinstance(reported_tools, list),
         "network_policy": network_policy,
         "network_used": network_used,
         "started_at": str(draft_log.get("started_at") or now_iso),
@@ -389,6 +384,7 @@ def main(argv: list[str] | None = None) -> int:
         Path(args.output_dir) if args.output_dir else None,
         Path(args.mirror_dir) if args.mirror_dir else None,
         enable_auto_mirror=not args.no_mirror,
+        verification_passed=args.result_path is not None,
     )
     print(f"OK: materialized 7 deliverables + raw/ snapshots into {out_dir}")
     if args.result_path is not None:

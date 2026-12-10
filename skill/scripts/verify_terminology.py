@@ -411,8 +411,13 @@ def verify_outputs(input_path: Path, output_dir: Path) -> tuple[bool, list[str],
         for req_k in ("case_id", "mode", "network_policy", "network_used", "started_at", "finished_at", "tools"):
             if req_k not in run_log:
                 errors.append(f"run-log.json missing required field: {req_k}")
-        if network_policy == "offline_materials_only" and run_log.get("network_used") is not False:
+        network_used = run_log.get("network_used")
+        if network_used is not None and not isinstance(network_used, bool):
+            errors.append("run-log.json network_used must be true, false, or null (unknown)")
+        elif network_policy == "offline_materials_only" and network_used is True:
             errors.append("run-log.json must record network_used=false under offline_materials_only")
+        elif "network_used" in run_log and network_used is None:
+            warnings.append("run-log.json network_used was not reported by the draft")
 
     # 7. summary.md advisory completeness checks (non-blocking WARN)
     summary_text = (out_dir / "summary.md").read_text(encoding="utf-8")

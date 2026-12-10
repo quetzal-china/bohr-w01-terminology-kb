@@ -577,6 +577,8 @@ def _make_governed_draft() -> dict[str, Any]:
         ],
         "run_log": {
             "model": "roadshow-deterministic-demo",
+            "network_used": False,
+            "tools": ["inspect_terminology.py", "precheck_candidates.py", "build_outputs.py"],
             "limitations": ["Offline excerpts only; S04 full text is access_failed."],
         },
     }

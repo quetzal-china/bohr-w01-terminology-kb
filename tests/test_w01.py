@@ -1151,6 +1151,8 @@ def test_combined_cli_preserves_completed_bundle_on_invalid_retry(tmp_path: Path
     input_path = setup_case_dir(tmp_path, "build", "C02_FINALIZE", include_legacy=False, include_cr=False)
     draft = make_clean_audit_or_maintain_draft("C02_FINALIZE", include_hysteresis=True)
     draft["changes"] = []
+    draft["run_log"].pop("tools", None)
+    draft["run_log"].pop("network_used", None)
     draft_path = tmp_path / "draft.json"
     sources = json.loads((input_path.parent / "materials" / "sources.json").read_text(encoding="utf-8"))["sources"]
     for field in ("read_scope", "reading_scope"):
@@ -1172,9 +1174,31 @@ def test_combined_cli_preserves_completed_bundle_on_invalid_retry(tmp_path: Path
     assert first.returncode == 0, first.stderr
     assert "WARN:" in first.stdout
     assert json.loads(result.read_bytes())["schema_version"] == "test-contract"
+    assert json.loads(result.read_bytes())["metrics"]["network_used"] is None
+    run_log = json.loads((output / "run-log.json").read_bytes())
+    assert run_log["tools"] == ["build_outputs.py", "verify_terminology.py"]
+    assert run_log["draft_tools_reported"] is False
+    assert run_log["network_used"] is None
+
+    draft["run_log"].update(tools=[], network_used=False)
+    write_json(draft_path, draft)
+    second = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    assert second.returncode == 0, second.stderr
+    run_log = json.loads((output / "run-log.json").read_bytes())
+    assert run_log["tools"] == ["build_outputs.py", "verify_terminology.py"]
+    assert run_log["draft_tools_reported"] is True
+    assert run_log["network_used"] is False
     archived = {p: p.read_bytes() for p in [*output.rglob("*.json"), *mirror.rglob("*.json"), result]}
     assert output / "evidence.json" in archived and mirror / "evidence.json" in archived
 
+    draft["run_log"]["network_used"] = True
+    write_json(draft_path, draft)
+    retry = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    assert retry.returncode == 1
+    assert "network_used=false under offline_materials_only" in retry.stderr
+    assert {p: p.read_bytes() for p in archived} == archived
+
+    draft["run_log"]["network_used"] = False
     draft["evidence"][0]["quote"] = "This quote is fabricated."
     write_json(draft_path, draft)
     retry = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
