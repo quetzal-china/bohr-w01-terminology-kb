@@ -1,0 +1,114 @@
+{
+  "library_version": "1.0.0",
+  "case_id": "C02-SUPPLEMENT-A",
+  "domain": "材料科学",
+  "subfield": "多孔材料气体吸附与孔结构表征",
+  "terms": [
+    {
+      "term_id": "T001",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "孔分类与孔径分布",
+      "definition": "在气体物理吸附孔宽分类中，孔宽约不超过 2.0 nm 的孔。",
+      "usage_boundary": "按孔宽对多孔固体分类时，中文摘录以 <2 nm 为微孔，2–50 nm 为介孔，>50 nm 为大孔。Gold Book 的约 2.0 nm 为近似界限，遇到临界值应注明采用的分类约定。微孔指孔本身，微孔容指充满这类孔所对应的吸附质体积。",
+      "aliases": [
+        "micropores"
+      ],
+      "evidence_ids": [
+        "EV001",
+        "EV002"
+      ],
+      "status": "collected",
+      "status_reason": "Gold Book 的英文定义与中文孔宽分类指向同一孔级，两处对 2 nm 界值的表述分别保留。"
+    },
+    {
+      "term_id": "T002",
+      "zh": "介孔",
+      "en": "mesopore",
+      "subfield": "孔分类与孔径分布",
+      "definition": "在气体物理吸附孔宽分类中，孔宽按所引中文分类为 2–50 nm 的中等尺寸孔。",
+      "usage_boundary": "在按孔宽分级时，介孔介于微孔和大孔之间。按所引中文分类，微孔宽度 <2 nm，大孔宽度 >50 nm。采用其他界值表述时应注明分类约定。介孔指这一尺寸范围内的孔，介孔尺寸分布描述该范围内不同尺寸孔的分布。",
+      "aliases": [
+        "mesopores"
+      ],
+      "evidence_ids": [
+        "EV003",
+        "EV004",
+        "EV005"
+      ],
+      "status": "collected",
+      "status_reason": "Gold Book 给出英文定性定义，中文摘录提供可核对的孔宽范围。"
+    },
+    {
+      "term_id": "T003",
+      "zh": "微孔容",
+      "en": "micropore volume",
+      "subfield": "孔容与比表面积",
+      "definition": "微孔被吸附质完全填充时，将所吸附的物质量按体相液体体积折算所得的体积。",
+      "usage_boundary": "用于气体物理吸附的微孔填充表征，按体相液体折算，可按样品质量归一化。微孔容只涵盖微孔的填充贡献，总孔容可涵盖其他孔级，比表面积采用面积量纲。",
+      "aliases": [
+        "微孔体积"
+      ],
+      "evidence_ids": [
+        "EV006"
+      ],
+      "status": "collected",
+      "status_reason": "Gold Book 的条目名称和操作定义明确，中文词形为按定义确认的编译对译。"
+    },
+    {
+      "term_id": "T004",
+      "zh": "BET 比表面积",
+      "en": "Brunauer–Emmett–Teller surface area",
+      "subfield": "孔容与比表面积",
+      "definition": "用 Brunauer–Emmett–Teller（BET）模型从气体吸附等温线求得、通常按样品质量归一化的表面积。",
+      "usage_boundary": "用于以 BET 模型分析气体物理吸附等温线，报告时注明吸附质与拟合区间，质量基准的单位通常为 m²/g。微孔填充可能影响拟合解释。外比表面积须另行区分微孔贡献，总孔容则按体积计量。",
+      "aliases": [
+        "BET surface area",
+        "BET specific surface area",
+        "BET比表面积"
+      ],
+      "evidence_ids": [
+        "EV007",
+        "EV008"
+      ],
+      "status": "collected",
+      "status_reason": "英文条目明确规定 BET 模型，中文摘录印证该模型用于计算材料比表面积。"
+    },
+    {
+      "term_id": "T005",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "吸附表征曲线及回滞",
+      "definition": "在恒定温度下，平衡吸附量随吸附质压力变化的关系曲线。在气体物理吸附中通常用相对压力表示横坐标。",
+      "usage_boundary": "适用于固定温度下同一吸附质与样品体系的多压力点数据，可分别报告吸附与脱附分支。相对压力通常为 p/p₀，p₀ 为该温度的饱和蒸气压。回滞环仅对应吸附与脱附分支分离形成的环段。吸附动力学曲线以时间描述吸附过程。",
+      "aliases": [
+        "adsorption isotherms"
+      ],
+      "evidence_ids": [
+        "EV009",
+        "EV010",
+        "EV011"
+      ],
+      "status": "collected",
+      "status_reason": "NIST 的测量描述给出吸附量与相对压力的关系，中文摘录用等温线描述相应分支。"
+    },
+    {
+      "term_id": "T006",
+      "zh": "吸附回滞",
+      "en": "adsorption hysteresis",
+      "subfield": "吸附表征曲线及回滞",
+      "definition": "同一温度和相对压力下，吸附分支与脱附分支的吸附量出现差异的现象。",
+      "usage_boundary": "在同一吸附质、样品和温度下比较吸附与脱附分支的对应压力点。分支分离形成的回滞环是这一现象的图形表现，整条等温线还可包括两分支重合的区段。H2(a)、H2(b) 描述回滞环的形态。",
+      "aliases": [
+        "吸附滞后"
+      ],
+      "evidence_ids": [
+        "EV012",
+        "EV013",
+        "EV014"
+      ],
+      "status": "collected",
+      "status_reason": "Gold Book 直接定义回滞现象，中文摘录印证其曲线语境。“滞后回线”和“回滞环”用于描述图形表现。"
+    }
+  ]
+}

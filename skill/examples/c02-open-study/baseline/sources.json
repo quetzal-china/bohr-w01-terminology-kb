@@ -1,0 +1,168 @@
+{
+  "sources": [
+    {
+      "title": "IUPAC Gold Book, 5th ed. — micropore",
+      "language": "en",
+      "url": "https://doi.org/10.1351/goldbook.M03906",
+      "work_id": "10.1351/goldbook.M03906",
+      "license": "CC BY-SA 4.0, IUPAC, individual entries (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "read_scope": "excerpt_only",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "Pore with width not exceeding about 2.0 nm",
+          "locator": "Gold Book entry M03906, Definition"
+        }
+      ],
+      "source_id": "S01"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — mesopore",
+      "language": "en",
+      "url": "https://doi.org/10.1351/goldbook.M03853",
+      "work_id": "10.1351/goldbook.M03853",
+      "license": "CC BY-SA 4.0, IUPAC, individual entries (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "read_scope": "excerpt_only",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "Pore of intermediate size.",
+          "locator": "Gold Book entry M03853, Definition"
+        }
+      ],
+      "source_id": "S02"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — micropore volume",
+      "language": "en",
+      "url": "https://doi.org/10.1351/goldbook.M03908",
+      "work_id": "10.1351/goldbook.M03908",
+      "license": "CC BY-SA 4.0, IUPAC, individual entries (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "read_scope": "excerpt_only",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "the volume of the adsorbed material which completely fills the micropores expressed in terms of bulk liquid",
+          "locator": "Gold Book entry M03908, Definition"
+        }
+      ],
+      "source_id": "S03"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — Brunauer–Emmett–Teller surface area",
+      "language": "en",
+      "url": "https://doi.org/10.1351/goldbook.13997",
+      "work_id": "10.1351/goldbook.13997",
+      "license": "CC BY-SA 4.0, IUPAC, individual entries (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "read_scope": "excerpt_only",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "determined from the adsorption isotherm of a gas with the help of the Brunauer, Emmett, and Teller model",
+          "locator": "Gold Book entry 13997, Definition"
+        }
+      ],
+      "source_id": "S04"
+    },
+    {
+      "title": "IUPAC Gold Book, 5th ed. — adsorption hysteresis",
+      "language": "en",
+      "url": "https://doi.org/10.1351/goldbook.A00161",
+      "work_id": "10.1351/goldbook.A00161",
+      "license": "CC BY-SA 4.0, IUPAC, individual entries (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "read_scope": "excerpt_only",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "Adsorption hysteresis is said to occur when adsorption and desorption values deviate from one another.",
+          "locator": "Gold Book entry A00161, Definition"
+        }
+      ],
+      "source_id": "S05"
+    },
+    {
+      "title": "Porosity and Specific Surface Area Measurements for Solid Materials",
+      "language": "en",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-17.pdf",
+      "work_id": "NIST-SP-960-17",
+      "authors": [
+        "Peter Klobes",
+        "Klaus Meyer",
+        "Ronald G. Munro"
+      ],
+      "year": 2006,
+      "license": "Public NIST/BAM government publication; brief quotation only, no figures or full text redistributed.",
+      "read_scope": "excerpt_only",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "the quantity of gas adsorbed on a surface is recorded as a function of the relative pressure of the adsorptive",
+          "locator": "§5.3, p. 27, second paragraph"
+        },
+        {
+          "excerpt_id": "E02",
+          "quote": "pore size distribution function",
+          "locator": "Chapter 5, p. 40, notation below Adsorption Integral Equation"
+        }
+      ],
+      "source_id": "S06"
+    },
+    {
+      "title": "纳米多孔储气材料的物理吸附特性研究进展",
+      "language": "zh",
+      "url": "https://www.engineering.org.cn/engi/CN/1159837270092079389",
+      "work_id": "10.1016/j.eng.2018.06.001",
+      "authors": [
+        "Katie A. Cychosz",
+        "Matthias Thommes"
+      ],
+      "year": 2018,
+      "license": "Journal short term-use quotations. English article published CC BY-NC-ND 4.0; no claim about licence of translated text.",
+      "read_scope": "excerpt_only",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "介孔尺寸的分布情况可以从等温线的吸附分支中得到",
+          "locator": "正文含“亚稳态吸附分支DFT核”一段"
+        },
+        {
+          "excerpt_id": "E02",
+          "quote": "含有H2（a）型和H2（b）型滞后回线的等温线",
+          "locator": "正文含“亚稳态吸附分支DFT核”一段"
+        },
+        {
+          "excerpt_id": "E03",
+          "quote": "QSDFT孔径分布用于将碳的孔隙结构与材料的活化条件进行定性关联",
+          "locator": "正文含“QSDFT孔径分布”一段"
+        }
+      ],
+      "source_id": "S07"
+    },
+    {
+      "title": "吸附材料表征技术在水污染物吸附机制解析中的应用",
+      "language": "zh",
+      "url": "https://www.hjgcjsxb.org.cn/cn/article/doi/10.12153/j.issn.1674-991X.20250542",
+      "work_id": "10.12153/j.issn.1674-991X.20250542",
+      "license": "Journal short term-use quotations only, no full text redistributed.",
+      "read_scope": "excerpt_only",
+      "excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "通过分析氮气吸附-脱附等温线数据，运用BET方程准确计算材料的比表面积",
+          "locator": "正文 BET 与 IUPAC 孔分类段"
+        },
+        {
+          "excerpt_id": "E02",
+          "quote": "微孔（<2 nm）、介孔（2~50 nm）和大孔（>50 nm）",
+          "locator": "正文 BET 与 IUPAC 孔分类段"
+        },
+        {
+          "excerpt_id": "E03",
+          "quote": "通过对等温线及回滞环的分析",
+          "locator": "正文等温线与回滞环段"
+        }
+      ],
+      "source_id": "S08"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "terms": [
+    {
+      "term_id": "T07",
+      "zh": "孔径分布",
+      "en": "pore size distribution",
+      "subfield": "多孔材料气体吸附与孔结构表征",
+      "definition": "候选释义为用分布描述材料孔隙在不同孔径下的分配情况。",
+      "usage_boundary": "需补证分布量及其表示形式，例如累积与微分、体积基准与其他基准。",
+      "aliases": [],
+      "evidence_ids": [
+        "EV-T07-01",
+        "EV-T07-02",
+        "EV-T07-03"
+      ],
+      "status": "pending",
+      "status_reason": "英文摘录只有分布函数术语，中文摘录提供计算和用途语境。尚缺明确界定分布量、基准和表示方式的定义或方法段。"
+    }
+  ]
+}

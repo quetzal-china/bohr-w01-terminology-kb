@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "evaluated": true,
+    "missing_files": [],
+    "collected": 6,
+    "pending": 1,
+    "quote_matches": 17,
+    "evidence_count": 17,
+    "duplicate_term_ids": [],
+    "duplicate_evidence_ids": [],
+    "duplicate_source_ids": [],
+    "changes_count": 0,
+    "raw_exists": true,
+    "issues": []
+  },
+  "enabled": {
+    "evaluated": true,
+    "missing_files": [],
+    "collected": 6,
+    "pending": 1,
+    "quote_matches": 17,
+    "evidence_count": 17,
+    "duplicate_term_ids": [],
+    "duplicate_evidence_ids": [],
+    "duplicate_source_ids": [],
+    "changes_count": 0,
+    "raw_exists": true,
+    "issues": []
+  }
+}

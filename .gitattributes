@@ -1,0 +1,2 @@
+# Keep the frozen input and archived run records byte-for-byte across checkouts.
+skill/examples/c02-open-study/** -text whitespace=cr-at-eol,-blank-at-eof

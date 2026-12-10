@@ -1,0 +1,34 @@
+{
+  "case_id": "C02-SUPPLEMENT-A",
+  "model": "gpt-6.2-sol",
+  "model_source": "用户明确指定的实际模型",
+  "mode": "build",
+  "network_used": false,
+  "other_agents_used": false,
+  "started_at": "2026-12-10T15:16:53.6743200+08:00",
+  "start_time_note": "本地首次记录时间，早于产物生成；首次读取输入略早于该时间。",
+  "finished_at": "2026-12-10T15:18:16.161381+08:00",
+  "tools": [
+    "functions.exec",
+    "exec_command",
+    "PowerShell 文件读取、路径检查及 Get-Date",
+    "rg --files",
+    "本机 Python 3.12.12"
+  ],
+  "human_edits": [],
+  "existing_library": null,
+  "verification": {
+    "collected": 6,
+    "pending": 1,
+    "evidence": 17,
+    "checks": "配置副本、UTF-8、源索引一致性、状态、ID、证据归属、引文和定位、原始输出副本"
+  },
+  "unfinished": [
+    "孔径分布仍缺定义或方法证据"
+  ],
+  "limitations": [
+    "仅阅读本地摘录，未核对链接全文",
+    "未做人审或对照实验",
+    "可复用 Skill 随本次任务编写，未实跑 audit 或 maintain"
+  ]
+}

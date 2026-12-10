@@ -1,0 +1,31 @@
+{
+  "schema_version": "writing25-input@1.0",
+  "case_id": "C02-SUPPLEMENT-A",
+  "title": "多孔材料物理吸附术语补充建表任务",
+  "visibility": "self-prepared supplemental fixture, distinct from official C02",
+  "mode": "build",
+  "domain": "材料科学",
+  "subfield": "多孔材料气体吸附与孔结构表征",
+  "scope": [
+    "孔分类与孔径分布",
+    "孔容与比表面积",
+    "吸附表征曲线及回滞"
+  ],
+  "target_term_count": 6,
+  "quantity_policy": "目标为范围控制，证据不足应放入待补证并解释，允许少于目标。",
+  "network_policy": "offline_materials_only",
+  "source_index": "materials/sources.json",
+  "instructions": "common/task-instruction.txt",
+  "output_requirements": "common/output-requirements.md",
+  "output_directory": "outputs/C02-SUPPLEMENT-A",
+  "existing_library": null,
+  "evidence_file": null,
+  "change_requests": null,
+  "run_profile": {
+    "kind": "matched_local_supplement",
+    "network": false,
+    "max_agent_steps": 40,
+    "max_wall_minutes": 20,
+    "model": "gpt-6.2-sol"
+  }
+}

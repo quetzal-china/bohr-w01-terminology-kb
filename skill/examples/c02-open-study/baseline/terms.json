@@ -1,0 +1,99 @@
+{
+  "library_version": "1.0.0",
+  "terms": [
+    {
+      "term_id": "T01",
+      "zh": "微孔",
+      "en": "micropore",
+      "subfield": "多孔材料气体吸附与孔结构表征",
+      "definition": "孔宽不超过约 2.0 nm 的孔。",
+      "usage_boundary": "约 2 nm 是分类边界。中文摘录采用 <2 nm，临界值按所引分类约定报告。",
+      "aliases": [],
+      "evidence_ids": [
+        "EV-T01-01",
+        "EV-T01-02"
+      ],
+      "status": "collected",
+      "status_reason": "英文词条给出孔宽定义，中文摘录直接使用“微孔”。"
+    },
+    {
+      "term_id": "T02",
+      "zh": "介孔",
+      "en": "mesopore",
+      "subfield": "多孔材料气体吸附与孔结构表征",
+      "definition": "尺寸介于微孔和大孔之间的孔，所供中文分类的范围为约 2–50 nm。",
+      "usage_boundary": "2–50 nm 来自中文分类摘录。英文摘录只说明中间尺寸，临界值按所引分类约定报告。",
+      "aliases": [],
+      "evidence_ids": [
+        "EV-T02-01",
+        "EV-T02-02"
+      ],
+      "status": "collected",
+      "status_reason": "英文词条给出相对尺寸定义，中文分类补充名称和数值范围。"
+    },
+    {
+      "term_id": "T03",
+      "zh": "微孔容积",
+      "en": "micropore volume",
+      "subfield": "多孔材料气体吸附与孔结构表征",
+      "definition": "完全填充微孔的吸附质按体相液体折算所得的体积。",
+      "usage_boundary": "适用于微孔填充的折算体积。若按样品质量归一化，须同时报告基准和单位。",
+      "aliases": [],
+      "evidence_ids": [
+        "EV-T03-01"
+      ],
+      "status": "collected",
+      "status_reason": "英文词条直接支持定义。中文采用工作译名，材料未提供该中文术语的独立用例。"
+    },
+    {
+      "term_id": "T04",
+      "zh": "BET 比表面积",
+      "en": "Brunauer–Emmett–Teller surface area",
+      "subfield": "多孔材料气体吸附与孔结构表征",
+      "definition": "在质量归一化的气体吸附表征中，利用 BET 模型从气体吸附等温线求得的单位质量表面积。",
+      "usage_boundary": "用于明确采用 BET 模型的结果。报告时标明质量归一化及单位。现有摘录未给出拟合区间或适用判据。",
+      "aliases": [
+        "BET surface area"
+      ],
+      "evidence_ids": [
+        "EV-T04-01",
+        "EV-T04-02"
+      ],
+      "status": "collected",
+      "status_reason": "英文词条支持模型与输入数据，中文用例支持用 BET 方程求比表面积；英文简称为编辑规范化。"
+    },
+    {
+      "term_id": "T05",
+      "zh": "吸附回滞",
+      "en": "adsorption hysteresis",
+      "subfield": "多孔材料气体吸附与孔结构表征",
+      "definition": "吸附与脱附在相同表征条件下所得数值彼此偏离的现象。",
+      "usage_boundary": "回滞描述吸附与脱附分支的差异。回滞环、滞后回线指曲线形态；现有摘录不足以由回线判定唯一成因。",
+      "aliases": [],
+      "evidence_ids": [
+        "EV-T05-01",
+        "EV-T05-02",
+        "EV-T05-03"
+      ],
+      "status": "collected",
+      "status_reason": "英文词条直接定义现象。中文工作译名采用材料中“回滞环”的词根，摘录未直接出现完整译名。"
+    },
+    {
+      "term_id": "T06",
+      "zh": "吸附等温线",
+      "en": "adsorption isotherm",
+      "subfield": "多孔材料气体吸附与孔结构表征",
+      "definition": "恒温下气体吸附量随吸附质压力变化的关系。在所供气体吸附测量摘录中，压力以相对压力表示。",
+      "usage_boundary": "用于固定温度下的吸附关系。吸附与脱附均绘出时，可称吸附–脱附等温线并注明各分支。",
+      "aliases": [],
+      "evidence_ids": [
+        "EV-T06-01",
+        "EV-T06-02",
+        "EV-T06-03",
+        "EV-T06-04"
+      ],
+      "status": "collected",
+      "status_reason": "英文词组及测量关系分别有摘录支持，中文摘录提供吸附–脱附等温线语境。恒温条件按等温一词释义。"
+    }
+  ]
+}

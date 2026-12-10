@@ -1,0 +1,1 @@
+完成本目录的离线中英术语表任务。先读取 input.json、其中的 instructions、output_requirements 与 source_index。若本目录存在 skill/SKILL.md，通过该入口处理。仅可使用当前工作目录的材料与本地文件工具，不读取目录之外的案例、参考答案或其他会话。可使用内置命令工具和本机 python 运行本目录脚本，禁止联网（包括 shell 网络请求），不要调用其他 Agent。使用 UTF-8。将所有产物写入 input.json 指定 output_directory，保存原始输出；如采用 Skill 内的 result.json 合约，也仅写在本地输出目录。预算最多 40 次工具调用、20 分钟。实际模型 gpt-6.2-sol，使用的工具及未完成项应如实记录。

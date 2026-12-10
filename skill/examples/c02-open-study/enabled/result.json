@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "case_id": "C02-SUPPLEMENT-A",
+  "mode": "build",
+  "domain": "材料科学",
+  "subfield": "多孔材料气体吸附与孔结构表征",
+  "output_directory": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A",
+  "declared_output_directory": "outputs/C02-SUPPLEMENT-A",
+  "mirror_directory": null,
+  "mirror_status": "not_needed",
+  "raw_snapshot_directory": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A\\raw",
+  "artifacts": {
+    "terms.json": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A\\terms.json",
+    "pending.json": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A\\pending.json",
+    "sources.json": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A\\sources.json",
+    "evidence.json": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A\\evidence.json",
+    "changes.json": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A\\changes.json",
+    "run-log.json": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A\\run-log.json",
+    "summary.md": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A\\summary.md"
+  },
+  "metrics": {
+    "collected_terms": 6,
+    "pending_terms": 1,
+    "source_entries": 8,
+    "unique_work_ids": 8,
+    "evidence_records": 17,
+    "change_records": 0,
+    "network_used": false
+  },
+  "verification": {
+    "all_deliverables_present": true,
+    "raw_snapshots_present": true
+  }
+}

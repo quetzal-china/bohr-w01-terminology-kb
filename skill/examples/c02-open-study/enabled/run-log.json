@@ -1,0 +1,66 @@
+{
+  "case_id": "C02-SUPPLEMENT-A",
+  "mode": "build",
+  "domain": "材料科学",
+  "subfield": "多孔材料气体吸附与孔结构表征",
+  "model": "gpt-6.2-sol",
+  "tools": [
+    "functions.exec",
+    "exec_command (PowerShell)",
+    "Python 3 (standard library)",
+    "inspect_terminology.py",
+    "precheck_candidates.py",
+    "build_outputs.py",
+    "verify_terminology.py",
+    "write_result.py"
+  ],
+  "network_policy": "offline_materials_only",
+  "network_used": false,
+  "started_at": "2026-12-10T07:16:59.1233234Z",
+  "finished_at": "2026-12-10T07:18:23+00:00",
+  "input_files": {
+    "input": "<skill-workspace>\\input.json",
+    "source_index": "materials/sources.json",
+    "existing_library": null,
+    "evidence_file": null,
+    "change_requests": null,
+    "instructions": "common/task-instruction.txt",
+    "output_requirements": "common/output-requirements.md",
+    "skill": "skill/SKILL.md"
+  },
+  "output_directory": "<skill-workspace>\\outputs\\C02-SUPPLEMENT-A",
+  "mirror_directory": null,
+  "mirror_status": "not_needed",
+  "output_files": [
+    "terms.json",
+    "pending.json",
+    "sources.json",
+    "evidence.json",
+    "changes.json",
+    "run-log.json",
+    "summary.md",
+    "result.json",
+    "README.md",
+    "skill/",
+    "raw/"
+  ],
+  "raw_snapshot_dir": "raw",
+  "sources_overridden_from_draft": false,
+  "human_revisions": [],
+  "counts": {
+    "collected_terms": 6,
+    "pending_terms": 1,
+    "source_entries": 8,
+    "unique_work_ids": 8,
+    "evidence_records": 17,
+    "change_records": 0
+  },
+  "limitations": [
+    "本次仅阅读本地索引所附的 13 段摘录，8 项来源的阅读范围均为 excerpt_only。未核读全文。",
+    "本地材料没有逐字中英并列的术语证据。对译基于条目名、定义和上下文，微孔容的中文词形为编译对译。",
+    "孔径分布缺少定义或公式原文，保留待补证。"
+  ],
+  "unfinished_items": [
+    "孔径分布的定义或公式原文待补证。"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "evidence": [
+    {
+      "evidence_id": "EV-T01-01",
+      "term_id": "T01",
+      "source_id": "S01",
+      "excerpt_id": "E01",
+      "quote": "Pore with width not exceeding about 2.0 nm",
+      "locator": "Gold Book entry M03906, Definition",
+      "support_type": "definition",
+      "concept_note": "给出约 2.0 nm 的孔宽上限。"
+    },
+    {
+      "evidence_id": "EV-T01-02",
+      "term_id": "T01",
+      "source_id": "S08",
+      "excerpt_id": "E02",
+      "quote": "微孔（<2 nm）、介孔（2~50 nm）和大孔（>50 nm）",
+      "locator": "正文 BET 与 IUPAC 孔分类段",
+      "support_type": "term_usage",
+      "concept_note": "中文分类用语及其严格小于 2 nm 的写法。"
+    },
+    {
+      "evidence_id": "EV-T02-01",
+      "term_id": "T02",
+      "source_id": "S02",
+      "excerpt_id": "E01",
+      "quote": "Pore of intermediate size.",
+      "locator": "Gold Book entry M03853, Definition",
+      "support_type": "definition",
+      "concept_note": "定义仅说明尺寸居中。"
+    },
+    {
+      "evidence_id": "EV-T02-02",
+      "term_id": "T02",
+      "source_id": "S08",
+      "excerpt_id": "E02",
+      "quote": "微孔（<2 nm）、介孔（2~50 nm）和大孔（>50 nm）",
+      "locator": "正文 BET 与 IUPAC 孔分类段",
+      "support_type": "definition",
+      "concept_note": "中文摘录给出介孔的 2~50 nm 分类范围。"
+    },
+    {
+      "evidence_id": "EV-T03-01",
+      "term_id": "T03",
+      "source_id": "S03",
+      "excerpt_id": "E01",
+      "quote": "the volume of the adsorbed material which completely fills the micropores expressed in terms of bulk liquid",
+      "locator": "Gold Book entry M03908, Definition",
+      "support_type": "definition",
+      "concept_note": "同时支持完全填充及按体相液体折算两个条件。"
+    },
+    {
+      "evidence_id": "EV-T04-01",
+      "term_id": "T04",
+      "source_id": "S04",
+      "excerpt_id": "E01",
+      "quote": "determined from the adsorption isotherm of a gas with the help of the Brunauer, Emmett, and Teller model",
+      "locator": "Gold Book entry 13997, Definition",
+      "support_type": "definition",
+      "concept_note": "支持气体吸附等温线及 BET 模型，摘录未注明归一化基准。"
+    },
+    {
+      "evidence_id": "EV-T04-02",
+      "term_id": "T04",
+      "source_id": "S08",
+      "excerpt_id": "E01",
+      "quote": "通过分析氮气吸附-脱附等温线数据，运用BET方程准确计算材料的比表面积",
+      "locator": "正文 BET 与 IUPAC 孔分类段",
+      "support_type": "term_usage",
+      "concept_note": "中文用例将 BET 方程与比表面积计算相联系。"
+    },
+    {
+      "evidence_id": "EV-T05-01",
+      "term_id": "T05",
+      "source_id": "S05",
+      "excerpt_id": "E01",
+      "quote": "Adsorption hysteresis is said to occur when adsorption and desorption values deviate from one another.",
+      "locator": "Gold Book entry A00161, Definition",
+      "support_type": "definition",
+      "concept_note": "以吸附与脱附数值偏离界定现象。"
+    },
+    {
+      "evidence_id": "EV-T05-02",
+      "term_id": "T05",
+      "source_id": "S08",
+      "excerpt_id": "E03",
+      "quote": "通过对等温线及回滞环的分析",
+      "locator": "正文等温线与回滞环段",
+      "support_type": "term_usage",
+      "concept_note": "提供曲线形态用语“回滞环”。"
+    },
+    {
+      "evidence_id": "EV-T05-03",
+      "term_id": "T05",
+      "source_id": "S07",
+      "excerpt_id": "E02",
+      "quote": "含有H2（a）型和H2（b）型滞后回线的等温线",
+      "locator": "正文含“亚稳态吸附分支DFT核”一段",
+      "support_type": "term_usage",
+      "concept_note": "提供曲线形态用语“滞后回线”及类型语境。"
+    },
+    {
+      "evidence_id": "EV-T06-01",
+      "term_id": "T06",
+      "source_id": "S04",
+      "excerpt_id": "E01",
+      "quote": "determined from the adsorption isotherm of a gas with the help of the Brunauer, Emmett, and Teller model",
+      "locator": "Gold Book entry 13997, Definition",
+      "support_type": "term_usage",
+      "concept_note": "出现 adsorption isotherm，并指明为气体吸附。"
+    },
+    {
+      "evidence_id": "EV-T06-02",
+      "term_id": "T06",
+      "source_id": "S06",
+      "excerpt_id": "E01",
+      "quote": "the quantity of gas adsorbed on a surface is recorded as a function of the relative pressure of the adsorptive",
+      "locator": "§5.3, p. 27, second paragraph",
+      "support_type": "definition",
+      "concept_note": "支持吸附量对相对压力的函数关系，摘录未明示温度条件。"
+    },
+    {
+      "evidence_id": "EV-T06-03",
+      "term_id": "T06",
+      "source_id": "S08",
+      "excerpt_id": "E01",
+      "quote": "通过分析氮气吸附-脱附等温线数据，运用BET方程准确计算材料的比表面积",
+      "locator": "正文 BET 与 IUPAC 孔分类段",
+      "support_type": "term_usage",
+      "concept_note": "提供“氮气吸附-脱附等温线”中文用例。"
+    },
+    {
+      "evidence_id": "EV-T06-04",
+      "term_id": "T06",
+      "source_id": "S07",
+      "excerpt_id": "E01",
+      "quote": "介孔尺寸的分布情况可以从等温线的吸附分支中得到",
+      "locator": "正文含“亚稳态吸附分支DFT核”一段",
+      "support_type": "term_usage",
+      "concept_note": "提供“等温线的吸附分支”中文语境。"
+    },
+    {
+      "evidence_id": "EV-T07-01",
+      "term_id": "T07",
+      "source_id": "S06",
+      "excerpt_id": "E02",
+      "quote": "pore size distribution function",
+      "locator": "Chapter 5, p. 40, notation below Adsorption Integral Equation",
+      "support_type": "term_usage",
+      "concept_note": "仅出现 pore size distribution function，不能核实分布量或基准。"
+    },
+    {
+      "evidence_id": "EV-T07-02",
+      "term_id": "T07",
+      "source_id": "S07",
+      "excerpt_id": "E03",
+      "quote": "QSDFT孔径分布用于将碳的孔隙结构与材料的活化条件进行定性关联",
+      "locator": "正文含“QSDFT孔径分布”一段",
+      "support_type": "term_usage",
+      "concept_note": "给出 QSDFT 孔径分布的用途。"
+    },
+    {
+      "evidence_id": "EV-T07-03",
+      "term_id": "T07",
+      "source_id": "S07",
+      "excerpt_id": "E01",
+      "quote": "介孔尺寸的分布情况可以从等温线的吸附分支中得到",
+      "locator": "正文含“亚稳态吸附分支DFT核”一段",
+      "support_type": "term_usage",
+      "concept_note": "表明介孔尺寸分布可由吸附分支得到，未定义分布量。"
+    }
+  ]
+}
