@@ -9,11 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Bohrium%20W01-Latest%2075.00%20%7C%20Best%2082.00-10B981?style=for-the-badge" alt="Bohrium W01 latest score 75.00, historical best 82.00" />
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/Dependencies-Pure%20Stdlib%20Only-0EA5E9?style=for-the-badge" alt="Pure Python Stdlib Only" />
-  <img src="https://img.shields.io/badge/Pytest-20%2F20%20Passed-22C55E?style=for-the-badge" alt="Pytest 20/20 Passed" />
-  <img src="https://img.shields.io/badge/Harbor%20Pack-UTF--8%20Verified-6366F1?style=for-the-badge" alt="Harbor Pack Checked" />
+  <img src="https://img.shields.io/badge/Bohrium%20W01-Best%2082.00%20%C2%B7%20Latest%2075.00-2B5E4E?style=flat-square&labelColor=141413" alt="Bohrium W01 latest score 75.00, historical best 82.00" />
+  <img src="https://img.shields.io/badge/Python-3.10%2B%20Pure%20Stdlib-55524C?style=flat-square&labelColor=141413" alt="Python 3.10+ Pure Stdlib" />
+  <img src="https://img.shields.io/badge/Pytest-20%2F20%20Passed-2B5E4E?style=flat-square&labelColor=141413" alt="Pytest 20/20 Passed" />
+  <img src="https://img.shields.io/badge/Harbor%20Pack-50%20UTF--8%20Files-C85D3E?style=flat-square&labelColor=141413" alt="Harbor Pack Checked" />
 </p>
 
 <p align="center">
@@ -24,6 +23,11 @@
   <a href="#verified-results">Verified Results</a> ·
   <a href="#repository-layout">Layout</a>
 </p>
+
+```bash
+# 1-line offline demo (pure Python 3.10+ stdlib, zero external dependencies)
+python -B examples/demo.py
+```
 
 ---
 

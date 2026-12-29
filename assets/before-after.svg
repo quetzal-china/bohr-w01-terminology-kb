@@ -1,53 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="480" viewBox="0 0 1200 480">
-  <title>W01 before and after · Bilingual terminology governance</title>
-  <desc>The manuscript fragments illustrate singular and plural duplicates and the incorrect mapping of total pore volume to specific surface area. The canonical micropore has a pore width below two nanometers, a traceable evidence record, merge history and a non-blocking read_scope warning. The latest challenge score is 75.00 and the historical best is 82.00.</desc>
-  <rect x="1" y="1" width="1198" height="478" rx="16" fill="#FAFBFC" stroke="#E2E8F0"/>
-  <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-    <text x="40" y="49" fill="#48627C" font-size="13" font-weight="700" letter-spacing="1.45">W01 / BEFORE &amp; AFTER</text>
-    <text x="38" y="86" fill="#142235" font-size="36" font-weight="700" letter-spacing="-.8">From manuscript variants to traceable terms</text>
-    <text x="40" y="113" fill="#4C5E73" font-size="15">Illustrative terminology records based on the documented audit cases</text>
-    <rect x="40" y="138" width="548" height="307" rx="13" fill="#FBF3F0" stroke="#EBD7D1"/>
-    <rect x="612" y="138" width="548" height="307" rx="13" fill="#F5F1FC" stroke="#DED2EF"/>
-    <text x="58" y="165" fill="#8A4D47" font-size="11" font-weight="700" letter-spacing="1.4">BEFORE</text>
-    <text x="630" y="165" fill="#624784" font-size="11" font-weight="700" letter-spacing="1.4">AFTER</text>
-    <text x="58" y="191" fill="#222C3B" font-size="20" font-weight="700">Fragmented raw manuscripts</text>
-    <text x="630" y="191" fill="#222C3B" font-size="20" font-weight="700">Governed bilingual terminology KB</text>
-    <g>
-      <path d="M58 208H538l20 20v32H58Z" fill="#FFFFFF" stroke="#E8D3CC"/>
-      <path d="M538 208v20h20" fill="#F7E9E3" stroke="#E8D3CC"/>
-      <path d="M74 220h12m-12 5h17m-17 5h10" stroke="#B88C83"/>
-      <text x="103" y="226" fill="#81534D" font-size="10" font-weight="700" letter-spacing="1">MANUSCRIPT A</text>
-      <text x="103" y="247" fill="#2C3543" font-size="16" font-weight="600">微孔 / micropores</text>
-      <text x="526" y="246" fill="#81534D" font-size="12" text-anchor="end">Plural form</text>
-      <path d="M69 269H544l20 20v32H69Z" fill="#FFFFFF" stroke="#E8D3CC"/>
-      <path d="M544 269v20h20" fill="#F7E9E3" stroke="#E8D3CC"/>
-      <path d="M85 281h12m-12 5h17m-17 5h10" stroke="#B88C83"/>
-      <text x="114" y="287" fill="#81534D" font-size="10" font-weight="700" letter-spacing="1">MANUSCRIPT B</text>
-      <text x="114" y="308" fill="#2C3543" font-size="16" font-weight="600">微孔 / micropore</text>
-      <text x="532" y="307" fill="#81534D" font-size="12" text-anchor="end">Singular form</text>
-      <path d="M80 330H550l20 20v33H80Z" fill="#FFF9F7" stroke="#DDB8AE"/>
-      <path d="M550 330v20h20" fill="#F4DDD5" stroke="#DDB8AE"/>
-      <path d="M96 342h12m-12 5h17m-17 5h10" stroke="#AD6B60"/>
-      <text x="125" y="348" fill="#81534D" font-size="10" font-weight="700" letter-spacing="1">LEGACY GLOSSARY</text>
-      <text x="125" y="370" fill="#763E39" font-size="16" font-weight="600">总孔容 / specific surface area</text>
-      <text x="538" y="369" fill="#81534D" font-size="12" text-anchor="end">Concept mismatch</text>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="comparison-title comparison-desc">
+  <title id="comparison-title">From fragmented variants to traceable bilingual terms</title>
+  <desc id="comparison-desc">Before and after comparison for Bohr W01. The glossary consolidates duplicate micropore entries, corrects a total pore volume mismatch, routes an unattested hysteresis loop entry to pending review, and preserves merge lineage.</desc>
+  <defs>
+    <style type="text/css">
+      .serif { font-family: Georgia, 'Source Han Serif SC', 'Noto Serif CJK SC', 'FangSong_GB2312', STFangsong, 'Songti SC', 'Times New Roman', serif; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', ui-monospace, monospace; }
+      .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; fill: #C85D3E; }
+      .heading { font-size: 19px; font-weight: 700; }
+      .label { font-size: 10.5px; fill: #7A756B; }
+      .entry { font-size: 16px; fill: #141413; }
+      .note { font-size: 11px; fill: #55524C; }
+      .summary { font-size: 11px; fill: #55524C; }
+    </style>
+  </defs>
+  <rect x="0.6" y="0.6" width="1198.8" height="438.8" rx="16" fill="#FAF9F6" stroke="#DED9CE" stroke-width="1.2"/>
+  <text class="mono eyebrow" x="48" y="55">W01 / TERMINOLOGY GOVERNANCE OUTCOMES</text>
+  <text class="serif" x="48" y="100" font-size="32" font-weight="700" letter-spacing="-0.7" fill="#141413">From fragmented variants to traceable bilingual terms</text>
+
+  <g transform="translate(48 124)">
+    <rect width="540" height="218" rx="11" fill="#FBF0EC" stroke="#E8C4B6" stroke-width="1.1"/>
+    <text class="serif heading" x="20" y="29" fill="#141413"><tspan fill="#C85D3E">Before</tspan> · Unaudited Raw Manuscripts</text>
+    <path d="M20 43h500 M20 85h500 M20 127h500 M20 169h500" fill="none" stroke="#E4DFD4" stroke-width="1.1"/>
+    <g class="mono label">
+      <text x="20" y="64">Manuscript A</text>
+      <text x="20" y="106">Manuscript B</text>
+      <text x="20" y="148">Legacy Glossary</text>
+      <text x="20" y="190">Unverified Note</text>
     </g>
-    <text x="58" y="416" fill="#754F4B" font-size="13">Duplicate entries and a silent bilingual alias conflict</text>
-    <rect x="630" y="208" width="512" height="69" rx="8" fill="#FFFFFF" stroke="#DCCFEB"/>
-    <text x="648" y="229" fill="#654789" font-size="10" font-weight="700" letter-spacing="1.15">CANONICAL CN/EN PAIR</text>
-    <text x="648" y="257" fill="#261D38" font-size="23" font-weight="700">微孔 / micropore</text>
-    <path d="M894 223v38" stroke="#E1D8EE"/>
-    <text x="912" y="235" fill="#544764" font-size="12">Pore width &lt;2 nm</text>
-    <text x="912" y="255" fill="#544764" font-size="12">Excludes mesopores</text>
-    <rect x="630" y="286" width="246" height="61" rx="8" fill="#FFFFFF" stroke="#DCCFEB"/>
-    <rect x="886" y="286" width="256" height="61" rx="8" fill="#FFFFFF" stroke="#DCCFEB"/>
-    <text x="648" y="309" fill="#624784" font-size="12" font-weight="700">Traceable source</text>
-    <text x="648" y="330" fill="#544764" font-size="12">Verbatim quote · source ID · locator</text>
-    <text x="904" y="309" fill="#624784" font-size="12" font-weight="700">Version changelog</text>
-    <text x="904" y="330" fill="#544764" font-size="12">Example merge · T002 → T001</text>
-    <text x="630" y="370" fill="#695135" font-size="12">Review advisory · missing read_scope is non-blocking</text>
-    <rect x="630" y="382" width="512" height="46" rx="8" fill="#EAE0F8" stroke="#D5C4EC"/>
-    <text x="648" y="412" fill="#553679" font-size="21" font-weight="700">Latest 75.00 pts</text>
-    <text x="1124" y="411" fill="#634382" font-size="13" font-weight="700" text-anchor="end">HISTORICAL BEST · 82.00 PTS</text>
+    <g class="serif entry">
+      <text x="146" y="62">微孔 / micropores</text>
+      <text x="146" y="104">微孔 / micropore</text>
+      <text x="146" y="146">总孔容 / specific surface area</text>
+      <text x="146" y="188">回滞环 · keyword-only</text>
+    </g>
+    <g class="mono note">
+      <text x="146" y="78">Plural duplicate</text>
+      <text x="146" y="120">Duplicate work_id W01</text>
+      <text x="146" y="162" fill="#C85D3E">Concept mismatch</text>
+      <text x="146" y="204">Padded as collected</text>
+    </g>
+  </g>
+
+  <g transform="translate(612 124)">
+    <rect width="540" height="218" rx="11" fill="#EEF5F1" stroke="#C1D8CD" stroke-width="1.1"/>
+    <text class="serif heading" x="20" y="29" fill="#141413"><tspan fill="#2B5E4E">After</tspan> · Governed Bilingual KB</text>
+    <path d="M20 43h500 M20 85h500 M20 127h500 M20 169h500" fill="none" stroke="#E4DFD4" stroke-width="1.1"/>
+    <g class="mono label">
+      <text x="20" y="64">Canonical Pair</text>
+      <text x="20" y="106">Concept Fixed</text>
+      <text x="20" y="148">Honest Pending</text>
+      <text x="20" y="190">Lineage &amp; Audit</text>
+    </g>
+    <g class="serif entry">
+      <text x="146" y="62">微孔 / micropore</text>
+      <text x="146" y="104">总孔容 / total pore volume</text>
+      <text x="146" y="146">回滞环 / hysteresis loop</text>
+      <text x="146" y="188" fill="#2B5E4E">T002 → T001 preserved</text>
+    </g>
+    <g class="mono note">
+      <text x="146" y="78" fill="#2B5E4E">Boundary &lt;2 nm · PASS</text>
+      <text x="146" y="120">cm³/g · distinct from SSA</text>
+      <text x="146" y="162" fill="#9B6A26">→ routed to pending.json</text>
+      <text x="146" y="204" fill="#9B6A26">Missing read_scope = non-blocking WARN</text>
+    </g>
+  </g>
+
+  <g transform="translate(48 358)">
+    <rect width="1104" height="38" rx="7" fill="#F3F0E8" stroke="#DDD7CA" stroke-width="1.1"/>
+    <path d="M273 10v18 M884 10v18" fill="none" stroke="#DDD7CA" stroke-width="1.1"/>
+    <g class="mono summary" text-anchor="middle">
+      <text x="136.5" y="23">NFKC Verbatim Quote Gate</text>
+      <text x="578.5" y="23">Dual-Path Sync (7 Deliverables + raw/ Snapshots)</text>
+      <text x="994" y="23" font-weight="700" fill="#141413">Best 82.00 pts</text>
+    </g>
   </g>
 </svg>
